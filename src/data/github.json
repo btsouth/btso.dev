@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T17:01:17.829Z",
+ "generatedAt": "2026-11-29T17:05:31.232Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -3103,7 +3103,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-11-29T16:50:22Z",
+   "pushedAt": "2026-11-29T17:01:47Z",
    "latest": "v1.3.9",
    "releaseDates": [
     "2026-11-03T01:23:04Z",
@@ -3265,7 +3265,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-11-29T16:13:04Z",
+   "pushedAt": "2026-11-29T17:03:54Z",
    "latest": "v0.21.1",
    "releaseDates": [
     "2026-09-27T01:46:35Z",
@@ -5627,7 +5627,7 @@
   ],
   [
    "2026-11-29",
-   28
+   31
   ]
  ]
 }
