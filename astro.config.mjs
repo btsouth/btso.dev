@@ -8,6 +8,9 @@ const SITE = 'https://btso.dev';
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
+  // Pages live at /ship, not /ship/, so the sitemap matches each page's canonical
+  // URL and Vercel redirects the slash form.
+  trailingSlash: 'never',
   output: 'static',
   adapter: vercel({
     isr: false,
@@ -21,13 +24,12 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   redirects: {
-    // Company-era routes folded into the personal dev site's anchors.
-    '/about': '/#about',
-    '/contact': '/#about',
-    '/support': '/#about',
+    // Company-era routes folded into the personal dev site. vercel.json holds the
+    // ones that need a wildcard (/work, /products/toolport, /blog).
+    '/about': '/',
+    '/contact': '/',
+    '/support': '/',
     '/products': '/#projects',
-    '/products/toolport': 'https://toolport.app',
-    '/work': '/#projects',
   },
   vite: {
     resolve: {},

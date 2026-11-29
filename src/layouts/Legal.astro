@@ -1,13 +1,14 @@
 ---
 import Base from './Base.astro';
-export interface Props { pageTitle: string; heading: string; description: string; lastUpdated?: string; }
-const { pageTitle, heading, description, lastUpdated = 'June 4, 2026' } = Astro.props;
+import { SUPPORT_EMAIL } from '../lib/site';
+export interface Props { pageTitle: string; heading: string; description: string; lastUpdated?: string; contactEmail?: string; }
+const { pageTitle, heading, description, lastUpdated = 'June 4, 2026', contactEmail = SUPPORT_EMAIL } = Astro.props;
 ---
 <Base title={pageTitle} description={description}>
   <article class="legal shell">
     <header><p class="section-number">Legal / btso.dev</p><h1>{heading}</h1><div><p>{description}</p><time>Last updated {lastUpdated}</time></div></header>
     <div class="legal-grid">
-      <aside><span>Document</span><strong>{heading}</strong><a href="/#about">Questions? Contact ↗</a></aside>
+      <aside><span>Document</span><strong>{heading}</strong><a href={`mailto:${contactEmail}`}>Questions? Contact ↗</a></aside>
       <div class="legal-copy"><slot /></div>
     </div>
   </article>

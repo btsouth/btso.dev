@@ -1,6 +1,7 @@
 // Projects, releases and activity for the homepage, ship log and project pages.
 // projects.json is the opt-in list; github.json is the snapshot written by
-// scripts/fetch-github.mjs (refreshed hourly by the refresh-github-data workflow).
+// scripts/fetch-github.mjs (refreshed by the refresh-github-data workflow on
+// each release and every 6 hours).
 import projectList from '../data/projects.json';
 import github from '../data/github.json';
 
@@ -18,6 +19,8 @@ type ProjectMeta = {
   icon?: string;
   shot?: string;
   install?: string;
+  /** Regex for the release tags that are app versions; see scripts/fetch-github.mjs. */
+  tagFilter?: string;
 };
 
 type RepoData = {

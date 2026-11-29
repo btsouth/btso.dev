@@ -68,7 +68,7 @@ if (heroEl && dataEl) {
     status(ok) {
       const el = document.getElementById('liveState');
       el?.classList.toggle('off', !ok);
-      if (el) el.title = ok ? 'Checks GitHub for new activity every minute' : 'Could not reach GitHub, retrying';
+      if (el) el.title = ok ? 'Checks GitHub for new activity every 5 minutes' : 'Could not reach GitHub, retrying';
     },
   });
 

@@ -20,12 +20,16 @@
 [data-theme='paper'] { --bg: #f3efe6; --bg2: #faf7f0; --bg3: #e9e3d6; --fg: #23211d; --fg2: #4d4940; --fg3: #6b6559; --line: #ddd6c8; --accent: #a94a27; --accent2: #93600f; --on-accent: #fff; color-scheme: light; }
 html[data-theme='rose-pine'], html[data-theme='paper'] {
   --shade: rgba(60, 40, 30, .12); --term: var(--bg2); --pc-keep: 62%;
+  --c-sky: #0369a1; --c-amber: #92400e; --c-cyan: #036a87; --c-red: #b91c1c; --c-green: #065f46;
 }
 
 :root {
   --shade: rgba(0, 0, 0, .35);
   --term: color-mix(in oklab, var(--bg) 60%, black);
   --pc-keep: 100%;
+  /* Fixed colors the Chart107 and PlateIFR pages use for text and outlines. The
+     light themes above swap in darker ones that stay readable on a pale page. */
+  --c-sky: #38bdf8; --c-amber: #f59e0b; --c-cyan: #00d1ff; --c-red: #f87171; --c-green: #10b981;
   /* Names the legal pages were written against, mapped onto the theme. */
   --ink: var(--fg);
   --muted: var(--fg2);

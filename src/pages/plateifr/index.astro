@@ -50,8 +50,8 @@ const plates = [
     <h2 style="margin-top: 0.35rem; margin-bottom: 1.25rem;">12 Interactive Plates &amp; Enroute Charts</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem;">
       {plates.map(([num, title, desc]) => (
-        <article style="border: 1px solid rgba(148,163,184,0.22); border-radius: 14px; padding: 1rem; background: rgba(15,30,51,0.35);">
-          <p style="font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; color: #00D1FF; margin: 0;">{num}</p>
+        <article style="border: 1px solid var(--line); border-radius: 14px; padding: 1rem; background: var(--bg2);">
+          <p style="font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; color: var(--c-cyan); margin: 0;">{num}</p>
           <h3 style="font-size: 1rem; margin: 0.35rem 0 0.4rem;">{title}</h3>
           <p style="font-size: 0.875rem; opacity: 0.85; margin: 0; line-height: 1.45;">{desc}</p>
         </article>

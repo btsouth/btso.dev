@@ -1,7 +1,8 @@
 // Live activity from GitHub's public events feed, polled while the tab is visible.
-// Browser-side conditional requests keep unchanged polls off the rate limit.
-// GitHub caches this endpoint for up to five minutes, so events appear within
-// about five minutes of happening.
+// GitHub caches this endpoint for up to five minutes and allows 60 requests an
+// hour per IP address without a token, so one poll every five minutes is as
+// fresh as it gets and leaves the visitor's budget alone. Events appear within
+// about ten minutes of happening.
 import { ago } from '../lib/time';
 
 type GhEvent = {
@@ -21,6 +22,7 @@ type GhEvent = {
 export type Activity = { text: string; release: boolean; name: string; tag?: string };
 
 const URL_ = 'https://api.github.com/users/btsouth/events/public?per_page=15';
+const POLL_MS = 5 * 60e3;
 
 export function describe(e: GhEvent, repos: Record<string, { name: string }>): Activity | null {
   const name = repos[e.repo?.name ?? '']?.name ?? (e.repo?.name ?? '').split('/')[1] ?? 'a repo';
@@ -66,11 +68,16 @@ export function startLiveFeed(repos: Record<string, { name: string }>, on: Handl
   let first = true;
   let stopped = false;
   let timer = 0;
+  let lastPoll = 0;
+  // Set when GitHub says the rate limit is used up: no requests until it resets.
+  let blockedUntil = 0;
 
   async function poll() {
-    if (stopped || document.hidden) return;
+    if (stopped || document.hidden || Date.now() < blockedUntil) return;
+    lastPoll = Date.now();
     try {
       const res = await fetch(URL_, { cache: 'no-cache', headers: { Accept: 'application/vnd.github+json' } });
+      if (res.status === 403 || res.status === 429) blockedUntil = rateLimitReset(res.headers, Date.now());
       if (!res.ok) throw new Error(String(res.status));
       const events = ((await res.json()) as GhEvent[])
         .map((e) => ({ e, a: describe(e, repos) }))
@@ -83,7 +90,7 @@ export function startLiveFeed(repos: Record<string, { name: string }>, on: Handl
         on.initial(events[0].a, events[0].e.created_at);
       } else {
         // Only animate events that are actually recent; late arrivals just get recorded.
-        const recent = Date.now() - 10 * 60e3;
+        const recent = Date.now() - 15 * 60e3;
         events.filter((x) => !seen.has(x.e.id) && Date.parse(x.e.created_at) > recent).reverse().slice(-3)
           .forEach((x, i) => setTimeout(() => !stopped && on.fresh(x.a, x.e.created_at), i * 1100));
       }
@@ -93,12 +100,22 @@ export function startLiveFeed(repos: Record<string, { name: string }>, on: Handl
     }
   }
 
-  const schedule = () => { timer = window.setTimeout(async () => { await poll(); if (!stopped) schedule(); }, 60e3); };
-  const onVisible = () => { if (!document.hidden) poll(); };
+  const schedule = () => { timer = window.setTimeout(async () => { await poll(); if (!stopped) schedule(); }, POLL_MS); };
+  // Coming back to the tab only polls when the last answer is stale, so
+  // switching tabs does not spend the rate limit.
+  const onVisible = () => { if (!document.hidden && Date.now() - lastPoll >= POLL_MS) poll(); };
   document.addEventListener('visibilitychange', onVisible);
   poll();
   schedule();
   return () => { stopped = true; clearTimeout(timer); document.removeEventListener('visibilitychange', onVisible); };
+}
+
+/** When to try again after a 403 or 429: GitHub's reset time, or an hour if it sent none. */
+export function rateLimitReset(headers: Headers, now: number): number {
+  const retryAfter = Number(headers.get('retry-after'));
+  if (retryAfter > 0) return now + retryAfter * 1e3;
+  const reset = Number(headers.get('x-ratelimit-reset')) * 1e3;
+  return reset > now ? reset : now + 60 * 60e3;
 }
 
 export const presenceText = (a: Activity, at: string) =>

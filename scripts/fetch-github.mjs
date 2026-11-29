@@ -2,8 +2,8 @@
 // contribution calendar for every repo in src/data/projects.json. Repos that
 // deploy without releases get their merged pull requests instead.
 // Needs GITHUB_TOKEN (any token that can read public data). Writes
-// src/data/github.json only when the data changed, so the hourly workflow
-// commits nothing on quiet hours.
+// src/data/github.json only when the data changed, so the refresh workflow
+// commits nothing when it runs on a quiet day.
 //
 //   GITHUB_TOKEN=... node scripts/fetch-github.mjs [--check]
 //
@@ -64,8 +64,11 @@ projects.forEach((p, i) => {
   const r = json.data[`r${i}`];
   if (!r) throw new Error(`Repository not found: ${p.repo}`);
   // Date releases by when they were published: drafts can sit for a while first.
+  // A repo that also publishes other things as releases (runtime images, say)
+  // sets tagFilter so only its app releases count as versions.
+  const tagFilter = p.tagFilter ? new RegExp(p.tagFilter) : null;
   const releases = r.releases.nodes
-    .filter((n) => !n.isDraft)
+    .filter((n) => !n.isDraft && (!tagFilter || tagFilter.test(n.tagName)))
     .map((n) => ({ ...n, at: n.publishedAt ?? n.createdAt }))
     .sort((a, b) => b.at.localeCompare(a.at));
   repos[p.repo] = {

@@ -19,14 +19,14 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@vercel/analytics": "^2.0.1",
     "astro": "^6.4.8",
-    "typescript": "latest"
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@eslint/js": "latest",
+    "@eslint/js": "^10.0.1",
     "@resvg/resvg-js": "^2.6.2",
-    "eslint": "latest",
-    "globals": "latest",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
     "sharp": "^0.35.3",
-    "typescript-eslint": "latest"
+    "typescript-eslint": "^8.74.0"
   }
 }
