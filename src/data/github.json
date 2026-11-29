@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-11-29T00:18:10.889Z",
+ "generatedAt": "2026-11-29T05:55:33.880Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
-   "pushedAt": "2026-11-28T23:45:44Z",
-   "latest": "v2.4.3",
+   "pushedAt": "2026-11-29T05:54:52Z",
+   "latest": "v2.4.4",
    "releaseDates": [
+    "2026-11-29T05:54:17Z",
     "2026-11-27T03:45:07Z",
     "2026-11-26T18:20:42Z",
     "2026-11-25T06:33:11Z",
@@ -99,6 +100,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.4.4",
+     "title": "Toolport v2.4.4",
+     "at": "2026-11-29T05:54:17Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.4.4",
+     "body": "Toolport 2.4.4 moves client config backups into a local encrypted vault so\nWindows Credential Manager can no longer fill up, turns Code mode on by\ndefault, adds CodeBuddy Code support, and hardens config writes, OAuth\nrefresh, and credential import.\n\n### Added\n\n- CodeBuddy Code is a supported client. Toolport finds it, connects it through\n  `~/.codebuddy/.mcp.json` (or the older `~/.codebuddy/mcp.json` or\n  `~/.codebuddy.json` you already have, and `CODEBUDDY_CONFIG_DIR`), keeps the\n  file's comments, cleans up older candidate files after a switch, and imports\n  the servers already set up there. (#1451, #1453)\n\n### Changed\n\n- Code mode is now on by default for new installs, existing 2.0-2.4.3 desktop\n  installs (preserving explicit 1.x opt-outs and any opt-out in Settings), and\n  headless registries that omit `codeMode`. Headless and shared HTTP operators\n  who want Code mode off can set `\"codeMode\": false` in the registry. (#1454)\n\n### Fixed\n\n- Client config backups now live in a local XChaCha20-Poly1305 encrypted vault\n  wrapped by Windows DPAPI (0 Credential Manager slots) or a single OS keychain\n  key on Linux and macOS, while existing v1 keychain backups stay readable and\n  restorable. Windows also reclaims orphaned Toolport backup entries when the\n  store is full, stops no-op backup rewrites, and avoids blocking Connect on an\n  orphaned backup envelope. (#1450, #1455)\n- Values shorter than 4 characters (such as `PYTHONUTF8=1`) no longer scrub\n  every digit from logs and tool output, while backups still redact them\n  exactly. (#1455)\n- Importing servers no longer vault"
+    },
     {
      "tag": "v2.4.3",
      "title": "Toolport v2.4.3",
@@ -974,7 +983,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 459,
+   "stars": 458,
    "pushedAt": "2026-11-15T14:23:25Z",
    "latest": "v1.19.0",
    "releaseDates": [
@@ -5722,11 +5731,11 @@
   ],
   [
    "2026-11-28",
-   29
+   38
   ],
   [
    "2026-11-29",
-   0
+   3
   ]
  ]
 }
