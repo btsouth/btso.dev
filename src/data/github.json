@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-29T18:18:11.862Z",
+ "generatedAt": "2026-11-29T18:25:47.057Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
-   "pushedAt": "2026-11-29T13:51:29Z",
+   "pushedAt": "2026-11-29T18:22:43Z",
    "latest": "v2.4.4",
    "releaseDates": [
     "2026-11-29T05:54:17Z",
@@ -984,7 +984,7 @@
   },
   "btsouth/omakade": {
    "stars": 459,
-   "pushedAt": "2026-11-29T17:58:58Z",
+   "pushedAt": "2026-11-29T18:24:44Z",
    "latest": "v1.19.0",
    "releaseDates": [
     "2026-11-15T12:43:36Z",
@@ -1281,7 +1281,7 @@
   },
   "btsouth/omaroll": {
    "stars": 85,
-   "pushedAt": "2026-11-29T17:53:49Z",
+   "pushedAt": "2026-11-29T18:22:42Z",
    "latest": "v1.20.0",
    "releaseDates": [
     "2026-11-16T23:49:06Z",
@@ -3266,8 +3266,9 @@
   "btsouth/matteshot": {
    "stars": 2,
    "pushedAt": "2026-11-29T18:15:22Z",
-   "latest": "v0.21.1",
+   "latest": "v0.22.0",
    "releaseDates": [
+    "2026-11-29T18:23:29Z",
     "2026-09-27T01:46:35Z",
     "2026-09-26T19:41:25Z",
     "2026-08-16T22:30:17Z",
@@ -3300,6 +3301,14 @@
     "2026-07-30T22:47:02Z"
    ],
    "releases": [
+    {
+     "tag": "v0.22.0",
+     "title": "Matteshot 0.22.0",
+     "at": "2026-11-29T18:23:29Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/matteshot/releases/tag/v0.22.0",
+     "body": "### New\n\n- Redaction has two styles. Mosaic now uses blocks big enough that the text underneath cannot be read back, and Solid paints an opaque box. Pick one with the Mosaic and Solid buttons while Blur is selected, or switch an existing redaction.\n- Redo in both editors with Ctrl+Y or Ctrl+Shift+Z.\n- Zoom in the screenshot editor: Ctrl+mouse wheel, Ctrl+Plus and Ctrl+Minus, up to 800%. Ctrl+0 fits the picture again. Scroll, middle-drag or hold Space and drag to move around.\n- Settings has a capture shortcut that opens the capture overlay, like PrtScn. The old shortcut row is now called Window shortcut.\n- While dragging out a region, a magnifier shows the pixels under the corner, and holding Space moves the whole selection.\n- In the picker, Del throws the capture away: the saved file, its History entry and the copy on the clipboard. Up and Down also move between styles.\n- Pressing T in the picker takes the unedited copy back off the clipboard, unless you have copied something else since.\n- Padding and aspect chosen in the editor are remembered for the next capture.\n\n### Changed\n\n- The capture overlay no longer has Window and Region buttons. Hovering already picks a window and dragging already picks a region.\n- The Render quality setting is gone. Exports are never upscaled.\n- The custom output size in Settings is typed straight into the Custom button.\n\n### Fixed\n\n- Alt+PrtScn, Win+PrtScn and other PrtScn combinations go to Windows again. Only PrtScn and Shift+PrtScn open Matteshot.\n- A key held down while the capture overlay opened (Shift, Ctrl, Alt or Win) no longer stays s"
+    },
     {
      "tag": "v0.21.1",
      "title": "Matteshot 0.21.1",
@@ -5627,7 +5636,7 @@
   ],
   [
    "2026-11-29",
-   51
+   59
   ]
  ]
 }
