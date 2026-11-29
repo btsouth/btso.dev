@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T18:05:32.176Z",
+ "generatedAt": "2026-11-29T18:18:11.862Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -3265,7 +3265,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-11-29T18:01:20Z",
+   "pushedAt": "2026-11-29T18:15:22Z",
    "latest": "v0.21.1",
    "releaseDates": [
     "2026-09-27T01:46:35Z",
@@ -5627,7 +5627,7 @@
   ],
   [
    "2026-11-29",
-   43
+   51
   ]
  ]
 }
