@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-29T12:18:14.626Z",
+ "generatedAt": "2026-11-29T17:01:17.829Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
-   "pushedAt": "2026-11-29T06:28:50Z",
+   "pushedAt": "2026-11-29T13:51:29Z",
    "latest": "v2.4.4",
    "releaseDates": [
     "2026-11-29T05:54:17Z",
@@ -983,8 +983,8 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 458,
-   "pushedAt": "2026-11-15T14:23:25Z",
+   "stars": 459,
+   "pushedAt": "2026-11-29T16:42:19Z",
    "latest": "v1.19.0",
    "releaseDates": [
     "2026-11-15T12:43:36Z",
@@ -1281,7 +1281,7 @@
   },
   "btsouth/omaroll": {
    "stars": 85,
-   "pushedAt": "2026-11-24T02:16:36Z",
+   "pushedAt": "2026-11-29T15:21:13Z",
    "latest": "v1.20.0",
    "releaseDates": [
     "2026-11-16T23:49:06Z",
@@ -2356,26 +2356,18 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 793,
-   "pushedAt": "2026-11-28T12:50:19Z",
-   "latest": "runtime-v1-r28",
+   "pushedAt": "2026-11-29T16:11:50Z",
+   "latest": "v0.15.0",
    "releaseDates": [
-    "2026-11-21T02:12:45Z",
     "2026-11-11T00:03:58Z",
-    "2026-11-09T05:44:02Z",
     "2026-11-08T15:21:38Z",
-    "2026-11-08T05:19:45Z",
     "2026-10-26T03:07:09Z",
-    "2026-10-22T21:08:05Z",
     "2026-10-22T00:33:18Z",
     "2026-10-14T04:23:32Z",
-    "2026-10-14T01:33:16Z",
     "2026-10-09T10:25:57Z",
-    "2026-10-09T02:41:32Z",
     "2026-10-06T21:16:43Z",
     "2026-10-06T01:17:02Z",
-    "2026-10-05T12:16:07Z",
     "2026-10-04T20:21:08Z",
-    "2026-10-04T17:55:58Z",
     "2026-10-02T03:22:58Z",
     "2026-10-01T03:41:30Z",
     "2026-10-01T01:33:26Z",
@@ -2385,11 +2377,8 @@
     "2026-09-27T01:29:19Z",
     "2026-09-26T17:40:52Z",
     "2026-09-24T09:06:56Z",
-    "2026-09-24T05:02:12Z",
     "2026-09-23T13:35:38Z",
-    "2026-09-23T12:25:38Z",
     "2026-09-23T10:02:28Z",
-    "2026-09-22T23:22:25Z",
     "2026-09-19T21:38:20Z",
     "2026-09-16T01:21:39Z",
     "2026-09-13T22:57:58Z",
@@ -2399,7 +2388,6 @@
     "2026-09-03T11:12:17Z",
     "2026-09-03T02:34:02Z",
     "2026-08-31T00:41:41Z",
-    "2026-08-30T13:32:35Z",
     "2026-08-30T04:16:04Z",
     "2026-08-30T02:12:52Z",
     "2026-08-30T00:28:48Z",
@@ -2410,28 +2398,12 @@
    ],
    "releases": [
     {
-     "tag": "runtime-v1-r28",
-     "title": "WINQ-EMU r28 runtime",
-     "at": "2026-11-21T02:12:45Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r28",
-     "body": "WINQ-EMU r28 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `06ccf06` (`master`) in [Runtime run 44813765393](https://github.com/omacom/try-omarchy-windows/actions/runs/44813765393). `SHA256SUMS` covers both archives. r28 fixes swapped red and blue in Vulkan windows on Intel graphics (#404), Ghostty's empty window on AMD graphics (#405) and the guest freezing when one Vulkan app closes and another starts (#416). Omarchy's window now stays hidden until its first frame is drawn (#415, #430), and full screen and Ctrl+Alt+F behave correctly on a fast press and after leaving full screen (#423, #427, #428)."
-    },
-    {
      "tag": "v0.15.0",
      "title": "v0.15.0",
      "at": "2026-11-11T00:03:58Z",
      "pre": false,
      "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.15.0",
      "body": "`v0.15.0` brings Omarchy 4.5 to new and existing installs, and stops Update > Omarchy from removing the camera and battery indicator.\n\n# Features\n\n* Omarchy 4.5.0 (Quattro RS), with its translations, workspace layouts, Omasnap screenshots and Disktree. Existing installs get it with their next Update > Omarchy (#393)\n* With CPU rendering, Appearance > Animations now turns animations back on and off, and the choice lasts across restarts (#398)\n* The setup window says when it is saving the new disk and registering with Windows, and the log records how long each setup step took (#397)\n\n# Fixes\n\n* Fix Update > Omarchy removing the camera and the battery indicator after the next restart. Installs that already lost them get them back on their first start with this release (#401)\n* Fix text copied in Windows pasting as nothing in Omarchy when it looks like a PowerShell prompt (#398, #396)\n* Omarchy uses less CPU while idle, because the audio bridge no longer checks PipeWire four times a second (#398)\n* Fix Vulkan windows drawing skewed on Intel graphics unless the window width was a multiple of 64 pixels (#395, #394). Known issue: those windows can show red and blue swapped (#400); the Windows user environment variable `TRYOMARCHY_PITCH_COPY=off` goes back to the v0.14.0 behavior\n* A first start while the PC's displays are off or Windows is locked no longer ends at the blank-window prompt (#397)\n* Updated installs now get the same icon font, font rules, user services and fastfetch layout as new ones (#393)\n* Catch-up no longer stops on early preview installs without DKMS (#393)\n\n##"
-    },
-    {
-     "tag": "runtime-v1-r27",
-     "title": "WINQ-EMU r27 runtime",
-     "at": "2026-11-09T05:44:02Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r27",
-     "body": "WINQ-EMU r27 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `95ed4a1` (`master`) in [Runtime run 42566930573](https://github.com/omacom/try-omarchy-windows/actions/runs/42566930573). `SHA256SUMS` covers both archives. r27 draws Vulkan windows straight on Intel graphics at every width: the renderer now reads Venus images with their own row pitch when OpenGL shows them (#395, #394)."
     },
     {
      "tag": "v0.14.0",
@@ -2442,28 +2414,12 @@
      "body": "`v0.14.0` fixes the black Omarchy window on Hyprland 0.57, stops sounds freezing the VM on PCs without a working audio device, and lets the default terminal setting work.\n\n# Features\n\n* On Korean Windows, Omarchy offers Hangul input instead of Chewing. Existing installs get it with their next Update > Omarchy (#376)\n* Settings > Apps can list file types that Omarchy may open in Windows apps. Opening them from Omarchy arrives in a later update (#381, #375)\n\n# Fixes\n\n* Fix notifications and other transparent layers covering the Omarchy window in black with GPU rendering on Hyprland 0.57 (#379, #358)\n* A desktop that shows for a moment and then turns black now gets the prompt to switch to CPU rendering, instead of counting as a working GPU boot (#377, #358)\n* Fix the VM freezing for eight seconds at a time when Windows has no working playback device and Omarchy plays a sound (#389, #384)\n* Mute Hyprland 0.57's sound for every terminal bell, so missed Tab completions no longer chime. Existing installs get it with their next Update > Omarchy (#388, #384)\n* Super+Return and the Omarchy menu now open the terminal chosen in Omarchy's default terminal setting instead of always opening Foot (#386, #385)\n* CPU rendering always uses the bundled runtime instead of a separately installed QEMU (#380)\n* Translate the blank-window prompt into Korean and the remaining Simplified Chinese messages (#372, #373)\n\n## Dev\n\n* Build runtime r26 with the audio endpoint checks (#389)\n* Refresh the guest package lock, which brings in Hyprland 0.57.1 and kernel 7.2.14 (#376)\n* Rebuild aquamarine 0.16.0 "
     },
     {
-     "tag": "runtime-v1-r26",
-     "title": "WINQ-EMU r26 runtime",
-     "at": "2026-11-08T05:19:45Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r26",
-     "body": "WINQ-EMU r26 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `1c58dbc` (`master`) in [Runtime run 42448689015](https://github.com/omacom/try-omarchy-windows/actions/runs/42448689015). `SHA256SUMS` covers both archives. r26 stops the VM freezing for eight seconds at a time when Windows has no working audio device: QEMU checks for the device before opening it instead of waiting inside SDL (#389, #384)."
-    },
-    {
      "tag": "v0.13.0",
      "title": "v0.13.0",
      "at": "2026-10-26T03:07:09Z",
      "pre": false,
      "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.13.0",
      "body": "`v0.13.0` fixes freezes on Intel graphics, offers CPU rendering when GPU rendering never reaches the screen, and lets Win+G reach Omarchy.\n\n# Fixes\n\n* Fix Omarchy freezing on Intel graphics when opening menus or the Hyprland configuration editor with GPU rendering on (#361, #367, #362)\n* When GPU rendering never shows the desktop in the Omarchy window, the launcher now offers CPU rendering after two minutes instead of Automatic picking GPU again on every start (#366, #358)\n* The health check no longer offers Restart while a system package update is still running (#365, #359)\n* Win+G and Win+Alt+G now reach Omarchy's window grouping. Windows' Xbox Game Bar still opens on them too; press Esc to close it (#369, #370, #368)\n\n## Dev\n\n* Build runtime r25 with the Intel buffer upload fixes (#361, #367)\n* Refresh the guest package lock (#371)\n\n## Thanks 🙏\n\n* @Vinluo for tracking down the Intel freeze, fixing it and testing every build on their Arc B390 (#361, #362, #367)\n* @knothhe for the Win+G fix in their first contribution (#369, #368)\n* @AI-Dico for reporting the black window on their RX 6800 XT and the restart prompt during updates (#358, #359)"
-    },
-    {
-     "tag": "runtime-v1-r25",
-     "title": "WINQ-EMU r25 runtime",
-     "at": "2026-10-22T21:08:05Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r25",
-     "body": "WINQ-EMU r25 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `2f5da1b` (`master`) in [Runtime run 39852529917](https://github.com/omacom/try-omarchy-windows/actions/runs/39852529917). `SHA256SUMS` covers both archives. r25 stops Omarchy freezing on Intel Arc graphics on Windows by uploading buffers without mapping them (#361, thanks @Vinluo), and sends each of those uploads in one call so buffer streaming stays fast (#367)."
     },
     {
      "tag": "v0.12.1",
@@ -2482,28 +2438,12 @@
      "body": "`v0.12.0` makes the cursor as smooth as the Windows pointer, keeps Omarchy's network working with many connections open, and lets links clicked in Windows open in Omarchy.\n\n# Features\n\n* Links clicked in Windows can open in an Omarchy app. Allow a link type in **Settings > Apps > Links from Windows** (#352, #348)\n* Windows now draws the cursor with Omarchy's own shapes, so it stays smooth when the desktop is busy. Existing installs get it after running **Update > Omarchy** once (#345, #346, #321)\n* When a system update can't download, the launcher keeps retrying while Omarchy runs and gives slow name lookups more time. You can also install it from release files downloaded in your browser, using the tray menu (#344, #277)\n\n# Fixes\n\n* Fix Omarchy's network stopping once more than 64 connections were open, which stalled browsers, package updates and Tailscale until a restart (#347)\n* Fix clicks at the bottom of the screen opening an auto-hidden Windows taskbar in fullscreen. Ctrl+Alt+G still releases the pointer (#330, #320)\n* Fix the window staying larger than the screen after leaving fullscreen with Ctrl+Alt+F (#355)\n* Diagnostics leave out folder paths, account, computer and display names, and private network addresses, so the zip can be shared as is (#350)\n* First setup says the system image is downloading instead of showing \"Checking cached rootfs.ext4.zst...\" (#351)\n\n## Dev\n\n* Build runtime r24 with the network and cursor fixes (#353)\n* Refresh the guest package lock (#354)\n* Check the guest shell against current Arch and Omarchy packages every day (#343)\n\n## Thanks 🙏\n\n"
     },
     {
-     "tag": "runtime-v1-r24",
-     "title": "WINQ-EMU r24 runtime",
-     "at": "2026-10-14T01:33:16Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r24",
-     "body": "WINQ-EMU r24 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `0debd6f` (`master`) in [Runtime run 38487926153](https://github.com/omacom/try-omarchy-windows/actions/runs/38487926153). `SHA256SUMS` covers both archives. r24 keeps Omarchy's network working when it has more than 64 connections open (#347, thanks @pai-scaffolde), and lets Windows draw the Omarchy cursor so it stays smooth when the desktop is busy (#346, for #321)."
-    },
-    {
      "tag": "v0.11.0",
      "title": "v0.11.0",
      "at": "2026-10-09T10:25:57Z",
      "pre": false,
      "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.11.0",
      "body": "`v0.11.0` makes future updates much smaller, fixes the top bar disappearing after **Update > Omarchy**, Chinese input methods and a sound menu freeze, and finishes the Korean translation.\n\nThis update still downloads the full Omarchy system image (about 1.9 GB) one last time. Updates after this one skip it.\n\n# Features\n\n* Updates no longer download the full Omarchy system image. It is only fetched when you install Omarchy or choose **Start fresh**, and an interrupted download resumes where it left off (#312)\n* Backups can leave out the system image, and backups to exFAT drives work (#312)\n* Korean now covers the whole launcher (#318)\n* Simplified Chinese wording is polished and covers the tray messages (#327)\n\n# Fixes\n\n* Fix the top bar disappearing and Win+K / Win+Space opening black screens after **Update > Omarchy**. Installs that already updated are repaired when this version starts (#336)\n* Fix typing and shortcuts not reaching Omarchy while a Windows input method such as Microsoft Pinyin is in Chinese mode (#328)\n* Fix the sound menu freezing Omarchy when Windows has no microphone. Connecting a headset later picks up its microphone (#332)\n* Fix volume sync stopping after choosing **VirtIO PCM 0** in Omarchy's sound menu. Omarchy now switches back to the Windows device (#277)\n* Show a tray message when the Omarchy system update cannot be downloaded, instead of failing silently (#277)\n\n## Dev\n\n* Build runtime r23 with the input method and microphone fixes (#334, #338)\n* Refresh the guest package lock to Qt 6.12 (#340)\n* Allow two backports to change the same file (#342)"
-    },
-    {
-     "tag": "runtime-v1-r23",
-     "title": "WINQ-EMU r23 runtime",
-     "at": "2026-10-09T02:41:32Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r23",
-     "body": "WINQ-EMU r23 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `00b7bf2` (`master`) in [Runtime run 37874254043](https://github.com/omacom/try-omarchy-windows/actions/runs/37874254043). `SHA256SUMS` covers both archives. r23 keeps typing working while a Windows input method such as Microsoft Pinyin is in Chinese mode (#334), and stops the sound menu from freezing Omarchy when Windows has no microphone (#338)."
     },
     {
      "tag": "v0.10.1",
@@ -2522,28 +2462,12 @@
      "body": "`v0.10.0` brings a faster start, recovery when things go wrong, and a long list of fixes across the clipboard, audio, keyboard, displays and more.\n\n# Features\n\n* Start Omarchy right away. Updates now download in the background while you use it, resume after interruptions, use the Windows proxy settings, and install the next time Omarchy starts, or right away with **Restart to update** in the tray (#307)\n* Detect when the Omarchy desktop stops responding, save diagnostics, and offer to restart it, in CPU mode if graphics froze. Your session stays open until you choose (#303, #315)\n* Resume cleanly after Windows sleep, or show **Resume Omarchy** in the tray if it cannot. Restarting or signing out of Windows shuts Omarchy down cleanly first, and the next start offers recovery if that did not finish (#304, #216)\n* Keep volume and mute in sync between Omarchy and Windows, including playback device changes. Turn off **Sync volume with Windows** in Settings to control them separately (#292, #277)\n* Night light now warms the VM display from the existing menu and keyboard shortcut (#289)\n* Warn when Omarchy's Windows drive is running low or almost full, with guidance for Reclaim and moving the data in Settings (#291)\n* CPU rendering mode now really limits the processor features Omarchy sees (#306)\n* PowerToys and AutoHotkey can see the Win key while Omarchy runs (#306)\n* Follow your Windows display language, plus Dvorak, US-International and Turkish F layouts (#296)\n\n# Fixes\n\n* Fix GPU mode freezing on NVIDIA graphics when Media Player opens, and GTK4 apps such as Files crashing (#2"
     },
     {
-     "tag": "runtime-v1-r22",
-     "title": "WINQ-EMU r22 runtime",
-     "at": "2026-10-05T12:16:07Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r22",
-     "body": "WINQ-EMU r22 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `a8ba148c0e92ae12d928d911165fdff079aea8c0` (`master`) in [Runtime run 37303492481](https://github.com/omacom/try-omarchy-windows/actions/runs/37303492481). `SHA256SUMS` covers both archives. r22 makes CPU rendering mode really limit the processor features Omarchy sees, and lets tools like PowerToys and AutoHotkey see the Win key while Omarchy runs.\n\nThe currently published `v0.9.0` app pins r21. The next signed app release will pin r22."
-    },
-    {
      "tag": "v0.9.0",
      "title": "v0.9.0",
      "at": "2026-10-04T20:21:08Z",
      "pre": false,
      "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.9.0",
      "body": "This update makes Omarchy sound and scroll more like Windows, and adds Simplified Chinese.\n\nAudio now plays at your Windows device's own sample rate and as loud as Windows does. Precision touchpads scroll smoothly in both directions instead of in wheel steps, and Omarchy's battery panel shows the health, capacity and cycle count that Windows reports. Image Viewer and Media Player are more reliable, and Settings no longer smears text while scrolling at higher display scaling.\n\nThe launcher is available in Simplified Chinese, thanks to @Dazzle-sys, and Korean now covers Settings and Help, thanks to @seunghan91. Inside Omarchy there are a few smaller fixes too, like clearer guidance from Update > Omarchy when the disk needs more space and better Traditional Chinese input.\n\n[Download Try Omarchy for Windows](https://tryomarchy.com/download)"
-    },
-    {
-     "tag": "runtime-v1-r21",
-     "title": "WINQ-EMU r21 runtime",
-     "at": "2026-10-04T17:55:58Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r21",
-     "body": "WINQ-EMU r21 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `8ec4033826e09cbd4c833c059bb0fd1517f18857` (the same tree as `master` at `a02465f`) in [Runtime run 37135317236](https://github.com/omacom/try-omarchy-windows/actions/runs/37135317236). `SHA256SUMS` covers both archives. r21 opens Windows playback and recording at each device's own sample rate, keeps precision touchpad scrolling smooth instead of rounding it to whole wheel clicks, and checks the host GPU driver's exact image import support before sharing images with it.\n\nThe currently published `v0.8.0` app pins r20c. The next signed app release will pin r21."
     },
     {
      "tag": "v0.8.0",
@@ -2618,14 +2542,6 @@
      "body": "- Switch Windows playback and recording devices while Omarchy runs. Saving\n  audio choices in Settings reroutes the running VM, and Omarchy's own audio\n  picker lists the Windows speakers and microphones so a choice made there is\n  saved back to Windows. Choices carry across guest reboots.\n- An idle VM no longer holds the Windows speaker open before anything plays.\n- Update the bundled runtime to the source-built r20c WINQ-EMU build. Turning\n  microphone access on or off still takes effect at the next VM start."
     },
     {
-     "tag": "runtime-v1-r20c",
-     "title": "WINQ-EMU r20c runtime candidate",
-     "at": "2026-09-24T05:02:12Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r20c",
-     "body": "WINQ-EMU r20c runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `3ae8213ce5436eb6ec551f764360f08784e19b18` in [Runtime run 35931045895](https://github.com/omacom/try-omarchy-windows/actions/runs/35931045895). `SHA256SUMS` covers both archives. r20c adds live SDL audio routes, so Windows playback and recording endpoints can change while the guest runs, and defers the initial playback open so an idle VM does not hold the Windows speaker. The AMD Windows 11 laptop passed a signed candidate with this runtime, including GPU desktop, live routing, reboot persistence and idle release; see the [physical record](https://github.com/omacom/try-omarchy-windows/blob/master/docs/evidence/LIVE-AUDIO-R20-2026-09-23.md).\n\nThe currently published `v0.2.0` app still pins r19. The next signed app release will pin r20c."
-    },
-    {
      "tag": "v0.2.0",
      "title": "v0.2.0",
      "at": "2026-09-23T13:35:38Z",
@@ -2634,28 +2550,12 @@
      "body": "- Open native Windows Settings from the Omarchy launcher and mirror the host\n  laptop's battery and AC state inside the guest.\n- Return unused guest RAM to Windows through the source-built r19 WHPX runtime\n  while keeping the guest's configured memory capacity available for reuse.\n- Approve specific Windows executables in Settings and launch them from the\n  Omarchy app menu; removing approval revokes later launches.\n- Choose the Windows monitor for fullscreen Omarchy, with primary-display\n  fallback when a saved monitor is disconnected."
     },
     {
-     "tag": "runtime-v1-r19",
-     "title": "WINQ-EMU r19 runtime candidate",
-     "at": "2026-09-23T12:25:38Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r19",
-     "body": "WINQ-EMU r19 runtime component and corresponding source archives for the next signed Try Omarchy app release. This is not a standalone launcher or a new app version.\n\nBuilt from the source-locked recipe at commit `751a845359c98f0d31af9d5deee9d3d31ac5497f` in [Runtime run 35852652612](https://github.com/omacom/try-omarchy-windows/actions/runs/35852652612). `SHA256SUMS` covers both archives. The r19 patch adds WHPX free-page reclamation; the launcher enables balloon reporting only when runtime provenance includes this patch. The AMD Windows 11 laptop passed measured 4 GiB guest memory return and reuse plus a full GPU desktop boot; see the [physical record](https://github.com/omacom/try-omarchy-windows/blob/master/docs/evidence/FEATURE-GAPS-2026-09-23.md).\n\nThe currently published `v0.1.0` app still pins r18. A future signed app release will pin r19 after its candidate checks."
-    },
-    {
      "tag": "v0.1.0",
      "title": "v0.1.0",
      "at": "2026-09-23T10:02:28Z",
      "pre": false,
      "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.1.0",
      "body": "# Try Omarchy for Windows v0.1.0\n\nThe first normal 0.x Try Omarchy for Windows release. Download **TryOmarchy.exe** below and run it on a 64-bit Windows 10 or 11 PC with hardware virtualization enabled. Existing preview installations retain their guest disk, files, and settings. Older launchers update through the signed v0.0.20-preview bridge before reaching this version.\n\n- Open Settings before boot, then choose **Launch Omarchy**. Start-menu and Desktop shortcuts can optionally launch Omarchy directly, with a separate Settings shortcut. Settings can also launch Omarchy at Windows sign-in and open it fullscreen.\n- A second installation preserves shortcuts owned by the first and places its own launchers beside the new installation when those Windows shortcut names are already in use.\n- Choose playback and microphone devices for the next boot. An unavailable saved device falls back to the Windows default.\n- Use Alt+Tab inside the focused Omarchy window, and Ctrl+Alt+Tab for the Windows task switcher.\n- Use camera and microphone access controls, the clipboard, folder sharing, file drops, snapshots, backups, recovery, and GPU rendering with automatic CPU fallback.\n- Hosts that support nested virtualization can run nested Linux workloads. Hosts without it continue to boot Omarchy normally.\n- Send a diagnostic bundle with a structured bug report when hardware or startup problems arise.\n\nThe Precision Touchpad pinch bridge is experimental and disabled by default. Graphics acceleration depends on the Windows driver; automatic CPU rendering is available when the GPU path fails. An "
-    },
-    {
-     "tag": "runtime-v1-r18",
-     "title": "WINQ-EMU r18 runtime for Try Omarchy v1.0.0",
-     "at": "2026-09-22T23:22:25Z",
-     "pre": false,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-v1-r18",
-     "body": "WINQ-EMU r18 support archives for Try Omarchy v1.0.0. These are runtime and corresponding source assets, not a standalone Try Omarchy launcher release.\n\nBuilt from the source-locked recipe at commit 5b01ecfe6b068a4bc53bde2b9a95a7b9e33b3d18 in [Runtime run 35794436367](https://github.com/omacom/try-omarchy-windows/actions/runs/35794436367). `SHA256SUMS` covers both archives. The Windows Precision Touchpad pinch bridge in this runtime remains opt-in."
     },
     {
      "tag": "v0.0.20-preview",
@@ -2730,14 +2630,6 @@
      "body": "- Fixed the launcher quitting on its own after about half an hour. Omarchy kept running, but the Windows key and every Windows shortcut went back to Windows, and the window could no longer be closed normally.\n- Fixed setup blaming your connection when the real problem was a full disk.\n- Removed a stall of about a minute when the bundled runtime rolled back to its previous version.\n- Added resumable downloads so an interrupted setup continues where it stopped instead of fetching the payload again, with bounded retries when antivirus or indexing briefly locks a finished file.\n- Added version details to the launcher, so Explorer, Task Manager and the Windows permission prompt now show Try Omarchy instead of a blank entry.\n- Added a source-locked CI build for the patched Windows QEMU runtime, including matching source, licenses, package inventory, provenance, and per-file hashes.\n- Added isolated signed test launchers so runtime candidates can be exercised without changing the production payload.\n- Hardened runtime packaging and validated clean setup, CPU fallback, scoped Windows-key handling, clipboard sharing, shutdown, relaunch, and persistent guest data in a nested Windows VM.\n- Made text clipboard sharing survive late guest startup, Wayland reconnects, early Windows copies, and temporary Windows clipboard contention.\n- Updated the guest image to nautilus 50.3 and fd 10.5.\n- Known limitation: Win+L still locks Windows instead of reaching Omarchy. Windows reserves that shortcut and no application can intercept it, so rebind the Omarchy action if you need it.\n\nThanks to [Tom "
     },
     {
-     "tag": "runtime-ci-alpha10-r1",
-     "title": "WINQ-EMU alpha10 source build test 1",
-     "at": "2026-08-30T13:32:35Z",
-     "pre": true,
-     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/runtime-ci-alpha10-r1",
-     "body": "Test-only runtime built from locked source in GitHub Actions. Includes corresponding source and checksums. Not a Try Omarchy release."
-    },
-    {
      "tag": "v0.0.7-preview",
      "title": "v0.0.7-preview",
      "at": "2026-08-30T04:16:04Z",
@@ -2797,7 +2689,7 @@
   },
   "btsouth/ceiling": {
    "stars": 34,
-   "pushedAt": "2026-11-27T15:09:51Z",
+   "pushedAt": "2026-11-29T15:51:12Z",
    "latest": "v1.5.53",
    "releaseDates": [
     "2026-11-27T15:39:07Z",
@@ -3211,7 +3103,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-11-28T08:45:50Z",
+   "pushedAt": "2026-11-29T16:50:22Z",
    "latest": "v1.3.9",
    "releaseDates": [
     "2026-11-03T01:23:04Z",
@@ -3373,7 +3265,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-11-24T07:44:50Z",
+   "pushedAt": "2026-11-29T16:13:04Z",
    "latest": "v0.21.1",
    "releaseDates": [
     "2026-09-27T01:46:35Z",
@@ -5735,7 +5627,7 @@
   ],
   [
    "2026-11-29",
-   12
+   28
   ]
  ]
 }
