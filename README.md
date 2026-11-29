@@ -57,7 +57,7 @@ deploys the site. [btsouth/btso-watch](https://github.com/btsouth/btso-watch), a
 Worker on a cron, triggers it with a `repository_dispatch` within minutes of a new release and every 6 hours for stars
 and the activity calendar. The workflow's own daily schedule is only a safety net. The homepage
 hero also polls GitHub's public events API in the browser, so new pushes and releases show up
-within a few minutes without a rebuild.
+within about ten minutes without a rebuild.
 
 Adding an app: add an entry to `projects.json` (and any images under `public/assets/projects/`),
 then run the fetch script.

@@ -91,7 +91,7 @@ export function updateNavCount() {
 }
 updateNavCount();
 
-// Pages are built hourly, so relative times are recomputed in the browser.
+// Pages are rebuilt every few hours, so relative times are recomputed in the browser.
 export function refreshTimes(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-ago]').forEach((el) => {
     el.textContent = (el.dataset.agoPrefix ?? '') + ago(el.dataset.ago ?? '');

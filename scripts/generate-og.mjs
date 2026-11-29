@@ -1,6 +1,6 @@
 // Social preview images (1200x630) for the homepage, ship log, Omarchy hub and
 // every app page, drawn from the same data as the site. Runs before each build,
-// so the images follow the hourly-ish data refreshes.
+// so the images follow the data refreshes.
 //
 // Text is monospace JetBrains Mono from scripts/og-fonts (SIL OFL), loaded
 // explicitly so the build machine renders exactly what you see locally.

@@ -124,8 +124,9 @@ section.blk { padding: 96px 0 0; }
 .blk-head p:not(.eyebrow) { margin: 10px 0 0; color: var(--fg2); max-width: 60ch; }
 .link { font: 500 14px/1 "JetBrains Mono", monospace; color: var(--fg2); display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 9px; transition: color .15s, border-color .15s; white-space: nowrap; }
 .link:hover { color: var(--fg); border-color: var(--fg3); }
-.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); }
-.rv.in { opacity: 1; transform: none; }
+/* Hidden only once scripts are running (html.js), so the page still reads if they fail. */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1); }
+.js .rv.in { opacity: 1; transform: none; }
 
 /* Icon / monogram */
 .ico { width: 38px; height: 38px; border-radius: 10px; flex: none; display: grid; place-items: center; overflow: hidden; background: color-mix(in oklab, var(--pc, var(--accent)) 18%, var(--bg3)); border: 1px solid color-mix(in oklab, var(--pc, var(--accent)) 30%, var(--line)); font: 800 13px/1 "JetBrains Mono", monospace; color: var(--pci); }
@@ -354,7 +355,7 @@ footer.ft .links { display: flex; gap: 18px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rv { opacity: 1; transform: none; }
+  .js .rv { opacity: 1; transform: none; }
 }
 
 /* Site additions */
