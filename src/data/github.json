@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-29T19:20:32.753Z",
+ "generatedAt": "2026-11-29T19:25:36.556Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -984,9 +984,10 @@
   },
   "btsouth/omakade": {
    "stars": 459,
-   "pushedAt": "2026-11-29T19:12:28Z",
-   "latest": "v1.19.0",
+   "pushedAt": "2026-11-29T19:25:08Z",
+   "latest": "v1.19.1",
    "releaseDates": [
+    "2026-11-29T19:22:32Z",
     "2026-11-15T12:43:36Z",
     "2026-10-26T03:31:22Z",
     "2026-10-18T23:21:52Z",
@@ -1021,6 +1022,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v1.19.1",
+     "title": "Omakade 1.19.1",
+     "at": "2026-11-29T19:22:32Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v1.19.1",
+     "body": "Covers load again on Qt 6.12.1, and Stop, search, Recent and Game Mode fixes.\n\n- Covers load again on current Arch with Qt 6.12.1. They stayed blank there.\n- Achievement icons show for recent Steam games again. Steam stopped serving them from the\n  address its achievement list still gives.\n- Leaving Game Mode no longer turns off the television when it is the only display still on.\n- Stop on a non-Steam shortcut closes what Steam started for that shortcut. It used to\n  close everything running from the shortcut's folder, which other programs can share.\n- Stop on a Steam game with no install folder of its own closes only what Steam started for\n  it. It could close every game running from the Steam library.\n- STOP on Home's Now Playing asks before it ends a game. Afterwards focus goes back to the\n  top bar, and the row no longer drops out early while the game is still running.\n- Search ignores trademark signs, accents and punctuation and matches words in any order,\n  so \"dark souls iii\" finds DARK SOULS™ III and \"zelda breath\" finds Breath of the Wild.\n  With console cards on, a search lists the games it finds instead of their consoles.\n- Recent shows the 50 games played last, newest first. Home's VIEW ALL no longer changes\n  the library's saved sort.\n- Game Mode: achievements and the Organize section are sized for a television, RomM,\n  RPCS3, PPSSPP and melonDS can be picked as a source, FILTERS is highlighted while a\n  filter is on, and Back and CLEAR FILTERS also clear genre, decade, platform and review\n  filters.\n\n\n### Requirements\n\n- x86_64: glibc 2.38 or newer and qt6-ba"
+    },
     {
      "tag": "v1.19.0",
      "title": "Omakade 1.19.0",
@@ -5645,7 +5654,7 @@
   ],
   [
    "2026-11-29",
-   74
+   77
   ]
  ]
 }
