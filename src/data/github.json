@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-29T19:30:28.666Z",
+ "generatedAt": "2026-11-29T19:50:29.882Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
-   "pushedAt": "2026-11-29T19:08:30Z",
+   "pushedAt": "2026-11-29T19:48:33Z",
    "latest": "v2.4.4",
    "releaseDates": [
     "2026-11-29T05:54:17Z",
@@ -2699,8 +2699,9 @@
   "btsouth/ceiling": {
    "stars": 34,
    "pushedAt": "2026-11-29T19:12:26Z",
-   "latest": "v1.5.53",
+   "latest": "v1.5.54",
    "releaseDates": [
+    "2026-11-29T19:46:35Z",
     "2026-11-27T15:39:07Z",
     "2026-11-26T19:17:49Z",
     "2026-11-09T03:26:38Z",
@@ -2748,6 +2749,14 @@
     "2026-07-14T05:04:40Z"
    ],
    "releases": [
+    {
+     "tag": "v1.5.54",
+     "title": "Ceiling 1.5.54",
+     "at": "2026-11-29T19:46:35Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/ceiling/releases/tag/v1.5.54",
+     "body": "## [Ceiling] 1.5.54 - 2026-11-29\n\nUpdate checks keep running in the background, a failed refresh keeps your last good reading marked as stale, and agent session discovery only contacts the SSH hosts you list.\n\n### Changed\n- **Agent session discovery only contacts your listed SSH hosts.** Ceiling no longer connects to every online Tailscale device. It checks only the hosts in the SSH hosts setting, four at a time. If you relied on devices being found automatically, add them to that setting.\n\n### Fixed\n- **Update checks keep running.** Ceiling now checks for updates every 6 hours and retries after a failure, instead of checking once at startup. A stalled download now fails after 60 seconds instead of hanging.\n- **Install on quit works from the tray menu.** Quit from the tray now installs a downloaded update the same way the Quit command does, and a dismissed update is not announced again by background checks.\n- **A failed refresh keeps your last reading.** When a provider fails to refresh, its last good reading stays for up to 24 hours, marked as stale with the reason, instead of being replaced by an error. The flyout, float bar and strip show which readings are stale, and the dashboard footer says when the last fetch failed.\n- **Clearer tray tooltip.** The tray tooltip shows one line per provider with the same window and account as the strip, and names the state instead of showing 0% or 100%.\n- **Claude stays signed in when saving a refreshed token fails.** Ceiling keeps the new token and retries the save on each refresh.\n- **PowerToys shows unavailable instead of 0%** for a"
+    },
     {
      "tag": "v1.5.53",
      "title": "Ceiling 1.5.53",
@@ -5654,7 +5663,7 @@
   ],
   [
    "2026-11-29",
-   79
+   87
   ]
  ]
 }
