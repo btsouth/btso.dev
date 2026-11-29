@@ -68,7 +68,7 @@ const appSchema = {
       <div>
         <p class="eyebrow">Interactive Weather Lab</p>
         <h2>Part 107 METAR Token Decoder</h2>
-        <p>Tap any weather token to decode winds, visibility, ceilings, and automatic 14 CFR §107.51(c) max drone altitude limits.</p>
+        <p>Tap any weather token to decode winds, visibility, ceilings, and automatic 14 CFR §107.51(d) max drone altitude limits.</p>
       </div>
     </div>
     <Chart107MetarWidget />
@@ -140,7 +140,7 @@ const appSchema = {
   .c107-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(760px 520px at 78% 35%, color-mix(in oklab, #38bdf8 18%, transparent), transparent 72%); }
   .c107-hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 48px; align-items: start; }
   .c107-icon { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 12px 30px var(--shade); margin-bottom: 20px; }
-  .c107-copy .eyebrow { color: #38bdf8; }
+  .c107-copy .eyebrow { color: var(--c-sky); }
   .c107-copy h1 { margin: 0; font: 700 clamp(44px, 6vw, 70px)/1 "JetBrains Mono", monospace; letter-spacing: -0.05em; }
   .lede { margin: 18px 0 0; max-width: 52ch; color: var(--fg2); font-size: 17px; line-height: 1.6; }
   .c107-copy .acts { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
@@ -148,7 +148,7 @@ const appSchema = {
   .facts li { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg2); font-size: 14px; line-height: 1.5; }
   .facts b { display: block; margin-bottom: 2px; color: var(--fg); font: 600 13px/1.4 "JetBrains Mono", monospace; }
   .facts a, .c107-help a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-  .c107-try { margin: 0 0 12px; text-align: center; font: 600 12px/1 "JetBrains Mono", monospace; color: #38bdf8; }
+  .c107-try { margin: 0 0 12px; text-align: center; font: 600 12px/1 "JetBrains Mono", monospace; color: var(--c-sky); }
   .c107-fig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .c107-fig-card {
     padding: 18px 20px;
@@ -161,14 +161,14 @@ const appSchema = {
     align-content: start;
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
-  .c107-fig-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .c107-fig-card:hover { border-color: var(--c-sky); transform: translateY(-2px); }
   .c107-fig-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .c107-fig-num { font: 800 12px/1 "JetBrains Mono", monospace; color: #38bdf8; letter-spacing: 0.04em; text-transform: uppercase; }
+  .c107-fig-num { font: 800 12px/1 "JetBrains Mono", monospace; color: var(--c-sky); letter-spacing: 0.04em; text-transform: uppercase; }
   .c107-fig-tag { padding: 3px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--fg3); font: 700 10.5px/1 "JetBrains Mono", monospace; }
-  .c107-fig-tag.is-free { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10b981; }
+  .c107-fig-tag.is-free { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: var(--c-green); }
   .c107-fig-card h3 { margin: 0; font: 700 16px/1.3 "JetBrains Mono", monospace; color: var(--fg); }
   .c107-fig-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg2); }
-  .c107-fig-link { font: 700 12.5px/1 "JetBrains Mono", monospace; color: #38bdf8; margin-top: 4px; }
+  .c107-fig-link { font: 700 12.5px/1 "JetBrains Mono", monospace; color: var(--c-sky); margin-top: 4px; }
   .c107-shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(195px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
   .c107-shots img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); scroll-snap-align: start; background: #080f1c; }
   .c107-help { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

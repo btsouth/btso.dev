@@ -5,7 +5,7 @@ const SAMPLES = [
     label: '1. Low Ceiling Trap (KINK)',
     status: 'CAUTION — MAX 200 FT AGL',
     tone: 'warn',
-    legal: 'Ceiling is 700 ft AGL (BKN007). Under 14 CFR §107.51(c), staying 500 ft below clouds caps your drone at 200 ft AGL — not 400 ft.',
+    legal: 'Ceiling is 700 ft AGL (BKN007). Under 14 CFR §107.51(d), staying 500 ft below clouds caps your drone at 200 ft AGL — not 400 ft.',
     tokens: [
       { raw: 'METAR', role: 'Report Type', desc: 'Routine hourly aviation weather observation.' },
       { raw: 'KINK', role: 'Station (ICAO)', desc: 'Wink, Texas (FAA Figure 12 exam station).' },
@@ -25,13 +25,13 @@ const SAMPLES = [
     label: '2. Illegal Visibility (KLAX)',
     status: 'ILLEGAL — BELOW 3 SM VISIBILITY',
     tone: 'danger',
-    legal: 'Visibility is 1 1/2 SM, below the 3 statute mile minimum under 14 CFR §107.51(b). OVC004 (400 ft ceiling) also leaves zero room for 500 ft cloud clearance.',
+    legal: 'Visibility is 1 1/2 SM, below the 3 statute mile minimum under 14 CFR §107.51(c). OVC004 (400 ft ceiling) also leaves zero room for 500 ft cloud clearance.',
     tokens: [
       { raw: 'SPECI', role: 'Report Type', desc: 'Unscheduled special weather report issued for significant changes.' },
       { raw: 'KLAX', role: 'Station (ICAO)', desc: 'Los Angeles International Airport.' },
       { raw: '141353Z', role: 'Day & Time (UTC)', desc: '14th day of the month at 13:53 Zulu.' },
       { raw: '24004KT', role: 'Wind', desc: 'Wind from 240° true at 4 knots.' },
-      { raw: '1 1/2SM', role: 'Visibility (Illegal)', desc: '1.5 statute miles — illegal under §107.51(b) (requires at least 3 SM).' },
+      { raw: '1 1/2SM', role: 'Visibility (Illegal)', desc: '1.5 statute miles — illegal under §107.51(c) (requires at least 3 SM).' },
       { raw: 'BR', role: 'Weather', desc: 'Mist (BR = French "brume"). Reduces visibility between 5/8 and 6 SM.' },
       { raw: 'OVC004', role: 'Official Ceiling', desc: 'Overcast at 400 ft AGL. Cannot stay 500 ft below clouds.' },
       { raw: '14/13', role: 'Temp / Dewpoint', desc: '14°C temp, 13°C dewpoint — 1°C spread indicates fog/mist conditions.' },
@@ -43,7 +43,7 @@ const SAMPLES = [
     label: '3. Scattered vs. Ceiling (KMDW)',
     status: 'CAUTION — 500 FT BELOW FEW008',
     tone: 'warn',
-    legal: 'FEW008 and SCT012 are NOT official ceilings (official ceiling is BKN035 at 3,500 ft), but §107.51(c) still requires 500 ft vertical clearance below ANY cloud — capping you at 300 ft AGL under FEW008.',
+    legal: 'FEW008 and SCT012 are NOT official ceilings (official ceiling is BKN035 at 3,500 ft), but §107.51(d) still requires 500 ft vertical clearance below ANY cloud — capping you at 300 ft AGL under FEW008.',
     tokens: [
       { raw: 'METAR', role: 'Report Type', desc: 'Routine hourly aviation weather report.' },
       { raw: 'KMDW', role: 'Station (ICAO)', desc: 'Chicago Midway International Airport.' },
@@ -80,7 +80,7 @@ const SAMPLES = [
 
   <div class="c107-m-legal is-warn" data-legal-box>
     <b data-legal-status>CAUTION — MAX 200 FT AGL</b>
-    <p data-legal-text>Ceiling is 700 ft AGL (BKN007). Under 14 CFR §107.51(c), staying 500 ft below clouds caps your drone at 200 ft AGL — not 400 ft.</p>
+    <p data-legal-text>Ceiling is 700 ft AGL (BKN007). Under 14 CFR §107.51(d), staying 500 ft below clouds caps your drone at 200 ft AGL — not 400 ft.</p>
   </div>
 
   <script type="application/json" data-metar-samples set:html={JSON.stringify(SAMPLES).replace(/</g, '\\u003c')} />
@@ -158,8 +158,8 @@ const SAMPLES = [
   }
   .c107-m-tab.is-active {
     background: rgba(56, 189, 248, 0.16);
-    border-color: #38bdf8;
-    color: #38bdf8;
+    border-color: var(--c-sky);
+    color: var(--c-sky);
   }
   .c107-m-tokens { display: flex; flex-wrap: wrap; gap: 8px; }
   .c107-m-tokens :global(.c107-tok) {
@@ -185,7 +185,7 @@ const SAMPLES = [
     gap: 6px;
   }
   .c107-m-dhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .c107-m-dhead b { font: 800 16px/1 "JetBrains Mono", monospace; color: #38bdf8; }
+  .c107-m-dhead b { font: 800 16px/1 "JetBrains Mono", monospace; color: var(--c-sky); }
   .c107-m-dhead span { font: 600 12px/1 "JetBrains Mono", monospace; color: var(--fg3); }
   .c107-m-detail p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--fg2); }
   .c107-m-legal {
@@ -200,7 +200,7 @@ const SAMPLES = [
     border-color: rgba(239, 68, 68, 0.5);
     background: rgba(239, 68, 68, 0.12);
   }
-  .c107-m-legal b { font: 800 12.5px/1.2 "JetBrains Mono", monospace; color: #f59e0b; }
-  .c107-m-legal.is-danger b { color: #f87171; }
+  .c107-m-legal b { font: 800 12.5px/1.2 "JetBrains Mono", monospace; color: var(--c-amber); }
+  .c107-m-legal.is-danger b { color: var(--c-red); }
   .c107-m-legal p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg2); }
 </style>
