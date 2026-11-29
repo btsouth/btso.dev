@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-29T18:31:04.907Z",
+ "generatedAt": "2026-11-29T19:15:39.547Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
-   "pushedAt": "2026-11-29T18:22:43Z",
+   "pushedAt": "2026-11-29T19:08:30Z",
    "latest": "v2.4.4",
    "releaseDates": [
     "2026-11-29T05:54:17Z",
@@ -984,7 +984,7 @@
   },
   "btsouth/omakade": {
    "stars": 459,
-   "pushedAt": "2026-11-29T18:24:44Z",
+   "pushedAt": "2026-11-29T19:12:28Z",
    "latest": "v1.19.0",
    "releaseDates": [
     "2026-11-15T12:43:36Z",
@@ -2689,7 +2689,7 @@
   },
   "btsouth/ceiling": {
    "stars": 34,
-   "pushedAt": "2026-11-29T17:58:04Z",
+   "pushedAt": "2026-11-29T19:12:26Z",
    "latest": "v1.5.53",
    "releaseDates": [
     "2026-11-27T15:39:07Z",
@@ -3103,9 +3103,10 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-11-29T17:34:03Z",
-   "latest": "v1.3.9",
+   "pushedAt": "2026-11-29T19:00:20Z",
+   "latest": "v1.3.10",
    "releaseDates": [
+    "2026-11-29T19:13:36Z",
     "2026-11-03T01:23:04Z",
     "2026-10-31T00:05:30Z",
     "2026-09-30T20:00:45Z",
@@ -3125,6 +3126,14 @@
     "2026-07-17T05:27:11Z"
    ],
    "releases": [
+    {
+     "tag": "v1.3.10",
+     "title": "Cubby Clipboard v1.3.10",
+     "at": "2026-11-29T19:13:36Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/cubby-clipboard/releases/tag/v1.3.10",
+     "body": "### Fixed\n- Clips filed in a folder are kept. Retention no longer ages them out or counts them against the item limit, and Clear unpinned leaves them alone.\n- Deleted clips and cleared history no longer linger in the history backup file. A fresh backup is written about 30 seconds later.\n- History imported from Ditto or a backup gets the full keep for window instead of being aged out right away.\n- Image clips in a portable install keep working after the portable folder is moved.\n- Pasting an image whose original file is missing now shows an error instead of pasting a small thumbnail.\n- Forget on clear only removes the clip that was just copied, not an older kept copy of the same thing.\n- Pressing the paste key twice quickly no longer pastes twice.\n- Clicking a button in the flyout no longer takes keyboard control away from the list, and the flyout order updates after a paste.\n- In History, the arrow keys work as soon as the window opens, and Down and Enter work from the search box.\n- The More actions button only shows where it opens a menu.\n- Search matches every word in any order (use quotes to keep a phrase together) and shows a snippet when the match is further into the clip.\n- Rescan text no longer leaves an image stuck in pending when it already has text.\n\n### Changed\n- Very large images (over 48 megapixels or 16,384 pixels on a side) are no longer captured.\n- Text clips now age by the later of when they were copied and when they were last used, as images already did.\n\n### Security\n- Updated dependencies, including fixes for RustSec advisories in url and cookie."
+    },
     {
      "tag": "v1.3.9",
      "title": "Cubby Clipboard v1.3.9",
@@ -5636,7 +5645,7 @@
   ],
   [
    "2026-11-29",
-   60
+   71
   ]
  ]
 }
