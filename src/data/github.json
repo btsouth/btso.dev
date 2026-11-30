@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T02:00:32.693Z",
+ "generatedAt": "2026-11-30T02:40:35.459Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -1299,9 +1299,10 @@
   },
   "btsouth/omaroll": {
    "stars": 85,
-   "pushedAt": "2026-11-30T01:00:55Z",
-   "latest": "v1.20.0",
+   "pushedAt": "2026-11-30T02:19:09Z",
+   "latest": "v1.20.1",
    "releaseDates": [
+    "2026-11-30T02:38:24Z",
     "2026-11-16T23:49:06Z",
     "2026-11-15T05:35:03Z",
     "2026-11-12T22:29:00Z",
@@ -1335,6 +1336,14 @@
     "2026-09-02T01:06:06Z"
    ],
    "releases": [
+    {
+     "tag": "v1.20.1",
+     "title": "Omaroll 1.20.1",
+     "at": "2026-11-30T02:38:24Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaroll/releases/tag/v1.20.1",
+     "body": "Security, reliability and keyboard fixes.\n[Install or update](https://github.com/btsouth/omaroll#install-or-update).\n\n### Security\n\n- A picture that is really a PostScript or PDF file is no longer handed to\n  Ghostscript by ImageMagick while Omaroll reads its date or details.\n- The single instance socket moved out of `/tmp` into your runtime folder,\n  where only you can reach it, and a launch only hands its files to an\n  Omaroll running as you.\n\n### Changed\n\n- Compare is now `U`. `K` was bound to both Move up and Compare, and only\n  Compare ran; `K` now moves up.\n\n### Fixed\n\n- A picture saved by an editor that writes a new file over the old one, such\n  as GIMP or Pinta, stays in its albums and tags.\n- A file in an album that was moved and could not be read no longer lets a\n  new file at its old path take its place.\n- Permanent delete takes the picture's `.xmp` sidecar, linked ones included,\n  and the prompt says so. A sidecar that could not be deleted is reported.\n- Renaming a tag to a path such as `Animals/cat` beside a tag `animals` keeps\n  the existing spelling instead of making a second parent.\n- File keys such as `Shift+Del`, `V` and `Ctrl+H` no longer act on the grid\n  while the sidebar has the keyboard.\n- Opening Omaroll while it is quitting starts it, and the last backup is\n  written before the new window takes over.\n- A sidebar row asked for while the library was still updating is shown\n  reliably.\n- Restore last good backup, with only the copies kept before restores left,\n  uses the newest one even when two were kept moments apart."
+    },
     {
      "tag": "v1.20.0",
      "title": "Omaroll 1.20.0",
@@ -5672,11 +5681,11 @@
   ],
   [
    "2026-11-29",
-   110
+   111
   ],
   [
    "2026-11-30",
-   2
+   3
   ]
  ]
 }
