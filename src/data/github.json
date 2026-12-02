@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T22:25:32.072Z",
+ "generatedAt": "2026-12-02T23:20:33.928Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -1596,9 +1596,10 @@
   },
   "btsouth/omaframe": {
    "stars": 15,
-   "pushedAt": "2026-11-06T02:02:10Z",
-   "latest": "v0.11.2",
+   "pushedAt": "2026-12-02T23:16:28Z",
+   "latest": "v0.12.0",
    "releaseDates": [
+    "2026-12-02T23:19:33Z",
     "2026-10-11T16:10:58Z",
     "2026-10-10T12:58:02Z",
     "2026-10-10T07:45:40Z",
@@ -1623,6 +1624,14 @@
     "2026-09-28T12:15:00Z"
    ],
    "releases": [
+    {
+     "tag": "v0.12.0",
+     "title": "Omaframe 0.12.0",
+     "at": "2026-12-02T23:19:33Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaframe/releases/tag/v0.12.0",
+     "body": "Screenshots can now skip the finish chooser.\n\n- **Skip the finish chooser.** Turn it on in Settings, next to Save\n  screenshots automatically. A window, area or whole-display screenshot is\n  copied as soon as you select it, in Raw without a frame, and saved too when\n  automatic saving is on. The finish you picked in the chooser stays\n  remembered for the chooser. The Screenshot copied notification\n  confirms it, and clicking it opens the editor, where the finish, Pin and\n  marks are still available. The chooser's Hide possible secrets prompt is\n  skipped too, so look before you paste. Scrolling captures still end in the\n  chooser, and a screenshot that cannot be saved or copied opens the chooser\n  with its retry, so nothing is lost. The setting is off by default.\n- **A key for the chooser.** Settings can bind Ctrl+Print to a screenshot that\n  always ends in the finish chooser, when the key is free. Print, Alt+Print\n  and Shift+Print are not changed.\n- **`--direct` and `--chooser`.** `omaframe --capture --direct` skips the\n  chooser for one screenshot and `omaframe --capture --chooser` always shows\n  it, whatever the setting. They work with no option, `--screen`, `--repeat`\n  and `--delay`, and a running Omaframe honors them.\n- **Esc closes the floating editor.** In the editor that opens from the\n  finish chooser or from a screenshot's notification, Esc still finishes\n  text, cancels a drag, clears the selection and resets the tool first. With\n  nothing left to cancel it now closes the screenshot instead of going back\n  to the finish chooser. Nothing is copied, and marks you"
+    },
     {
      "tag": "v0.11.2",
      "title": "Omaframe 0.11.2",
@@ -5693,7 +5702,7 @@
   ],
   [
    "2026-12-02",
-   35
+   38
   ]
  ]
 }
