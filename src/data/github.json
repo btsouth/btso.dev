@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T00:18:13.162Z",
+ "generatedAt": "2026-12-02T01:10:33.060Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -993,7 +993,7 @@
   },
   "btsouth/omakade": {
    "stars": 461,
-   "pushedAt": "2026-12-01T22:44:16Z",
+   "pushedAt": "2026-12-02T01:09:16Z",
    "latest": "v1.19.1",
    "releaseDates": [
     "2026-11-29T19:22:32Z",
@@ -2716,7 +2716,7 @@
   },
   "btsouth/ceiling": {
    "stars": 35,
-   "pushedAt": "2026-12-01T07:59:38Z",
+   "pushedAt": "2026-12-02T00:58:27Z",
    "latest": "v1.5.54",
    "releaseDates": [
     "2026-11-29T19:46:35Z",
@@ -3310,7 +3310,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-12-01T08:00:27Z",
+   "pushedAt": "2026-12-02T00:58:43Z",
    "latest": "v0.22.0",
    "releaseDates": [
     "2026-11-29T18:23:29Z",
@@ -5689,11 +5689,11 @@
   ],
   [
    "2026-12-01",
-   33
+   35
   ],
   [
    "2026-12-02",
-   1
+   2
   ]
  ]
 }
