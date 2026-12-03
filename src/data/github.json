@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T01:35:32.488Z",
+ "generatedAt": "2026-12-03T02:15:33.525Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 247,
@@ -2253,9 +2253,10 @@
   },
   "btsouth/omalink": {
    "stars": 11,
-   "pushedAt": "2026-10-18T14:12:21Z",
-   "latest": "v0.5.2",
+   "pushedAt": "2026-12-03T02:11:07Z",
+   "latest": "v0.5.3",
    "releaseDates": [
+    "2026-12-03T02:11:08Z",
     "2026-10-09T01:43:59Z",
     "2026-10-02T00:45:06Z",
     "2026-10-02T00:11:22Z",
@@ -2264,6 +2265,14 @@
     "2026-09-16T02:49:08Z"
    ],
    "releases": [
+    {
+     "tag": "v0.5.3",
+     "title": "OmaLink 0.5.3: Hidden texts and short-code senders",
+     "at": "2026-12-03T02:11:08Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omalink/releases/tag/v0.5.3",
+     "body": "Fixes for texts and one-time codes.\n\n- OmaLink says when the phone hid a text. Android 15 and newer hide texts that contain one-time codes from KDE Connect, so the code never reaches the computer. OmaLink shows \"Text hidden by your phone\" for those instead of a blank message.\n- The code popup appears for texts from short-code senders such as 98626. The sender's number looked like a second code, so no popup appeared.\n- A promo title no longer turns an ordinary text into a code popup.\n- Texts the phone shows before history syncs are listed above older unread threads.\n\nUpdate with `omarchy plugin update`."
+    },
     {
      "tag": "v0.5.2",
      "title": "OmaLink 0.5.2: Colors on Qt 6.12",
@@ -5702,11 +5711,11 @@
   ],
   [
    "2026-12-02",
-   118
+   124
   ],
   [
    "2026-12-03",
-   2
+   3
   ]
  ]
 }
