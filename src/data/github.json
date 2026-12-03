@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T21:25:34.017Z",
+ "generatedAt": "2026-12-03T22:15:44.790Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
@@ -2401,9 +2401,10 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 797,
-   "pushedAt": "2026-12-03T04:07:33Z",
-   "latest": "v0.15.0",
+   "pushedAt": "2026-12-03T22:11:58Z",
+   "latest": "v0.16.0",
    "releaseDates": [
+    "2026-12-03T22:11:58Z",
     "2026-11-11T00:03:58Z",
     "2026-11-08T15:21:38Z",
     "2026-10-26T03:07:09Z",
@@ -2442,6 +2443,14 @@
     "2026-08-28T00:49:21Z"
    ],
    "releases": [
+    {
+     "tag": "v0.16.0",
+     "title": "v0.16.0",
+     "at": "2026-12-03T22:11:58Z",
+     "pre": false,
+     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.16.0",
+     "body": "`v0.16.0` fixes Omarchy freezing when one Vulkan app closes and another starts, keeps `omarchy refresh pacman` and Omarchy channel switches working, gives every display its own pointer, and makes full screen and startup smoother.\n\n# Features\n\n* With more than one display, each window has its own pointer mapped to its own screen, wherever the screens are arranged and whatever their size, scale or rotation (#425, #424)\n* Omarchy's window appears with its desktop already drawn. The loading window stays up until the wallpaper, the bar and the first frame are on screen (#412, #430)\n\n# Fixes\n\n* Fix the whole guest freezing when a Vulkan app such as vkcube or Zed closes and another one starts (#416, #407)\n* Fix `omarchy refresh pacman`, Omarchy channel switches and reinstalling Omarchy's packages failing on a dependency error and leaving the package setup broken. Existing installs get the fixed commands on their next start, before Update > Omarchy, and an install a failed refresh already broke is put back (#411, #414, #408)\n* Fix Ghostty showing no window on Intel graphics that offer OpenGL 4.2 (#417, #383)\n* Fix Ghostty showing an empty window on AMD graphics (#405, #383)\n* Fix red and blue showing swapped in Vulkan windows on Intel graphics (#404, #400)\n* Fix the Omarchy window staying black for the whole session on some AMD graphics cards after the loading window lifts (#399, #358)\n* Fix QEMU's empty window, or a second Try Omarchy taskbar button, showing for a moment while Omarchy starts (#415, #413, #419, #421, #430)\n* Fix the window appearing at the wrong size after a displa"
+    },
     {
      "tag": "v0.15.0",
      "title": "v0.15.0",
@@ -5715,7 +5724,7 @@
   ],
   [
    "2026-12-03",
-   29
+   30
   ]
  ]
 }
