@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T00:18:16.947Z",
+ "generatedAt": "2026-12-04T04:10:30.827Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
@@ -1299,9 +1299,10 @@
   },
   "btsouth/omaroll": {
    "stars": 86,
-   "pushedAt": "2026-12-04T00:08:26Z",
-   "latest": "v1.20.1",
+   "pushedAt": "2026-12-04T03:39:53Z",
+   "latest": "v1.21.0",
    "releaseDates": [
+    "2026-12-04T04:06:06Z",
     "2026-11-30T02:38:24Z",
     "2026-11-16T23:49:06Z",
     "2026-11-15T05:35:03Z",
@@ -1336,6 +1337,14 @@
     "2026-09-02T01:06:06Z"
    ],
    "releases": [
+    {
+     "tag": "v1.21.0",
+     "title": "Omaroll 1.21.0",
+     "at": "2026-12-04T04:06:06Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaroll/releases/tag/v1.21.0",
+     "body": "### Added\n\n- Text follows Omarchy's text size (`omarchy display text size`), live, as\n  Omarchy's own apps do. Menus, pills, bars and rows grow with larger text. At\n  the largest size in a very small window, some sheets get crowded.\n- Set as background is offered for videos Omarchy plays as a live background\n  (MP4, M4V, MOV, WebM, MKV and AVI), not only for pictures.\n\n### Changed\n\n- PDFs are read in your document viewer (Papers on Omarchy) instead of inside\n  Omaroll. Enter, a double click or Space on a PDF in the library opens it\n  there, and so does opening a PDF from the file manager. The library still\n  lists, previews and searches PDFs.\n- A PDF's preview is its pages, one under the next, to scroll or drag through,\n  with an Open in Document Viewer button below them. The find, page and text\n  selection controls that covered the bottom of the page are gone.\n- Omaroll no longer offers to open PDFs from other apps, and\n  `omaroll --set-default pdf` is refused. If Omaroll was your PDF app, it gives\n  PDFs back once, to the app it replaced or to Papers.\n- Omaroll is now the library beside Omarchy's own apps rather than a\n  replacement for its viewer. Omarchy's own viewer keeps opening pictures and\n  videos you double-click, and the empty library no longer offers Set as\n  default viewer. `omaroll --set-default` and the switch in Settings stay for\n  anyone who wants Omaroll's viewer there instead.\n- Annotate opens the picture in Omasnap, Omarchy's editor since it replaced\n  Tensaku, and saves the result as a new PNG. Tensaku is still used where it\n  is the only one installed."
+    },
     {
      "tag": "v1.20.1",
      "title": "Omaroll 1.20.1",
@@ -5724,11 +5733,11 @@
   ],
   [
    "2026-12-03",
-   44
+   56
   ],
   [
    "2026-12-04",
-   0
+   1
   ]
  ]
 }
