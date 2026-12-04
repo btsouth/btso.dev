@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T22:15:44.790Z",
+ "generatedAt": "2026-12-04T00:18:16.947Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
@@ -1299,7 +1299,7 @@
   },
   "btsouth/omaroll": {
    "stars": 86,
-   "pushedAt": "2026-12-03T03:57:32Z",
+   "pushedAt": "2026-12-04T00:08:26Z",
    "latest": "v1.20.1",
    "releaseDates": [
     "2026-11-30T02:38:24Z",
@@ -2401,7 +2401,7 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 797,
-   "pushedAt": "2026-12-03T22:11:58Z",
+   "pushedAt": "2026-12-03T23:25:47Z",
    "latest": "v0.16.0",
    "releaseDates": [
     "2026-12-03T22:11:58Z",
@@ -5724,7 +5724,11 @@
   ],
   [
    "2026-12-03",
-   30
+   44
+  ],
+  [
+   "2026-12-04",
+   0
   ]
  ]
 }
