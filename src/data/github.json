@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T09:45:30.376Z",
+ "generatedAt": "2026-12-05T11:43:31.792Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
@@ -992,7 +992,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 461,
+   "stars": 462,
    "pushedAt": "2026-12-05T02:13:13Z",
    "latest": "v1.19.2",
    "releaseDates": [
@@ -5750,7 +5750,7 @@
   ],
   [
    "2026-12-05",
-   10
+   12
   ]
  ]
 }
