@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T00:18:10.573Z",
+ "generatedAt": "2026-12-05T02:15:33.542Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
@@ -993,9 +993,10 @@
   },
   "btsouth/omakade": {
    "stars": 461,
-   "pushedAt": "2026-12-02T01:09:16Z",
-   "latest": "v1.19.1",
+   "pushedAt": "2026-12-05T02:13:13Z",
+   "latest": "v1.19.2",
    "releaseDates": [
+    "2026-12-05T02:12:31Z",
     "2026-11-29T19:22:32Z",
     "2026-11-15T12:43:36Z",
     "2026-10-26T03:31:22Z",
@@ -1031,6 +1032,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v1.19.2",
+     "title": "Omakade 1.19.2",
+     "at": "2026-12-05T02:12:31Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v1.19.2",
+     "body": "The in-game guide opens on Omarchy 4.6.\n\n- The in-game guide opens again on Omarchy 4.6. Its overlay changed there and the guide\n  stayed closed. On every Omarchy version it opens on the game's display, or on the\n  focused one when the game's is unknown.\n- Game Mode silences notifications again on Omarchy 4.5 and later, when that setting is\n  on. Omarchy renamed the call Omakade used to read the do not disturb state.\n\n\n### Requirements\n\n- x86_64: glibc 2.38 or newer and qt6-base 6.12 or newer\n- aarch64: glibc 2.38 or newer and qt6-base 6.12 or newer"
+    },
     {
      "tag": "v1.19.1",
      "title": "Omakade 1.19.1",
@@ -5737,11 +5746,11 @@
   ],
   [
    "2026-12-04",
-   30
+   33
   ],
   [
    "2026-12-05",
-   0
+   1
   ]
  ]
 }
