@@ -263,12 +263,14 @@ if (strip) {
 
   const endDrag = (e?: PointerEvent) => {
     if (activeId === null) return;
+    if (e && e.pointerId !== activeId) return;
+    const id = activeId;
     if (dragging) {
       suppressClick = true;
       if (resetTimer !== null) clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => { suppressClick = false; resetTimer = null; }, 50);
     }
-    if (e && strip.hasPointerCapture(e.pointerId)) strip.releasePointerCapture(e.pointerId);
+    if (strip.hasPointerCapture(id)) strip.releasePointerCapture(id);
     activeId = null;
     dragging = false;
     strip.classList.remove('dragging');
@@ -286,6 +288,7 @@ if (strip) {
   });
   strip.addEventListener('pointermove', (e) => {
     if (e.pointerId !== activeId) return;
+    if ((e.buttons & 1) === 0) { endDrag(e); return; }
     const dx = e.clientX - startX;
     if (!dragging && Math.abs(dx) > 6) {
       dragging = true;
@@ -294,11 +297,15 @@ if (strip) {
     }
     if (dragging) strip.scrollLeft = startScroll - dx;
   });
-  strip.addEventListener('pointerup', endDrag);
-  strip.addEventListener('pointercancel', endDrag);
-  strip.addEventListener('lostpointercapture', () => endDrag());
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', () => endDrag());
+  strip.addEventListener('lostpointercapture', (e) => endDrag(e));
   strip.addEventListener('click', (e) => {
     if (!suppressClick) return;
+    // Never swallow keyboard activation (detail === 0) or non-mouse pointer taps.
+    const pt = 'pointerType' in e ? (e as PointerEvent).pointerType : '';
+    if (e.detail === 0 || (pt && pt !== 'mouse')) return;
     e.preventDefault();
     e.stopPropagation();
     suppressClick = false;
