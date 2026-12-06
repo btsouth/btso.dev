@@ -105,8 +105,17 @@ const usageTotals = usage.totals;
   </section>
 
   <section class="blk wrap">
-    <div class="blk-head rv"><div><p class="eyebrow"><span class="live"></span> Just shipped</p><h2>Fresh off the build server</h2><p>The latest releases, straight from GitHub. This row changes every time something ships.</p></div><a class="link" href="/ship">Full ship log →</a></div>
-    <div class="strip rv">{releases.slice(0, 10).map((r, i) => <ShipCard release={r} index={i} />)}</div>
+    <div class="blk-head rv">
+      <div><p class="eyebrow"><span class="live"></span> Just shipped</p><h2>Fresh off the build server</h2><p>The latest releases, straight from GitHub. This row changes every time something ships.</p></div>
+      <div class="strip-head-acts">
+        <div class="strip-nav" id="stripNav" role="group" aria-label="Scroll recent releases">
+          <button type="button" class="icon-btn strip-btn" id="stripPrev" aria-label="Scroll left" disabled>←</button>
+          <button type="button" class="icon-btn strip-btn" id="stripNext" aria-label="Scroll right">→</button>
+        </div>
+        <a class="link" href="/ship">Full ship log →</a>
+      </div>
+    </div>
+    <div class="strip rv" id="shipStrip" tabindex="0" aria-label="Recent releases">{releases.slice(0, 10).map((r, i) => <ShipCard release={r} index={i} />)}</div>
   </section>
 
   <section class="blk wrap" id="projects">
