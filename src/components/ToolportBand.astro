@@ -15,10 +15,11 @@ const p = projectById.toolport;
       <p>Set up your MCP servers once and use them in every AI client, from one local gateway.</p>
       <ul class="checks">
         <li>One port for every tool and every AI client</li>
-        <li>Lazy tool discovery, around 90% fewer tokens</li>
+        <li>Lazy tool discovery cuts standing tool-schema overhead vs. loading every server upfront</li>
         <li>Secrets stay in your OS keychain</li>
         <li>Tool integrity checks and quarantine</li>
       </ul>
+      <button type="button" class="copy tp-cli" data-copy="npx @toolport/cli" aria-label="Copy npx @toolport/cli"><span class="p">$</span><code>npx @toolport/cli</code><span class="c">copy</span></button>
       <div class="tp-acts"><a class="btn btn-primary" href={p.site} target="_blank" rel="noreferrer">Get Toolport <span class="arr">→</span></a><a class="btn btn-ghost" href={`https://github.com/${p.repo}`} target="_blank" rel="noreferrer">Source ↗</a><a class="btn btn-ghost" href="/p/toolport">Changelog</a></div>
     </div>
     <div class="tp-shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/projects/toolport.webp" alt="Toolport's Servers view" width="1200" height="719" loading="lazy" /></div></div>

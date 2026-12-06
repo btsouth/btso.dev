@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-06T01:58:12.716Z",
+ "generatedAt": "2026-12-06T02:21:06.910Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
-   "pushedAt": "2026-12-06T01:55:59Z",
+   "pushedAt": "2026-12-06T02:06:46Z",
    "latest": "v2.4.5",
    "releaseDates": [
     "2026-11-29T21:36:52Z",
@@ -844,6 +844,150 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.1.0",
      "body": "**Conduit** is a local-first gateway and manager for MCP servers across all your AI coding tools (Claude, Cursor, VS Code, Codex, and more). Set up and authenticate each server once, then point every client at one Conduit gateway.\n\n### Highlights\n- One local gateway for every MCP server, shared across all your clients\n- Lazy discovery: clients see 3 meta-tools instead of hundreds\n- Per-agent profiles and per-tool governance, plus a one-switch block for every destructive tool\n- OAuth / API-key auth stored in your OS keychain, never in client configs\n- In-app audit log with per-server latency and error rates\n- Built-in tool playground; resources + prompts proxying\n\n### Install\nWindows only for now (macOS and Linux are in progress). Download `conduit_0.1.0_x64-setup.exe` and run it.\n\n> **Note:** the installer isn't code signed yet, so Windows may show \"Windows protected your PC\". Click **More info -> Run anyway** to continue. Signing is on the way.\n\nEarly beta, expect rough edges. Issues and feedback welcome."
+    }
+   ]
+  },
+  "btsouth/brakecheck": {
+   "stars": 4,
+   "pushedAt": "2026-12-05T17:44:15Z",
+   "latest": "v0.9.2",
+   "releaseDates": [
+    "2026-12-05T17:44:14Z",
+    "2026-12-05T16:37:21Z",
+    "2026-12-05T16:09:46Z",
+    "2026-12-04T22:13:21Z",
+    "2026-12-04T06:48:33Z",
+    "2026-12-04T06:11:32Z",
+    "2026-12-04T00:31:31Z",
+    "2026-11-29T19:44:14Z",
+    "2026-11-28T22:27:26Z",
+    "2026-11-28T21:49:40Z",
+    "2026-11-28T16:19:11Z",
+    "2026-11-28T12:57:13Z",
+    "2026-11-28T03:26:11Z",
+    "2026-11-28T02:01:26Z",
+    "2026-11-27T23:18:12Z"
+   ],
+   "releases": [
+    {
+     "tag": "v0.9.2",
+     "title": "v0.9.2",
+     "at": "2026-12-05T17:44:14Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.9.2",
+     "body": "The GitHub Action's display name is now **Brakecheck Test Quality**. Existing workflow references to `btsouth/brakecheck` still work.\n\n### Try the duplicate-refund example\n\nWith Node.js, Git, and Python 3 available, paste this into a terminal from any folder.\n\n```bash\nnpx --yes brakecheck@0.9.2 --demo\n```\n\nThe demo shows a test suite still passing when the duplicate-refund guard is removed. Adding one assertion that rejects a duplicate refund catches that deletion.\n\n### Upgrade\n\nUpgrade an existing Homebrew install with `brew upgrade btsouth/tap/brakecheck`, or install from crates.io with `cargo install --locked brakecheck`."
+    },
+    {
+     "tag": "v0.9.1",
+     "title": "v0.9.1",
+     "at": "2026-12-05T16:37:21Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.9.1",
+     "body": "Brakecheck checks whether your tests catch changes to the logic in a pull request.\n\n- PR reports show the mutation score threshold and whether the gate passed. Cached reports are labeled.\n- The demo separates uncovered mutants from tests that ran. The accept command help includes audit findings.\n\n### Try the duplicate-refund example\n\nWith Node.js, Git, and Python 3 available, paste this into a terminal from any folder.\n\n```bash\nnpx --yes brakecheck@0.9.1 --demo\n```\n\nThe demo shows the tests passing with the duplicate-refund guard removed. In a small workflow test, adding one assertion that rejects a duplicate refund made the tests catch that deletion.\n\n### Upgrade\n\n```bash\nbrew upgrade btsouth/tap/brakecheck\ncargo install --locked brakecheck\n```"
+    },
+    {
+     "tag": "v0.9.0",
+     "title": "v0.9.0",
+     "at": "2026-12-05T16:09:46Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.9.0",
+     "body": "### Trustworthy mutation scores\n\n- A timeout earns no kill credit. One kill and one timeout now score 50%. JSON and MCP reports list timeouts in `timed_out_mutants`, and `killed_mutants` contains only kills. The mutation score and `--fail-under` use the new count.\n- With one worker, Brakecheck rechecks kills that follow a failed or timed-out run, including when it needs to rerun a custom `--cmd` in full. A timeout during a single-test recheck stays a timeout in the report.\n- A failed run preserves the existing `-o` file. Report writes replace a regular file only after the full write succeeds. Symlink destinations are refused. Scripts should check the exit code before reading it. The GitHub Action publishes reports only from commands that return 0 or 1.\n- JavaScript and TypeScript audit no longer treat application calls named `ok`, `equal`, or `fail` as assertions just because of their names.\n\n### Accept an audit finding with a reason\nSome tests the audit flags are fine, such as a Go helper process, a test that a call does not raise, or an exact interaction check. After reading one, you can now accept that finding in `.brakecheck-accept.toml` instead of living with the warning:\n\n```bash\nbrakecheck accept --finding <key> --reason \"...\"\n```\n\nThe key is shown next to each acceptable finding (`zero-assertions`, `weak-assertions-only`, `tautological-assertion`, `mock-call-only`, `self-mock`, `swallowed-error`). The command writes an `[[accept_finding]]` entry with the key, kind, file, test and reason. An unknown key fails with exit 2 and writes nothing. Tampering findings cannot "
+    },
+    {
+     "tag": "v0.8.0",
+     "title": "v0.8.0",
+     "at": "2026-12-04T22:13:21Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.8.0",
+     "body": "### Breaking: the JSON report only says what happened\nMutant keys, verdicts, `killed_mutants`, `hollow_findings` and exit codes are unchanged apart from the three gate changes below. What a script reading `--format json` (or the `verify_diff_tests` MCP tool) should change:\n\n- **`score_pct` can be `null`.** It is `null` whenever nothing was tested: a dry run, a diff with no candidates, or a run where every mutant was unviable or not run. It used to be `100.0` or `0.0` there. Check for `null` before comparing it with a number.\n- **Dry runs list mutants only in `candidates`.** `survivors` is now empty on `--dry-run`, and `tested`, `killed`, `survived_count` and `uncovered_count` are 0. Read the planned keys from `candidates[].key` (there since 0.6.0) instead of `survivors[].key`.\n- **Mutants that were never run moved to the new `not_run` array**, counted by the new `not_run_count`. These are the rows with `ran: false` (the test command tests another tree, or the file is reached through a linked folder). They are no longer in `survivors`, `tested`, `survived_count` or `uncovered_count`. In `not_run` their `status` is `\"not_run\"`, `covered` is `null`, and `hint` says they were not run instead of suggesting a test. Read `not_run` (or `warnings`) to find them.\n- **The score counts only mutants that ran.** A run with 1 killed, 1 survived and 1 not run scored 33.3% and now scores 50.0%, in JSON, the terminal and Markdown. A `--fail-under` gate can pass where it failed before because of this.\n- **`--fail-under` fails when nothing was tested.** Before, a run where every mutant was not"
+    },
+    {
+     "tag": "v0.7.1",
+     "title": "v0.7.1",
+     "at": "2026-12-04T06:48:33Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.7.1",
+     "body": "### Output fixes\n- **The \"not run\" heading gave the wrong reason.** In 0.7.0 the terminal and Markdown reports said the test command had passed with the files made unparseable for every mutant that was not run. For a changed file under `node_modules`, `.venv` or `venv` that was not the reason. The heading now points at the warnings, which say why.\n- **A cached run shows the workers that produced it.** It used to print the worker count of the new invocation, so an in place run that used 1 worker read as several once it came from the cache. Results cached by 0.7.0 keep the old count until they are run again.\n- **\"1 candidate\"** where the summary said \"1 candidates\".\n\n### Install / Upgrade\n\n```bash\nbrew upgrade btsouth/tap/brakecheck\ncargo install --locked brakecheck\n```\n\nThis version is not on npm. `npx brakecheck` gives you the latest release."
+    },
+    {
+     "tag": "v0.7.0",
+     "title": "v0.7.0",
+     "at": "2026-12-04T06:11:32Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.7.0",
+     "body": "### More kills that were not real\n- **A recheck could be fooled by the recheck before it.** Confirming a kill makes its test fail on purpose, and that failure can leave something behind (a lock, a file). The next recheck trusted an earlier clean pass of the same test and could confirm a kill that the leftover caused, with `confirmed: true`. This was in 0.6.0. Every rerun that confirms a kill now comes directly after a clean run of the same test or command that passed.\n- **One worker is rechecked too.** With `-j 1`, a kill that follows a failed or timed out run is now rerun alone, where the runner can run a single test (pytest, unittest, Go, Rust, vitest, jest). A leftover that broke exactly the next run used to be counted as a kill there. With a custom `--cmd` it still is, and a timeout that follows a failed run is not rechecked.\n- **A broken baseline is no longer blamed on the mutants.** When the tests fail with every mutant switched off and the search for mutants that break the build ends up blaming all of them, brakecheck used to report every mutant as unviable and exit 0. It now runs the tests clean again, and if they fail twice it stops with `baseline tests failed before mutating` and exits 2. Mutants that really do not compile are reported as before.\n- **Files under linked dependency folders are never written to.** In the isolated copy `node_modules`, `.venv` and `venv` are links to the real folders, so a changed file under one of them (a vendored or editable package) was instrumented in your real tree. Those mutants are now not run: they are listed as survivors with "
+    },
+    {
+     "tag": "v0.6.0",
+     "title": "v0.6.0",
+     "at": "2026-12-04T00:31:31Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.6.0",
+     "body": "### A mutant could be reported as caught when no test failed because of it\n- **Kills from parallel runs are rechecked alone.** By default, and with any `-j` above 1, several copies of the suite run at once. If they collided on something outside the repo (a port, a database, a fixed temp path), or a timing sensitive test failed under load, that failure was counted as a kill for whichever mutant was active, and a real gap looked covered. Every kill seen in a parallel run now has to fail again with nothing else running. A mutant that passes alone is a survivor with `unreproduced_failure`, and the report warns that the suite is not safe to run in parallel. On such suites the score drops to its true value.\n- **A suite that breaks itself stops the run.** A failed or timed out run can leave something behind (a lock, a file, a database row) that fails every run after it, with any `-j`. Those failures were counted as kills. After the mutants have run, the tests now run once more with every mutant switched off. If they fail, brakecheck exits 2 with `baseline tests failed after the mutants ran` and prints no report. Make the tests clean up when they fail.\n- **A `--cmd` that tests another tree is caught.** A script that changes directory, or runs an installed copy, tested unmutated code, so every mutant survived and the report read as a test gap. In the isolated copy brakecheck now checks that the command really loads the changed files. If it does not, the mutants are reported with `covered: false` and a warning, and are not run. With `--in-place` you get a warning only.\n- **Editing th"
+    },
+    {
+     "tag": "v0.5.0",
+     "title": "v0.5.0",
+     "at": "2026-11-29T19:44:14Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.5.0",
+     "body": "### Fixes and new checks\n- **In-place runs use an OS file lock:** the kernel drops the lock when a run exits or is killed, so a leftover `.brakecheck/lock` never blocks the next run and a reused pid no longer matters. On a filesystem without file locks brakecheck warns and uses a pid file, `.brakecheck/lock.pid`, which `brakecheck recover` clears. Building from source now needs Rust 1.89.\n- **A killed run is recovered before the next one reads the diff:** an in-place run killed with SIGKILL used to leave instrumented files that the next run read as source, and it could panic on them. Every run, `audit` included, now restores them first. If you edited such a file since, the run stops and says how to restore the backup or keep your edit.\n- **Constant skips in Go and Python:** a skip behind a guard that is always true, such as `if true { t.Skip() }`, `if True: pytest.skip()` or `@unittest.skipIf(True, ...)`, is reported as an unconditional skip.\n- **TypeScript assertions and skips:** `expect(x)` with no matcher, and an uncalled chain such as `expect(x).toBe;` on its own line, no longer count as assertions. A skip whose condition is a constant, such as `test.fixme(true, ...)`, is reported. An `expect` defined in the file or imported from a library that is not Jest style is left alone.\n- **TypeScript `||` flips:** the `||` to `&&` flip is applied in conditions and boolean returns but not to value defaults (`name || 'anon'`) or narrowing checks (`!user || !user.active`).\n- **Quoted file names:** paths that git quotes in a diff (non ASCII names, tabs, quotes) are decoded, so those"
+    },
+    {
+     "tag": "v0.4.1",
+     "title": "v0.4.1",
+     "at": "2026-11-28T22:27:26Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.4.1",
+     "body": "### Real-World Audit Accuracy & Helper Resolution\n- **Multi-hop and imported assertion helpers:** Same-file assertion helper resolution now iterates to a true fixed point across Rust (scoped to test files and `#[cfg(test)]` free functions without matching `impl` methods), TypeScript/JavaScript, and Python (bare and `self.` calls only, avoiding module-method collisions). TS/JS also recognizes imported bare `expect*` / `assert*` camelCase helpers (such as `expectNoAccessibilityViolations(...)`, excluding `expectTypeOf`/`assertType` and never bypassing empty same-file helpers).\n- **Go subprocess helpers & loop-fallback skips:** Recognizes standard Go `os.Getenv` early-return guard + `os.Exit` subprocess helpers via AST so they are not flagged as assertion-free, and treats `t.Skip*` reached after an earlier test-body `return` (ignoring closures/`defer`) as conditional rather than an unconditional HIGH skip.\n- **Documented opt-in Rust `#[ignore = \"reason\"]` & Vitest `it.fails`:** In whole-repo `audit`, bare `#[ignore]` (including `#[ignore /* ... */]`) and `#[cfg(any())]` stay HIGH, while documented `#[ignore = \"reason\"]` benchmarks/manual tests and strict-xfail `it.fails`/`test.fails`/`test.fail` are reported at LOW severity. Newly added `#[ignore...]` and `@pytest.mark.xfail` in PR diffs remain HIGH tampering findings. Inline `#[cfg(test)]` Rust test lines are now included in `test_lines`.\n- **Commented fallback `catch` blocks:** In TS/JS tests that already contain strong assertions, an intentionally commented empty `catch { /* ... */ }` whose paired `try` block contains no as"
+    },
+    {
+     "tag": "v0.4.0",
+     "title": "v0.4.0",
+     "at": "2026-11-28T21:49:40Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.4.0",
+     "body": "### Whole-Repo Test Audit & Subsystem Sweeps\n- **Sub-second whole-repo static audit (`brakecheck audit`):** Scan an entire repository (or specific paths/globs like `brakecheck audit src/auth/`) in parallel with zero test execution and zero dependency installation. Computes a test health score, counts files/tests/lines across TS/JS, Python, Go, and Rust (including inline `#[cfg(test)]` modules), and catches assertion-free tests, weak-only assertions, tautologies, mock-only assertions, self-mocking tests, swallowed errors, skipped/ignored/focused tests, and optional suppression inventories (`--include-suppressions`). Supports terminal, JSON, Markdown, SARIF, and GitHub Actions annotation outputs plus `--fail-under` and `--fail-on-hollow` gates.\n- **Directory and glob support for `--files`:** Run targeted mutation testing on whole subsystems without a git diff (e.g. `brakecheck --files src/auth/` or `brakecheck --files \"src/billing/**/*.ts\"`), automatically respecting `.brakecheck.toml` ignore rules and default exclusions.\n- **MCP `audit_tests` whole-repo support:** Coding agents can now pass `all: true` or `paths: [...]` to `audit_tests` to audit an entire codebase or subsystem before refactoring.\n\n### Self-Mock Detection, Accepted Survivors & PR Review Comments\n- **Self-mocking test detection (`self-mock`):** Flags JS/TS tests that mock their own module under test (`vi.mock('./auth')` / `jest.mock('./auth')` / `mock.module('./auth')` in `auth.test.ts` without `importOriginal` or `requireActual`) and Python tests that patch the exact function named in `test_<fn>` (while leavi"
+    },
+    {
+     "tag": "v0.3.0",
+     "title": "v0.3.0",
+     "at": "2026-11-28T16:19:11Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.3.0",
+     "body": "### Trustworthy Scores & Isolation\n- **Isolated per-worker shadow workspaces by default:** Each parallel worker runs in its own isolated shadow copy (cleaned up on normal exit and SIGINT/SIGTERM; Windows uses directory junctions for `node_modules`/`.venv` with automatic fallback, and JS workspace monorepos automatically use atomic in-place mode; `--in-place` is opt-in). Fixes false kills caused by concurrent tests colliding on shared temp dirs, SQLite files, or snapshots, and keeps source files untouched in normal and MCP runs (Rust reuses an existing `target/` build cache when present).\n- **Baseline reached-probe across all 4 languages:** The baseline run now records which mutant sites actually execute via `__BC_PROBE`. When a file has at least one reached site, unreached sites in that file are marked `not covered` and skipped without spawning extra test runs, while covered survivors are labeled `covered, unasserted`. If 0 sites are reached and every mutant survives, a clear warning surfaces broken activation (e.g. unbridged browser or edge runtimes).\n- **Rust `deny(warnings)`, `.cargo/config.toml`, and Cargo env support:** Instrumented Rust builds merge existing env or `.cargo/config.toml` rustflags with `--cap-lints=warn`, preventing `#![deny(warnings)]` or `RUSTFLAGS=-D warnings` from quarantining valid mutants without dropping project `--cfg` flags. Prebuilt Rust test binaries receive per-package `CARGO_MANIFEST_DIR`, `CARGO_PKG_NAME`, and `CARGO_BIN_EXE_*`, support `--workspace` under `--all-tests`, and respect `harness = false` targets.\n- **Unviable ratio gate:** Whe"
+    },
+    {
+     "tag": "v0.2.2",
+     "title": "v0.2.2",
+     "at": "2026-11-28T12:57:13Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.2.2",
+     "body": ""
+    },
+    {
+     "tag": "v0.2.1",
+     "title": "v0.2.1",
+     "at": "2026-11-28T03:26:11Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.2.1",
+     "body": ""
+    },
+    {
+     "tag": "v0.2.0",
+     "title": "v0.2.0",
+     "at": "2026-11-28T02:01:26Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.2.0",
+     "body": ""
+    },
+    {
+     "tag": "v0.1.0",
+     "title": "v0.1.0",
+     "at": "2026-11-27T23:18:12Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/brakecheck/releases/tag/v0.1.0",
+     "body": ""
     }
    ]
   },
@@ -2198,7 +2342,7 @@
    ]
   },
   "btsouth/omarchy-omcp": {
-   "stars": 14,
+   "stars": 13,
    "pushedAt": "2026-10-16T23:28:08Z",
    "latest": null,
    "releaseDates": [],
@@ -2247,7 +2391,7 @@
    ]
   },
   "btsouth/omarchy-resurrect": {
-   "stars": 8,
+   "stars": 7,
    "pushedAt": "2026-10-09T01:43:56Z",
    "latest": "v1.2.1",
    "releaseDates": [
@@ -3219,7 +3363,7 @@
    ]
   },
   "btsouth/matteshot": {
-   "stars": 2,
+   "stars": 1,
    "pushedAt": "2026-12-02T00:58:43Z",
    "latest": "v0.22.0",
    "releaseDates": [
@@ -3507,8 +3651,8 @@
    ]
   },
   "btsouth/stackreplay": {
-   "stars": 4,
-   "pushedAt": "2026-11-11T02:29:52Z",
+   "stars": 3,
+   "pushedAt": "2026-12-06T01:59:49Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
@@ -3987,6 +4131,65 @@
      "n": 4,
      "title": "Find my AI histories, direct history roots and faster local import",
      "at": "2026-09-24T18:41:28Z"
+    }
+   ]
+  },
+  "btsouth/coderev": {
+   "stars": 2,
+   "pushedAt": "2026-12-03T02:11:11Z",
+   "latest": "v1.2.0",
+   "releaseDates": [
+    "2026-12-03T02:11:13Z",
+    "2026-11-03T00:32:01Z",
+    "2026-10-31T17:42:54Z",
+    "2026-10-31T17:32:59Z"
+   ],
+   "releases": [
+    {
+     "tag": "v1.2.0",
+     "title": "v1.2.0",
+     "at": "2026-12-03T02:11:13Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/coderev/releases/tag/v1.2.0",
+     "body": "CodeRev reports hidden Unicode in a pull request and escapes it before any model reads the diff.\n\n- Bidi controls, tag characters, zero-width characters and other invisible characters on added lines and in changed file names are reported as findings. They don't show in a diff view, but a model reads them.\n- Line and paragraph separators (U+2028, U+2029) are reported as high severity.\n- Every prompt is escaped, so no hidden character reaches a model raw. The posted comment and inline comments are escaped too.\n\nThanks to @TechLuddite (#9).\n\n`@v1` now points here."
+    },
+    {
+     "tag": "v1.1.1",
+     "title": "v1.1.1",
+     "at": "2026-11-03T00:32:01Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/coderev/releases/tag/v1.1.1",
+     "body": "Pins `actions/setup-node` to a full commit SHA (v6.5.0) in the composite action, so a moved tag can't change what runs in your review workflow. Thanks to @TechLuddite (#7).\n\nOn Gitea or Forgejo with `DEFAULT_ACTIONS_URL` set to `self`, your local mirror of `actions/setup-node` needs that commit: `249970729cb0ef3589644e2896645e5dc5ba9c38`.\n\n`@v1` now points here."
+    },
+    {
+     "tag": "v1.1.0",
+     "title": "v1.1.0",
+     "at": "2026-10-31T17:42:54Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/coderev/releases/tag/v1.1.0",
+     "body": "Reviews Gitea and Forgejo pull requests.\n\n- On Gitea or Forgejo Actions, CodeRev talks to the server's API directly. No `gh` on the runner and no workflow changes; the job token is enough.\n- Locally: `CODEREV_FORGE=gitea`, `CODEREV_GITEA_URL` and `GITEA_TOKEN`. See the README.\n\n`@v1` now points here."
+    },
+    {
+     "tag": "v1.0.0",
+     "title": "v1.0.0",
+     "at": "2026-10-31T17:32:59Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/coderev/releases/tag/v1.0.0",
+     "body": "First tagged release. Pin `btsouth/coderev@v1` to follow 1.x, or `@v1.0.0` for this exact version.\n\n- Action inputs now reach the script through env instead of template substitution, and the PR number must be numeric.\n- The `grok` shorthand fails with a clear error on non-Windows runners.\n- README usage examples point at the right repository and tag.\n- Reviews GitHub pull requests only."
+    }
+   ]
+  },
+  "btsouth/model-canary": {
+   "stars": 0,
+   "pushedAt": "2026-12-05T11:43:13Z",
+   "latest": null,
+   "releaseDates": [],
+   "releases": [],
+   "merged": [
+    {
+     "n": 1,
+     "title": "Add Sol 6.2 and Astra 6.2, retire old versions, catch missing runs",
+     "at": "2026-11-17T21:27:22Z"
     }
    ]
   },
@@ -5498,7 +5701,7 @@
   ],
   [
    "2026-12-05",
-   64
+   66
   ]
  ]
 }

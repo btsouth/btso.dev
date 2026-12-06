@@ -4,6 +4,10 @@ import AppCard from '../components/AppCard.astro';
 import ShipCard from '../components/ShipCard.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import ToolportBand from '../components/ToolportBand.astro';
+import benchRaw from '../data/bench.json';
+import usage from '../data/usage.json';
+import { short, money, secs, dayLabel, modelColor } from '../lib/ai';
+import { normalize, type RawBench } from '../lib/bench';
 import { GROUPS, days, projectById, projects, releases, releasesPerWeek, stats, within, type Group } from '../lib/ship';
 import { ago } from '../lib/time';
 import { gridDays } from '../lib/grid';
@@ -50,6 +54,19 @@ const termLines = [
   // The last prompt takes commands (see home.ts); the block cursor follows the input.
   `<span class="p">$</span> <input id="termIn" class="term-in" aria-label="Terminal: type help and press Enter" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" /><span class="typed"></span>`,
 ];
+
+// Live snapshots for the homepage AI / bench teaser cards.
+const bench = normalize(benchRaw as RawBench);
+const benchToday = bench.active.filter((m) => m.last === bench.date);
+const benchPool = benchToday.length ? benchToday : bench.active;
+const benchPassed = benchPool.filter((m) => m.history.at(-1)?.passed);
+const benchFastest = [...benchPassed].sort((a, b) => (a.history.at(-1)?.wall_seconds ?? Infinity) - (b.history.at(-1)?.wall_seconds ?? Infinity))[0] ?? null;
+const topModels30 = usage.models
+  .filter((m) => m.tokens30 > 0 && m.name !== 'Unknown')
+  .sort((a, b) => b.tokens30 - a.tokens30)
+  .slice(0, 3);
+const topModelMax = topModels30[0]?.tokens30 ?? 1;
+const usageTotals = usage.totals;
 
 ---
 <Base title="Tyler South | btso.dev" description="Omarchy apps, Windows utilities and tools for working with AI agents, with every release as it ships." path="/">
@@ -117,6 +134,70 @@ const termLines = [
         <div class="bn rv"><b data-count={stats.releases7}>{stats.releases7}</b><span>releases in the last 7 days</span></div>
       </div>
       <div class="term rv" title="Click and type help"><div class="bar"><i></i><i></i><i></i><span>~/btso.dev</span></div><pre id="term" data-reveal set:html={termLines.join('\n')} /></div>
+    </div>
+  </section>
+
+  <section class="blk wrap" id="ai-live">
+    <div class="blk-head rv">
+      <div>
+        <p class="eyebrow"><span class="live"></span> Updated daily</p>
+        <h2>AI in the open</h2>
+        <p>Live numbers from my own machines: a fixed-difficulty coding canary across every model I pay for, and my actual agent token usage.</p>
+      </div>
+    </div>
+    <div class="ai-grid">
+      <a class="aicard glow rv" href="/bench" style="--pc:var(--accent2)">
+        <div class="aicard-top">
+          <span class="eyebrow" style="margin:0;color:var(--accent2)">Daily model bench</span>
+          {bench.date && <span class="meta">{dayLabel(bench.date, { month: 'short', day: 'numeric' })}</span>}
+        </div>
+        <h3>{benchPool.length ? `${benchPassed.length}/${benchPool.length} models passed` : 'Every model, one task'}</h3>
+        <p>Same coding task every morning, rotated with a fresh daily spec variant to spot regressions, slowdowns and limit shifts.</p>
+        {benchPool.length > 0 && (
+          <div class="aicard-pills">
+            {benchPool.slice(0, 6).map((m) => {
+              const last = m.history.at(-1);
+              return (
+                <span class:list={['ai-pill', { fail: last && !last.passed }]}>
+                  <i style={`background:${m.color}`}></i>
+                  <span>{m.name}</span>
+                  {last && <em>{secs(last.wall_seconds)}</em>}
+                </span>
+              );
+            })}
+          </div>
+        )}
+        <div class="aicard-foot">
+          <span class="meta">
+            {benchFastest ? `Fastest pass: ${benchFastest.name} (${secs(benchFastest.history.at(-1)!.wall_seconds)})` : `${bench.active.length} active models tracked`}
+          </span>
+          <span class="aicard-go">Open bench <span class="arr">→</span></span>
+        </div>
+      </a>
+
+      <a class="aicard glow rv" href="/stats" style="--pc:var(--accent)">
+        <div class="aicard-top">
+          <span class="eyebrow" style="margin:0">My AI usage</span>
+          <span class="meta">{usageTotals.streak}-day streak</span>
+        </div>
+        <h3>{short(usageTotals.tokens30)} tokens in 30 days</h3>
+        <p>{money(usageTotals.value30)} of work at API list prices, collected nightly from local agent logs. Numbers only, no prompts or private code.</p>
+        {topModels30.length > 0 && (
+          <div class="aicard-bars">
+            {topModels30.map((m) => (
+              <div class="ai-bar">
+                <span class="ai-bar-nm">{m.name}</span>
+                <span class="ai-bar-track"><i style={`width:${Math.max(6, Math.round((m.tokens30 / topModelMax) * 100))}%;background:${modelColor(m.name)}`}></i></span>
+                <span class="ai-bar-val">{short(m.tokens30)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div class="aicard-foot">
+          <span class="meta">{(usageTotals.cacheShare * 100).toFixed(1)}% cached · {short(usageTotals.tokens)} all-time</span>
+          <span class="aicard-go">Open usage <span class="arr">→</span></span>
+        </div>
+      </a>
     </div>
   </section>
 
