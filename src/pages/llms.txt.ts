@@ -22,17 +22,18 @@ ${section('omarchy')}
 ## ${GROUPS.windows}
 ${section('windows')}
 
-## Games
-- [Family Bakery: Merge & Bake](${base}/family-bakery): a cozy merge game for iPhone and Android. Merge treats, reopen Grandma's café and follow a family story. No ads, no energy for sale; the first two chapters are free.
-
 ## On this site
 - [Ship log](${base}/ship): every release across every app, with release notes. RSS: ${base}/ship.xml
-- [Omarchy apps and plugins](${base}/omarchy)
+- [Omarchy apps and plugins](${base}/omarchy) (signed pacman repo: https://pkgs.btso.dev)
+- [Daily model bench](${base}/bench): fixed-difficulty coding canary across paid models, updated daily.
+- [My AI usage](${base}/stats): nightly token, model and API-value totals from local coding agent logs.
 - One page per app with its changelog: ${base}/p/<app>, for example ${base}/p/toolport
 
 ## About
 - Tyler South, developer with a background in IT and security. Linux daily, still uses Windows.
 - GitHub: https://github.com/btsouth
+- X: https://x.com/btsouth
+- Sponsor: https://github.com/sponsors/btsouth
 - Email: tyler@btso.dev
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
