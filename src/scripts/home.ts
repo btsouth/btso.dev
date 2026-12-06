@@ -278,9 +278,9 @@ if (strip) {
 
   strip.addEventListener('dragstart', (e) => e.preventDefault());
   strip.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
     if (resetTimer !== null) { clearTimeout(resetTimer); resetTimer = null; }
     suppressClick = false;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
     activeId = e.pointerId;
     startX = e.clientX;
     startScroll = strip.scrollLeft;
