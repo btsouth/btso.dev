@@ -57,9 +57,8 @@ const termLines = [
 
 // Live snapshots for the homepage AI / bench teaser cards.
 const bench = normalize(benchRaw as RawBench);
-const benchToday = bench.active.filter((m) => m.last === bench.date);
-const benchPool = benchToday.length ? benchToday : bench.active;
-const benchPassed = benchPool.filter((m) => m.history.at(-1)?.passed);
+const benchToday = bench.date ? bench.active.filter((m) => m.last === bench.date) : [];
+const benchPassed = benchToday.filter((m) => m.history.at(-1)?.passed);
 const benchFastest = [...benchPassed].sort((a, b) => (a.history.at(-1)?.wall_seconds ?? Infinity) - (b.history.at(-1)?.wall_seconds ?? Infinity))[0] ?? null;
 const topModels30 = usage.models
   .filter((m) => m.tokens30 > 0 && m.name !== 'Unknown')
@@ -149,19 +148,21 @@ const usageTotals = usage.totals;
       <a class="aicard glow rv" href="/bench" style="--pc:var(--accent2)">
         <div class="aicard-top">
           <span class="eyebrow" style="margin:0;color:var(--accent2)">Daily model bench</span>
-          {bench.date && <span class="meta">{dayLabel(bench.date, { month: 'short', day: 'numeric' })}</span>}
+          {benchToday.length > 0 && bench.date && <span class="meta">{dayLabel(bench.date, { month: 'short', day: 'numeric' })}</span>}
         </div>
-        <h3>{benchPool.length ? `${benchPassed.length}/${benchPool.length} models passed` : 'Every model, one task'}</h3>
+        <h3>{benchToday.length ? `${benchPassed.length}/${benchToday.length} runs passed` : 'Every model, one task'}</h3>
         <p>Same coding task every morning, rotated with a fresh daily spec variant to spot regressions, slowdowns and limit shifts.</p>
-        {benchPool.length > 0 && (
+        {benchToday.length > 0 && (
           <div class="aicard-pills">
-            {benchPool.slice(0, 6).map((m) => {
+            {benchToday.slice(0, 6).map((m) => {
               const last = m.history.at(-1);
+              const failed = Boolean(last && !last.passed);
               return (
-                <span class:list={['ai-pill', { fail: last && !last.passed }]}>
-                  <i style={`background:${m.color}`}></i>
+                <span class:list={['ai-pill', { fail: failed }]}>
+                  <i style={`background:${m.color}`} aria-hidden="true"></i>
                   <span>{m.name}</span>
-                  {last && <em>{secs(last.wall_seconds)}</em>}
+                  {last && <em>{secs(last.wall_seconds)}{failed ? ' · fail' : ''}</em>}
+                  {last && !failed && <span class="sr-only"> (passed)</span>}
                 </span>
               );
             })}
@@ -169,7 +170,7 @@ const usageTotals = usage.totals;
         )}
         <div class="aicard-foot">
           <span class="meta">
-            {benchFastest ? `Fastest pass: ${benchFastest.name} (${secs(benchFastest.history.at(-1)!.wall_seconds)})` : `${bench.active.length} active models tracked`}
+            {benchFastest ? `Fastest pass: ${benchFastest.name} (${secs(benchFastest.history.at(-1)!.wall_seconds)})` : `${bench.active.length} active runs tracked`}
           </span>
           <span class="aicard-go">Open bench <span class="arr">→</span></span>
         </div>
