@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-06T00:18:13.196Z",
+ "generatedAt": "2026-12-06T01:58:12.716Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 248,
-   "pushedAt": "2026-12-05T23:12:16Z",
+   "pushedAt": "2026-12-06T01:55:59Z",
    "latest": "v2.4.5",
    "releaseDates": [
     "2026-11-29T21:36:52Z",
@@ -847,150 +847,6 @@
     }
    ]
   },
-  "btsouth/try-omarchy-linux": {
-   "stars": 5,
-   "pushedAt": "2026-12-05T19:38:41Z",
-   "latest": "linux-app-v0.3.1",
-   "releaseDates": [
-    "2026-10-26T02:12:33Z",
-    "2026-10-26T02:10:24Z",
-    "2026-10-06T00:56:19Z",
-    "2026-10-06T00:55:37Z",
-    "2026-10-04T18:56:57Z",
-    "2026-10-04T18:29:03Z",
-    "2026-10-02T01:34:40Z",
-    "2026-09-30T23:39:16Z",
-    "2026-09-30T01:40:43Z",
-    "2026-09-29T19:12:24Z",
-    "2026-09-29T18:09:14Z",
-    "2026-09-29T06:28:19Z",
-    "2026-09-29T04:56:34Z",
-    "2026-09-28T16:17:47Z",
-    "2026-09-28T13:10:23Z"
-   ],
-   "releases": [
-    {
-     "tag": "linux-app-v0.3.1",
-     "title": "Try Omarchy for Linux v0.3.1",
-     "at": "2026-10-26T02:12:33Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.3.1",
-     "body": "`v0.3.1` fixes updating Omarchy now that Arch ships Qt 6.12, along with other fixes shared with Try Omarchy for Windows.\n\n# Fixes\n\n* Fix Omarchy's bar, menus and panels losing their colors after Update > Omarchy brings Qt 6.12 (#64)\n* Fix Update > Omarchy stopping at Omarchy's Snapper migration (#63)\n* Wait for a running package update instead of offering to restart Omarchy when its desktop is slow to respond (#64)\n* Fix large clipboard images stalling on their way into Omarchy (#64)\n\n## Dev\n\n* Port the October Try Omarchy for Windows guest fixes and refresh the guest package lock (#64)\n\n**Install:** https://tryomarchy.com/linux. Existing installs update through Software or `flatpak update`. The first start after updating uses your current Omarchy while the new one downloads, and the next start applies it."
-    },
-    {
-     "tag": "linux-v0.3.1",
-     "title": "Linux guest image v0.3.1",
-     "at": "2026-10-26T02:10:24Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.3.1",
-     "body": "Guest image for Try Omarchy for Linux 0.3.1. The Linux app downloads this image on first run and when it updates an existing VM.\n\nThe app verifies every file against `SHA256SUMS`, and pins the SHA256 of `SHA256SUMS` itself:\n\n`34c9596f51a4d666f52d0f5817643382402b262be9c46c48edfd78001df8a3ff`\n\nChanges since linux-v0.3.0 (compatibility revision 66):\n\n- Omarchy's shell keeps its colors with Qt 6.12, including the menu and power panel that show Linux host wording. Runtime `4.0.4-8` carries the fix through later updates.\n- Update > Omarchy no longer stops at Omarchy's Snapper migration; the ext4 guest has no Snapper or Limine.\n- The guest reports a busy desktop while a package update runs, so the launcher does not offer a restart that would interrupt it.\n- Large images from the clipboard arrive without stalling.\n- The factory image grows to 8 GiB, and the package lock is refreshed (Qt 6.12, Quickshell 0.3.2, Linux 7.2.11).\n\nExisting VMs receive these through the compatibility overlay on their next start with the new app."
-    },
-    {
-     "tag": "linux-app-v0.3.0",
-     "title": "Try Omarchy for Linux v0.3.0",
-     "at": "2026-10-06T00:56:19Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.3.0",
-     "body": "`v0.3.0` adds multiple displays, smoother input, sleep handling and a large set of fixes shared with Try Omarchy for Windows.\n\n# Features\n\n* Open Omarchy on two or more displays, each fullscreen on its own monitor, with its own resolution and scale. Choose the display count and monitors in Settings. On Wayland, windowed displays open where your desktop places them (#58, #60)\n* Smoother touchpad scrolling, including small movements and horizontal scrolling, following your desktop's natural scrolling setting (#50)\n* Pause Omarchy when your computer sleeps and resume it on wake, with a manual resume and diagnostics if the pause can't be confirmed (#49, #57)\n* Add USB device passthrough. Pick a device for the next start in Settings, or attach and release devices from the tray while Omarchy runs (#55)\n* Show battery health, design capacity, charge cycles, maker and model inside Omarchy (#52)\n* Detect the host keyboard layout on GNOME, KDE and other desktops when Settings follows the host layout, and say when it can't be detected (#53)\n* Start Try Omarchy when you log in (#51)\n* Follow your system language in the launcher where translations exist. Most Linux-only text is still English for now (#54)\n* Boot your working Omarchy right away, download guest updates in the background, and apply them on the next start (#57)\n* Offer recovery when Omarchy's desktop stops responding (#57)\n* Bring night light into Omarchy, keep notifications private on the lock screen, and allow larger clipboard images such as 8K screenshots (#57)\n* Remember when GPU rendering fails on a machine and start w"
-    },
-    {
-     "tag": "linux-v0.3.0",
-     "title": "Linux guest image v0.3.0",
-     "at": "2026-10-06T00:55:37Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.3.0",
-     "body": "Guest image for Try Omarchy for Linux 0.3.0. The Linux app downloads this image on first run and when it updates an existing VM.\n\nThe app verifies every file against `SHA256SUMS`, and pins the SHA256 of `SHA256SUMS` itself:\n\n`f101b139d441a2b27b9ac9d32d4e2abc626e11636a755255b344039c384fd80e`\n\nChanges since linux-v0.2.0 (compatibility revision 62):\n\n- Guest fixes shared with Try Omarchy for Windows v0.10: night light inside the VM, private lock screen notifications, compositor health reports for frozen desktop recovery, safer live Omarchy updates, and a fix for a night light file conflict during upgrades.\n- Each display gets its own mode and scale when Omarchy runs on several displays.\n- Desktop readiness works with custom Omarchy bars, and the power menu keeps its Linux wording after Omarchy updates.\n- Refreshed package lock (iniparser 4.3.2, upower 1.91.5).\n\nExisting VMs receive these through the compatibility overlay on their next start with the new app."
-    },
-    {
-     "tag": "linux-app-v0.2.0",
-     "title": "Try Omarchy for Linux v0.2.0",
-     "at": "2026-10-04T18:56:57Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.2.0",
-     "body": "Snapshots, disk space reclaim, a path to installed Omarchy, and a newer Omarchy guest.\n\n- Take snapshots of the VM and roll back to them\n- Give unused disk space back to this computer\n- Bring a trial into an installed Omarchy, including saved sign-ins and password-protected GNOME keyrings\n- Drop files from this computer straight into the Omarchy app under the pointer\n- Open approved apps on this computer from Omarchy\n- Follow this computer's time zone as it changes\n- Choose which monitor the app opens fullscreen on\n- Shared folder, diagnostics and help in the tray menu\n\nThe guest image is now `linux-v0.2.0`. New VMs start on Omarchy 4.0.4. Existing VMs upgrade at their next launch, keep their files and settings, and can move to Omarchy 4.0.4 through Update, Omarchy. If the new image does not reach the desktop, the app rolls back to the previous one.\n\n[Install Try Omarchy for Linux](https://tryomarchy.com/linux/). Existing installations can update through Software or `flatpak update`, keeping their VM and settings."
-    },
-    {
-     "tag": "linux-v0.2.0",
-     "title": "Linux guest image v0.2.0",
-     "at": "2026-10-04T18:29:03Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.2.0",
-     "body": "Guest image for Try Omarchy for Linux 0.2.0. The Linux app downloads this image on first run and when it updates an existing VM.\n\nThe app verifies every file against `SHA256SUMS`, and pins the SHA256 of `SHA256SUMS` itself:\n\n`9018c27c21accd17a1bafbfd31e47f62611411a8f9a9c12fb673399efa87699e`\n\nChanges since linux-v0.1.1 (compatibility revision 55):\n\n- New VMs start on Omarchy 4.0.4 (existing ones update through Update, Omarchy), with the shared guest improvements from Try Omarchy for Windows, including desktop defaults, audio and battery fixes.\n- The clock follows live time-zone changes on the host computer while respecting a time zone chosen inside Omarchy.\n- Settings, file sharing and power menus use Linux host wording.\n- Older Linux disks receive the missing shared guest improvements when they upgrade. Quick-start SSH remains limited to keys, and customized guest settings are preserved.\n\nBuilt from the unified guest patch series in `guest-build`, with Linux 7.2.8. Omarchy and the guest packages keep their own licenses; see `LICENSE.omarchy`, `packages.lock.txt` and the repository's third-party notices."
-    },
-    {
-     "tag": "linux-app-v0.1.1",
-     "title": "Try Omarchy for Linux v0.1.1: Bazzite startup fix",
-     "at": "2026-10-02T01:34:40Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.1",
-     "body": "Fixes startup on Bazzite and other Fedora Atomic desktops where `/home` points to `/var/home`.\n\n[Install Try Omarchy for Linux](https://tryomarchy.com/linux/). Existing installations can update through Software or `flatpak update`, keeping their VM and settings.\n\nThis is a focused hotfix. The guest image remains `linux-v0.1.1`."
-    },
-    {
-     "tag": "linux-app-v0.1.0",
-     "title": "Try Omarchy for Linux v0.1.0",
-     "at": "2026-09-30T23:39:16Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0",
-     "body": "Try Omarchy for Linux now uses regular version numbers, starting at 0.1.0.\n\n- The launcher shares the Mac and Windows design, with Settings grouped into General, Devices and Advanced.\n- Add and remove local port forwards while Omarchy runs.\n- Backups keep the window responsive, and slow first-time account setup stays open with useful guidance.\n- Stop during startup shuts Omarchy down cleanly.\n- Setup instructions match the current buttons, and shared folders show their names.\n\n[Install Try Omarchy for Linux](https://tryomarchy.com/linux/). Existing installations update through Software or `flatpak update`, keeping your VM and settings.\n\nThe guest image remains `linux-v0.1.1`. SSH, camera selection and access changes apply after a full shutdown and launch. See the [user guide](https://github.com/btsouth/try-omarchy-linux/blob/master/docs/LINUX-HELP.md) for setup and current limits."
-    },
-    {
-     "tag": "linux-app-v0.1.0-preview.5",
-     "title": "Linux app v0.1.0-preview.5",
-     "at": "2026-09-30T01:40:43Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0-preview.5",
-     "body": "Fifth Linux preview. Requires x86_64 Linux, KVM and Flatpak.\n\n- Switch playback and microphone devices in Settings while Omarchy runs.\n- Use a camera through your desktop's camera permission portal. Capture starts when a guest app opens the camera and stops when it closes it.\n- On Wayland, moving the pointer outside the VM releases the keyboard. Windowed tablet mode no longer confines the pointer, and leaving fullscreen restores that behavior.\n- Desktops without automatic clipboard sharing start without the large clipboard error window.\n\n[Install Try Omarchy](https://tryomarchy.com/linux.flatpakref), or update an existing preview through Software or `flatpak update`. Your VM and settings stay. The guest remains [linux-v0.1.1](https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.1.1).\n\nOn Ubuntu 24.04, launch from the application menu if Software's Open button fails. This release does not modify AppArmor policy. Camera selection, camera access and microphone access changes require shutting down Omarchy and launching it again.\n\nHeadset playback switching and camera frames were checked on physical hardware. Physical microphone switching and broader hardware coverage still need testers. See the [hardware checklist](https://github.com/btsouth/try-omarchy-linux/blob/master/docs/LINUX-HARDWARE-TESTING.md).\n\nBuilt from [7f0acd0](https://github.com/btsouth/try-omarchy-linux/commit/7f0acd001417a57ca678a2eedcf316d6a8190f69), with the same files as the release tag. Signed Flatpak commit: `9affe2ca77f1b52d949845abb2af9d4f61bd398600abfc68c4aa1a7515f4eec4`."
-    },
-    {
-     "tag": "linux-app-v0.1.0-preview.4",
-     "title": "Try Omarchy for Linux 0.1.0 preview 4",
-     "at": "2026-09-29T19:12:24Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0-preview.4",
-     "body": "Fourth Linux app preview. Requires x86_64 Linux, KVM and Flatpak.\n\n- Setup asks how you want to sign in before it downloads Omarchy. **Set up my own account** is now the default and runs Omarchy's normal setup, so you pick your own username and password. **Quick start as omarchy** is still there for a first look.\n- SSH accepts only keys for the quick-start `omarchy` account, since its password is public. Existing quick-start VMs get this rule at their next start.\n- On X11 desktops, Omarchy releases the keyboard when the pointer leaves its window, so panel menus and applets work normally (#4).\n- The clipboard helper stops when Try Omarchy closes, so nothing is left running after Shut down on X11 (#5).\n- New guest image [linux-v0.1.1](https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.1.1). Existing VMs download it at the next launch and keep your files.\n\n## Install\n\n[Download the installer](https://tryomarchy.com/linux.flatpakref) and open it with Software or Discover, or from a terminal:\n\n```sh\nflatpak install --user https://tryomarchy.com/linux.flatpakref\n```\n\nOn Ubuntu, install Software and its Flatpak plugin first. On NixOS, enable Flatpak with `services.flatpak.enable = true;`. The [README](https://github.com/btsouth/try-omarchy-linux#get-started) has both. Open Try Omarchy from the application menu. On Ubuntu 24.04, Software's Open button can fail with `ldconfig failed, exit status 256`, and the menu launcher avoids it.\n\n## Coming from an earlier preview\n\nPreviews 2 and 3 update to this release through Software or `flatpak update`. Your VM, account and "
-    },
-    {
-     "tag": "linux-v0.1.1",
-     "title": "Linux guest v0.1.1",
-     "at": "2026-09-29T18:09:14Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.1.1",
-     "body": "Guest image for Try Omarchy for Linux 0.1.0 preview 4. This is a pre-release: it holds only the Omarchy guest image the Linux app downloads on first run and when it updates an existing VM.\n\nThe app verifies every file against `SHA256SUMS`, and pins the SHA256 of `SHA256SUMS` itself:\n\n`e0c5113c0eb9fa489bae3fc0c0abdf5696c35515f6b80db0660d4d3492d4a694`\n\nChanges since linux-v0.1.0 (compatibility revision 44):\n- SSH accepts only keys for the quick-start account (`omarchy`), since its password is public. New quick-start disks get the rule at setup, and existing ones get it once at their next start. Own-account disks keep password logins.\n- The first-desktop notice says quick-start login instead of trial login and points to `passwd`.\n- Package lock refreshed: appstream 1.2.1, libpng 1.6.59, librsvg 2.62.4, mkinitcpio 42.1.\n\nBuilt from the shared guest patches plus the Linux patches in `guest-build`, on Omarchy 4.0.3 with Linux 7.2.7. Omarchy and the guest packages keep their own licenses; see `LICENSE.omarchy`, `packages.lock.txt` and the repository's third-party notices."
-    },
-    {
-     "tag": "linux-app-v0.1.0-preview.3",
-     "title": "Try Omarchy for Linux 0.1.0 preview 3",
-     "at": "2026-09-29T06:28:19Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0-preview.3",
-     "body": "Third Linux app preview. Requires x86_64 Linux, KVM and Flatpak.\n\n- Updates now come from flatpak.tryomarchy.com. Preview 2 installs switch over on their next update, with nothing to do.\n- Software shows screenshots and a short video on the app's page.\n- [tryomarchy.com/linux](https://tryomarchy.com/linux/) has the installer and step-by-step instructions.\n\n## Install\n\n[Download the installer](https://tryomarchy.com/linux.flatpakref) and open it with Software or Discover, or from a terminal:\n\n```sh\nflatpak install --user https://tryomarchy.com/linux.flatpakref\n```\n\nOn Ubuntu, install Software and its Flatpak plugin first, as the [README](https://github.com/btsouth/try-omarchy-linux#get-started) explains. Open Try Omarchy from the application menu. On Ubuntu 24.04, Software's Open button can fail with `ldconfig failed, exit status 256`, and the menu launcher avoids it.\n\n## Coming from an earlier preview\n\nPreview 2 updates to this release through Software or `flatpak update`.\n\nPreview 1 never updates itself. Shut down Omarchy, close Try Omarchy, run `flatpak uninstall --user com.tryomarchy.TryOmarchy//master`, keep its data when asked, then install this release. Your VM, account and files stay.\n\n## Not covered yet\n\nPhysical GPU, audio and microphone, suspend and resume, and monitor changes still need testers; the [hardware checklist](https://github.com/btsouth/try-omarchy-linux/blob/master/docs/LINUX-HARDWARE-TESTING.md) covers them. Camera, live audio switching, gestures, bridged networking, USB passthrough, host-app launching and host authentication are outside this preview."
-    },
-    {
-     "tag": "linux-app-v0.1.0-preview.2",
-     "title": "Try Omarchy for Linux 0.1.0 preview 2",
-     "at": "2026-09-29T04:56:34Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0-preview.2",
-     "body": "Second Linux app preview for outside testing. Requires x86_64 Linux, KVM and Flatpak.\n\nThis preview installs from a signed Flatpak repository, so later updates arrive through Software or `flatpak update`.\n\n- The home screen says what setup needs and where your VM lives. **Try it now** goes from install to a working Omarchy desktop in one step.\n- Setup shows what it is doing, resumes an interrupted download and can try again in place.\n- A short explanation comes before GNOME's clipboard permission, and Settings can turn sharing on or off.\n- Ctrl+Alt+G gives the keyboard back to your desktop, and a one-time tip says so.\n- Settings is easier to scan, and Backup and recovery can clean up after an interrupted backup or restore.\n\n## Install\n\nDownload `com.tryomarchy.TryOmarchy.flatpakref` below and open it with Software, or from a terminal:\n\n```sh\nflatpak install --user ./com.tryomarchy.TryOmarchy.flatpakref\n```\n\nOn Ubuntu, install Software and its Flatpak plugin first, as the [README](https://github.com/btsouth/try-omarchy-linux#get-started) explains. Open Try Omarchy from the application menu. On Ubuntu 24.04, Software's Open button can fail with `ldconfig failed, exit status 256`, and the menu launcher avoids it.\n\n## Coming from preview 1\n\nPreview 1 never updates itself, and your menu keeps opening it while it is installed. Shut down Omarchy, close Try Omarchy, then run:\n\n```sh\nflatpak uninstall --user com.tryomarchy.TryOmarchy//master\n```\n\nKeep its data when asked, then install this release. Your VM, account and files stay.\n\n## Not covered yet\n\nPhysical GPU, audio and microph"
-    },
-    {
-     "tag": "linux-app-v0.1.0-preview.1",
-     "title": "Try Omarchy for Linux 0.1.0 preview 1",
-     "at": "2026-09-28T16:17:47Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-app-v0.1.0-preview.1",
-     "body": "First Linux app preview for outside testing. Requires x86_64 Linux, KVM and Flatpak. This is the exact GNOME 51 bundle tested in the [acceptance report](https://github.com/btsouth/try-omarchy-linux/blob/159fbf3ffe4fba089e8b18d385e12067807962d0/docs/evidence/LINUX-RELEASE-CLOSURE-2026-09-28.md).\n\n- Includes backup, restore as a copy, move and reset with retained-disk recovery.\n- Tested in isolated GNOME Wayland, KDE Wayland and Xfce X11 sessions. Linux race tests, GTK tests and Windows cross-checks passed.\n- Physical GPU, audio/microphone, suspend/resume, monitor changes and final Omarchy-host coverage still need testers. Camera, live audio switching, gestures, bridged networking, USB passthrough, host-app launching and host authentication are outside this release.\n\nDownload the Flatpak and SHA256SUMS below, then run:\n\n```sh\nsha256sum -c SHA256SUMS\nflatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo\nflatpak install --user ./com.tryomarchy.TryOmarchy.flatpak\nflatpak run com.tryomarchy.TryOmarchy\n```\n\nThe app downloads the published Linux guest on first setup. This is a GitHub prerelease, not a Flathub listing. Use a disposable guest for testing and follow the [hardware checklist](https://github.com/btsouth/try-omarchy-linux/blob/master/docs/LINUX-HARDWARE-TESTING.md).\n\nSource: `159fbf3ffe4fba089e8b18d385e12067807962d0`. Bundle SHA256: `d1ac02f6f5d74a1cee9b3db7bb8c29ec7bc8ca3970a3df3ea8286fed6d3fe382`."
-    },
-    {
-     "tag": "linux-v0.1.0",
-     "title": "Linux guest v0.1.0",
-     "at": "2026-09-28T13:10:23Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/try-omarchy-linux/releases/tag/linux-v0.1.0",
-     "body": "Guest image for the first Try Omarchy for Linux build. This is a pre-release: it holds only the Omarchy guest image the Linux app downloads on first run. The app itself is not released yet and will be published on Flathub.\n\nThe app verifies every file against `SHA256SUMS`, and pins the SHA256 of `SHA256SUMS` itself:\n\n`3ba8b875bc9ffff3dd223367a7c00e1e1e9d3b77a314bb147bba9b4361aeba73`\n\nBuilt from the shared guest patches plus the Linux patches in `guest-build` (compatibility revision 43), on Omarchy 4.0.3 with Linux 7.2.7. Omarchy and the guest packages keep their own licenses; see `LICENSE.omarchy`, `packages.lock.txt` and the repository's third-party notices."
-    }
-   ]
-  },
   "btsouth/omakade": {
    "stars": 462,
    "pushedAt": "2026-12-05T02:13:13Z",
@@ -1828,7 +1684,7 @@
     }
    ]
   },
-  "btsouth/omarchy-usage-dashboard": {
+  "btsouth/agent-pulse": {
    "stars": 19,
    "pushedAt": "2026-12-01T18:04:05Z",
    "latest": "v1.13.1",
@@ -4157,126 +4013,37 @@
      "at": "2026-10-15T21:46:11Z"
     }
    ]
-  },
-  "btsouth/ds-router": {
-   "stars": 8,
-   "pushedAt": "2026-10-06T04:22:12Z",
-   "latest": "v0.1.0",
-   "releaseDates": [
-    "2026-09-19T23:18:03Z"
-   ],
-   "releases": [
-    {
-     "tag": "v0.1.0",
-     "title": "ds-router v0.1.0",
-     "at": "2026-09-19T23:18:03Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/ds-router/releases/tag/v0.1.0",
-     "body": "ds-router keeps Hermes pointed at a provider with quota. It reads four providers' usage APIs, updates Hermes' default provider, and can spread existing sessions across providers with declared concurrency caps.\n\nRuns locally. No proxy or per-request routing.\n\nThis first tagged release includes credential-safe HTTP handling, serialized config changes, safer session placement, and reversible installation scripts.\n\nValidation: 242 tests across 10 suites, plus Ubuntu/macOS CI on Python 3.10 and 3.12. Live macOS launchd execution remains unverified. See [release validation](https://github.com/btsouth/ds-router/blob/v0.1.0/docs/release-validation.md) for the exact limits.\n\nStart with the [README](https://github.com/btsouth/ds-router#quick-start). Linux installation enables the timer; use `--no-service` for manual routing."
-    }
-   ]
-  },
-  "btsouth/agent-board": {
-   "stars": 3,
-   "pushedAt": "2026-09-27T01:41:05Z",
-   "latest": "v0.2.8",
-   "releaseDates": [
-    "2026-09-27T01:38:28Z",
-    "2026-09-27T00:23:06Z",
-    "2026-09-26T23:40:25Z",
-    "2026-09-26T14:00:13Z",
-    "2026-09-26T13:50:19Z",
-    "2026-09-26T13:15:51Z",
-    "2026-09-26T12:56:28Z",
-    "2026-09-26T12:51:04Z",
-    "2026-09-26T12:36:05Z",
-    "2026-09-26T11:48:44Z"
-   ],
-   "releases": [
-    {
-     "tag": "v0.2.8",
-     "title": "v0.2.8",
-     "at": "2026-09-27T01:38:28Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.8",
-     "body": "# Agent Board 0.2.8\n\n- Fixed several ways an in-game reply could be sent twice, including after a\n  failed CLI turn and once the dispatch history fills up.\n- Overlay actions report their own result, and a timeout says the action may\n  still go through.\n- Replies to remote hosts no longer block the overlay, and marking a remote\n  session read now works.\n- Much lower CPU use with many T3 threads, and far fewer disk writes while idle.\n\nOffline gates and isolated native lifecycle checks passed. Real WoW, remote\nhost and live provider acceptance remain unverified.\n\nInstall:\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.8/install.sh | bash\n```\n\nExisting installs can run `agent-board update`. Reload WoW's UI after updating\nthe addon."
-    },
-    {
-     "tag": "v0.2.7",
-     "title": "v0.2.7",
-     "at": "2026-09-27T00:23:06Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.7",
-     "body": "# Agent Board 0.2.7\n\n- More reliable WoW detection, placement and start/stop handling.\n- Automatic, manual and pause-until-exit visibility controls.\n- Fixed T3-only updates, background message queues and disappearing approvals.\n- Uncertain replies stay held instead of being sent twice.\n- Remote sessions now appear in the live overlay.\n- Explicit permissions for new T3 sessions and clearer runtime diagnostics.\n- Less idle polling, fewer database reads and better provider recovery.\n\nOffline gates, browser fixture checks and isolated native lifecycle checks\npassed. Real WoW and live provider acceptance remain unverified.\n\nInstall:\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.7/install.sh | bash\n```\n\nUpgrade older managed installs, including T3-only 0.2.6:\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.7/install.sh | bash -s -- --update\n```\n\nReload WoW's UI after updating the addon."
-    },
-    {
-     "tag": "v0.2.6",
-     "title": "v0.2.6",
-     "at": "2026-09-26T23:40:25Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.6",
-     "body": "# Agent Board 0.2.6\n\n- Streaming keeps your reading position, code scroll and copy-button focus.\n- Fixed stale tool steps, unread labels and session grouping.\n- Improved small-window layouts, question forms and light-theme contrast.\n- Added keyboard navigation and reduced-motion support.\n- Clearer offline feedback and protection against duplicate session starts.\n\nOffline checks and isolated UI tests passed. Live provider and in-game checks\nremain unverified for this release.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.6/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.5",
-     "title": "v0.2.5",
-     "at": "2026-09-26T14:00:13Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.5",
-     "body": "# Agent Board 0.2.5\n\n`agent-board demo --autoplay` now plays the whole story in about 33 seconds,\nshort enough for a post: an agent works and streams its answer, a waiting\nsession gets approved, a reply is typed and answered, and the board collapses\nto the badge. The manual `agent-board demo` keeps its normal pace.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.5/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.4",
-     "title": "v0.2.4",
-     "at": "2026-09-26T13:50:19Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.4",
-     "body": "# Agent Board 0.2.4\n\n`agent-board demo --autoplay` records itself. Start your screen recorder, run\nthe command, and the board plays the whole story in about a minute:\n\n1. The board opens as an agent works through its tool steps and streams a reply.\n2. It switches to a session waiting for approval and presses Approve.\n3. It types a reply into the composer and sends it, and the agent answers.\n4. It collapses back to the badge.\n\nClicks and typing go through the real buttons and composer, so it looks like\nsomeone using it. `--speed 1.5` makes it shorter. Autoplay only works while a\ndemo is running, so it can never touch real sessions.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.4/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.3",
-     "title": "v0.2.3",
-     "at": "2026-09-26T13:15:51Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.3",
-     "body": "# Agent Board 0.2.3\n\n`agent-board demo` puts a fictional board in the overlay so you can record or\nscreenshot Agent Board without showing your real sessions.\n\n- An agent works through tool steps and streams a reply with code and a table.\n- Another session waits for an approval; approve it and that agent picks back up.\n- Reply to any session and the demo answers. Mentions of a PR, tests, shipping\n  or \"why\" get matching answers.\n- New sessions, stop, mark read, settle and archive all work.\n\n```bash\nagent-board demo            # start; Ctrl+C to go back to your real sessions\nagent-board demo --speed 2  # everything twice as fast\nagent-board demo --stop     # end a demo started in another terminal\n```\n\nWhile the demo runs, the overlay never falls back to your real sessions, even\nif it restarts. Each run starts the story from the beginning, so every take is\nthe same.\n\nAlso fixed: a session you are watching when its reply lands now counts as read.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.3/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.2",
-     "title": "v0.2.2",
-     "at": "2026-09-26T12:56:28Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.2",
-     "body": "# Agent Board 0.2.2\n\nThe board now puts what matters on top:\n\n1. **Needs you**: only approvals and questions an agent is blocked on.\n2. **Running**\n3. **Just finished**: anything that ended in the last half hour, plus unread\n   replies and failures from the last three hours.\n4. **Earlier**: everything else, dimmed.\n\nFailures and old unread replies no longer sit in Needs you. The badge counts\nrecently finished work too.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.2/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.1",
-     "title": "v0.2.1",
-     "at": "2026-09-26T12:51:04Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.1",
-     "body": "# Agent Board 0.2.1\n\nRight-click any session for a menu: Open, Mark read or Mark unread, Settle\n(T3 Code) or Archive (Hermes), Stop turn, Copy title and Copy session ID. T3 Code\nthreads can also be archived in T3 Code from the menu, which asks for a second\nclick because archived threads leave the board.\n\nThe menu also opens from the keyboard with the Menu key or Shift+F10 on a\nselected row, and arrow keys, Enter and Escape work inside it.\n\nSee the [0.2.0 notes](https://github.com/btsouth/agent-board/releases/tag/v0.2.0)\nfor everything else in this line.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.1/install.sh | bash\n```\n\nExisting installs can run `agent-board update`."
-    },
-    {
-     "tag": "v0.2.0",
-     "title": "v0.2.0",
-     "at": "2026-09-26T12:36:05Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.2.0",
-     "body": "# Agent Board 0.2.0\n\nThis release is about talking to your agents from the overlay, not just\nwatching them.\n\n![Agent Board overlay with fictional sessions](https://raw.githubusercontent.com/btsouth/agent-board/v0.2.0/docs/art/overlay-board.png)\n\n## What's new\n\n- Sessions are grouped by what they need from you: Needs you, Running, New\n  replies and Seen.\n- Replies render Markdown, with code blocks you can copy, tables and links.\n- Tool calls show up between messages as a short expandable list of steps.\n- Hermes replies stream while they are being written, and T3 Code replies\n  arrive as fast as T3 Code shows them.\n- Settle T3 Code threads and archive Hermes sessions from the board, or press\n  `E`.\n- Read state follows T3 Code's settled threads and Hermes's own read marker.\n- The badge is smaller, draggable, counts new replies and pulses when something\n  new needs you.\n- The board is bigger by default and remembers its size.\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.2.0/install.sh | bash\n```\n\nStart World of Warcraft in Windowed or Windowed Fullscreen mode. The badge\nappears when the game starts; click it or press `Super+Alt+C` to open the\nboard. Existing installs can run `agent-board update`.\n\n## Notes\n\n- Linux with systemd user services is the tested bridge host.\n- T3 Code support needs Node.js 24 or newer.\n- Hermes streaming and Stop need the Hermes desktop backend running. Without it,\n  replies still go out through the Hermes CLI.\n- T3 Code releases text a paragraph at a time by default. Set\n  `\"responseStreamingMode\": \"token\""
-    },
-    {
-     "tag": "v0.1.0",
-     "title": "v0.1.0",
-     "at": "2026-09-26T11:48:44Z",
-     "pre": true,
-     "url": "https://github.com/btsouth/agent-board/releases/tag/v0.1.0",
-     "body": "# Agent Board 0.1.0\n\nAgent Board is one native WoW addon and one bridge for T3 Code and Hermes.\n\nThis preview combines the tested HermesWoW interaction model with a T3 Code\nprovider adapter. The live desktop overlay is the primary interface; the native\naddon remains as a reload-based fallback. The T3 adapter attaches to the\nalready-running T3 Code server, so it does not require a second desktop instance\nor a patched nightly build.\n\n## Included\n\n- One addon, `AgentBoard`, opened with `/agents` or `/ag`.\n- One bridge service, `agent-board.service`.\n- One provider-neutral action protocol for replies, new T3 sessions, approvals,\n  declines, input answers, stops, mark-read actions, and live overlay hand-off.\n- Provider-labeled rows from Hermes and T3 Code in the same board.\n- A persistent live socket with conversation history, direct replies, approvals,\n  input answers, stops, and new T3 sessions without a UI reload.\n- Game-aware overlay startup and hiding from the existing bridge service.\n- Guided setup, managed update, rollback, and uninstall for Linux.\n- An optional desktop overlay that can be focused on a selected session.\n\n## Install\n\nAfter the release is published:\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/btsouth/agent-board/v0.1.0/install.sh | bash\n```\n\nStart World of Warcraft in Windowed or Windowed Fullscreen mode. The bridge\nopens the Agent Board badge when the game starts; click it or press\n`Super+Alt+C` to toggle the board. The native addon fallback opens with\n`/agents` and updates on **Sync**.\n\n## Notes\n\n- Linux and systemd user services are the tested "
-    }
-   ]
   }
  },
  "days": [
+  [
+   "2025-11-30",
+   0
+  ],
+  [
+   "2025-12-01",
+   0
+  ],
+  [
+   "2025-12-02",
+   0
+  ],
+  [
+   "2025-12-03",
+   0
+  ],
+  [
+   "2025-12-04",
+   0
+  ],
+  [
+   "2025-12-05",
+   0
+  ],
+  [
+   "2025-12-06",
+   0
+  ],
   [
    "2025-12-07",
    0
@@ -4491,11 +4258,11 @@
   ],
   [
    "2026-01-29",
-   0
+   1
   ],
   [
    "2026-01-30",
-   1
+   0
   ],
   [
    "2026-01-31",
@@ -5007,11 +4774,11 @@
   ],
   [
    "2026-06-07",
-   60
+   61
   ],
   [
    "2026-06-08",
-   113
+   112
   ],
   [
    "2026-06-09",
@@ -5031,11 +4798,11 @@
   ],
   [
    "2026-06-13",
-   59
+   60
   ],
   [
    "2026-06-14",
-   4
+   3
   ],
   [
    "2026-06-15",
@@ -5055,11 +4822,11 @@
   ],
   [
    "2026-06-19",
-   33
+   34
   ],
   [
    "2026-06-20",
-   106
+   105
   ],
   [
    "2026-06-21",
@@ -5071,11 +4838,11 @@
   ],
   [
    "2026-06-23",
-   38
+   40
   ],
   [
    "2026-06-24",
-   34
+   32
   ],
   [
    "2026-06-25",
@@ -5083,11 +4850,11 @@
   ],
   [
    "2026-06-26",
-   77
+   78
   ],
   [
    "2026-06-27",
-   86
+   85
   ],
   [
    "2026-06-28",
@@ -5111,7 +4878,7 @@
   ],
   [
    "2026-07-03",
-   132
+   133
   ],
   [
    "2026-07-04",
@@ -5119,15 +4886,15 @@
   ],
   [
    "2026-07-05",
-   142
+   141
   ],
   [
    "2026-07-06",
-   62
+   63
   ],
   [
    "2026-07-07",
-   108
+   107
   ],
   [
    "2026-07-08",
@@ -5187,7 +4954,7 @@
   ],
   [
    "2026-07-22",
-   98
+   99
   ],
   [
    "2026-07-23",
@@ -5195,11 +4962,11 @@
   ],
   [
    "2026-07-24",
-   88
+   89
   ],
   [
    "2026-07-25",
-   95
+   93
   ],
   [
    "2026-07-26",
@@ -5263,11 +5030,11 @@
   ],
   [
    "2026-08-10",
-   66
+   67
   ],
   [
    "2026-08-11",
-   51
+   50
   ],
   [
    "2026-08-12",
@@ -5299,11 +5066,11 @@
   ],
   [
    "2026-08-19",
-   206
+   209
   ],
   [
    "2026-08-20",
-   78
+   75
   ],
   [
    "2026-08-21",
@@ -5327,11 +5094,11 @@
   ],
   [
    "2026-08-26",
-   2
+   3
   ],
   [
    "2026-08-27",
-   27
+   26
   ],
   [
    "2026-08-28",
@@ -5339,19 +5106,19 @@
   ],
   [
    "2026-08-29",
-   72
+   73
   ],
   [
    "2026-08-30",
-   162
+   161
   ],
   [
    "2026-08-31",
-   52
+   54
   ],
   [
    "2026-09-01",
-   64
+   62
   ],
   [
    "2026-09-02",
@@ -5363,11 +5130,11 @@
   ],
   [
    "2026-09-04",
-   281
+   282
   ],
   [
    "2026-09-05",
-   195
+   194
   ],
   [
    "2026-09-06",
@@ -5403,11 +5170,11 @@
   ],
   [
    "2026-09-14",
-   31
+   32
   ],
   [
    "2026-09-15",
-   221
+   220
   ],
   [
    "2026-09-16",
@@ -5439,19 +5206,19 @@
   ],
   [
    "2026-09-23",
-   188
+   189
   ],
   [
    "2026-09-24",
-   89
+   88
   ],
   [
    "2026-09-25",
-   98
+   100
   ],
   [
    "2026-09-26",
-   211
+   209
   ],
   [
    "2026-09-27",
@@ -5531,11 +5298,11 @@
   ],
   [
    "2026-10-16",
-   19
+   20
   ],
   [
    "2026-10-17",
-   323
+   322
   ],
   [
    "2026-10-18",
@@ -5547,7 +5314,7 @@
   ],
   [
    "2026-10-20",
-   81
+   82
   ],
   [
    "2026-10-21",
@@ -5555,7 +5322,7 @@
   ],
   [
    "2026-10-22",
-   32
+   31
   ],
   [
    "2026-10-23",
@@ -5567,19 +5334,19 @@
   ],
   [
    "2026-10-25",
-   68
+   69
   ],
   [
    "2026-10-26",
-   25
+   24
   ],
   [
    "2026-10-27",
-   61
+   62
   ],
   [
    "2026-10-28",
-   84
+   83
   ],
   [
    "2026-10-29",
@@ -5599,11 +5366,11 @@
   ],
   [
    "2026-11-02",
-   195
+   197
   ],
   [
    "2026-11-03",
-   59
+   57
   ],
   [
    "2026-11-04",
@@ -5623,11 +5390,11 @@
   ],
   [
    "2026-11-08",
-   107
+   108
   ],
   [
    "2026-11-09",
-   143
+   142
   ],
   [
    "2026-11-10",
@@ -5699,11 +5466,11 @@
   ],
   [
    "2026-11-27",
-   56
+   57
   ],
   [
    "2026-11-28",
-   38
+   37
   ],
   [
    "2026-11-29",
@@ -5731,11 +5498,7 @@
   ],
   [
    "2026-12-05",
-   63
-  ],
-  [
-   "2026-12-06",
-   0
+   64
   ]
  ]
 }
