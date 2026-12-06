@@ -425,7 +425,7 @@ footer.ft .links { display: flex; gap: 18px; flex-wrap: wrap; }
 
 /* Signed pacman repo band on /omarchy */
 .pkgs-band { margin-top: 20px; padding: 24px 28px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: center; }
-@media (max-width: 900px) { .pkgs-band { grid-template-columns: 1fr; padding: 20px; gap: 16px; } }
+@media (max-width: 1120px) { .pkgs-band { grid-template-columns: 1fr; padding: 20px; gap: 16px; } }
 .pkgs-copy h3 { margin: 0; font: 700 20px/1.2 "JetBrains Mono", monospace; letter-spacing: -.02em; }
 .pkgs-copy p:not(.eyebrow) { margin: 8px 0 0; color: var(--fg2); font-size: 14px; line-height: 1.55; }
 .pkgs-copy strong { color: var(--fg); font-weight: 600; }
