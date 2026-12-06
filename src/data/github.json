@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-06T09:20:09.288Z",
+ "generatedAt": "2026-12-06T11:00:19.054Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-06T09:10:42Z",
+   "pushedAt": "2026-12-06T10:54:01Z",
    "latest": "v2.4.5",
    "releaseDates": [
     "2026-11-29T21:36:52Z",
@@ -993,7 +993,7 @@
   },
   "btsouth/omakade": {
    "stars": 462,
-   "pushedAt": "2026-12-05T02:13:13Z",
+   "pushedAt": "2026-12-06T10:43:41Z",
    "latest": "v1.19.2",
    "releaseDates": [
     "2026-12-05T02:12:31Z",
@@ -4181,7 +4181,7 @@
   },
   "btsouth/model-canary": {
    "stars": 0,
-   "pushedAt": "2026-12-06T02:36:22Z",
+   "pushedAt": "2026-12-06T11:00:04Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
@@ -5677,7 +5677,7 @@
   ],
   [
    "2026-12-06",
-   10
+   14
   ]
  ]
 }
