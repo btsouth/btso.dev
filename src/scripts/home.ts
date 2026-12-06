@@ -227,3 +227,87 @@ if (word && caret && !reduced) {
   };
   cycle();
 }
+
+/* ---------- Just shipped strip: arrow buttons + desktop click-and-drag ---------- */
+const strip = document.getElementById('shipStrip');
+if (strip) {
+  const nav = document.getElementById('stripNav');
+  const prev = document.getElementById('stripPrev') as HTMLButtonElement | null;
+  const next = document.getElementById('stripNext') as HTMLButtonElement | null;
+
+  const syncStripNav = () => {
+    const overflow = strip.scrollWidth - strip.clientWidth;
+    if (nav) nav.hidden = overflow <= 2;
+    if (prev) prev.disabled = strip.scrollLeft <= 2;
+    if (next) next.disabled = strip.scrollLeft >= overflow - 2;
+  };
+
+  const scrollStrip = (dir: -1 | 1) => {
+    const step = Math.max(286, Math.floor(strip.clientWidth * 0.75));
+    strip.scrollBy({ left: dir * step, behavior: reduced ? 'auto' : 'smooth' });
+  };
+
+  prev?.addEventListener('click', () => scrollStrip(-1));
+  next?.addEventListener('click', () => scrollStrip(1));
+  strip.addEventListener('scroll', syncStripNav, { passive: true });
+  new ResizeObserver(syncStripNav).observe(strip);
+  syncStripNav();
+
+  // Desktop mouse click-and-drag (touch/pen keep native scrolling).
+  let activeId: number | null = null;
+  let startX = 0;
+  let startScroll = 0;
+  let dragging = false;
+  let suppressClick = false;
+  let resetTimer: number | null = null;
+
+  const endDrag = (e?: PointerEvent) => {
+    if (activeId === null) return;
+    if (e && e.pointerId !== activeId) return;
+    const id = activeId;
+    if (dragging) {
+      suppressClick = true;
+      if (resetTimer !== null) clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => { suppressClick = false; resetTimer = null; }, 50);
+    }
+    if (strip.hasPointerCapture(id)) strip.releasePointerCapture(id);
+    activeId = null;
+    dragging = false;
+    strip.classList.remove('dragging');
+  };
+
+  strip.addEventListener('dragstart', (e) => e.preventDefault());
+  strip.addEventListener('pointerdown', (e) => {
+    if (resetTimer !== null) { clearTimeout(resetTimer); resetTimer = null; }
+    suppressClick = false;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    activeId = e.pointerId;
+    startX = e.clientX;
+    startScroll = strip.scrollLeft;
+    dragging = false;
+  });
+  strip.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== activeId) return;
+    if ((e.buttons & 1) === 0) { endDrag(e); return; }
+    const dx = e.clientX - startX;
+    if (!dragging && Math.abs(dx) > 6) {
+      dragging = true;
+      strip.classList.add('dragging');
+      strip.setPointerCapture(e.pointerId);
+    }
+    if (dragging) strip.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', () => endDrag());
+  strip.addEventListener('lostpointercapture', (e) => endDrag(e));
+  strip.addEventListener('click', (e) => {
+    if (!suppressClick) return;
+    // Never swallow keyboard activation (detail === 0) or non-mouse pointer taps.
+    const pt = 'pointerType' in e ? (e as PointerEvent).pointerType : '';
+    if (e.detail === 0 || (pt && pt !== 'mouse')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+  }, true);
+}
