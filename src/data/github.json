@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-07T00:18:26.559Z",
+ "generatedAt": "2026-12-07T03:05:31.147Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-07T00:16:53Z",
-   "latest": "v2.4.5",
+   "pushedAt": "2026-12-07T03:04:31Z",
+   "latest": "v2.4.6",
    "releaseDates": [
+    "2026-12-07T03:03:29Z",
     "2026-11-29T21:36:52Z",
     "2026-11-29T05:54:17Z",
     "2026-11-27T03:45:07Z",
@@ -101,6 +102,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.4.6",
+     "title": "Toolport v2.4.6",
+     "at": "2026-12-07T03:03:29Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.4.6",
+     "body": "Toolport 2.4.6 is a bug fix and security release. Personal sync no longer\nsends the same change again and again or checks in every few seconds, editing\na server keeps its credentials in the keychain, and large results are screened\nin full.\n\n### Security\n\n- Large tool results are now screened in full for prompt injection and\n  personal data, not only up to a size limit. Downstream MCP messages that\n  skipped injection screening are screened too. (#1493)\n- Editing a server no longer writes a credential typed into its arguments or\n  URL to the registry file. Both apps save the server and its keychain values\n  together, keep a value when its row is renamed, and ask you to reopen the\n  editor if the credentials changed while it was open. (#1495)\n- Importing or pasting an HTTP or SSE server no longer turns unrelated\n  environment rows into bearer tokens. The import review names the variables\n  it leaves out, and both server editors refuse such rows on remote\n  connections. (#1494)\n- A secret Toolport learns after a server's lists were cached is now hidden in\n  those lists, in folder launches and in `/openapi.json`. (#1497, #1507)\n\n### Added\n\n- Support for VS Code Insiders (`vscode-insiders`), reading and writing its\n  `Code - Insiders/User/mcp.json` configuration. (#1477, #1491)\n- `toolport usage` reads OpenCode history, groups usage by Git repository and\n  shows rolling 5-hour and 7-day totals. `--by-project` lists every project\n  and `--windows` shows per-client activity and the busiest 5-hour block.\n  (#1500)\n- agent-inception is in the server catalog. (#1473)\n\n### Fixed\n\n- Pe"
+    },
     {
      "tag": "v2.4.5",
      "title": "Toolport v2.4.5",
@@ -1308,7 +1317,7 @@
   },
   "btsouth/omaroll": {
    "stars": 87,
-   "pushedAt": "2026-12-04T07:03:34Z",
+   "pushedAt": "2026-12-07T02:43:47Z",
    "latest": "v1.21.0",
    "releaseDates": [
     "2026-12-04T04:06:06Z",
@@ -2418,8 +2427,8 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 802,
-   "pushedAt": "2026-12-06T05:52:34Z",
+   "stars": 803,
+   "pushedAt": "2026-12-07T02:55:42Z",
    "latest": "v0.17.0",
    "releaseDates": [
     "2026-12-05T18:23:30Z",
@@ -4194,7 +4203,7 @@
    ]
   },
   "btsouth/t3code-customize": {
-   "stars": 11,
+   "stars": 12,
    "pushedAt": "2026-10-15T22:20:30Z",
    "latest": null,
    "releaseDates": [],
@@ -5677,11 +5686,11 @@
   ],
   [
    "2026-12-06",
-   52
+   69
   ],
   [
    "2026-12-07",
-   0
+   2
   ]
  ]
 }
