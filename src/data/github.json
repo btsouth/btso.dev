@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-07T18:18:15.479Z",
+ "generatedAt": "2026-12-07T22:15:33.454Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-07T15:54:23Z",
+   "pushedAt": "2026-12-07T21:48:51Z",
    "latest": "v2.4.6",
    "releaseDates": [
     "2026-12-07T03:03:29Z",
@@ -1001,7 +1001,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 462,
+   "stars": 463,
    "pushedAt": "2026-12-06T12:59:20Z",
    "latest": "v1.19.2",
    "releaseDates": [
@@ -2428,9 +2428,10 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 804,
-   "pushedAt": "2026-12-07T04:49:51Z",
-   "latest": "v0.17.0",
+   "pushedAt": "2026-12-07T22:13:43Z",
+   "latest": "v0.17.1",
    "releaseDates": [
+    "2026-12-07T22:13:44Z",
     "2026-12-05T18:23:30Z",
     "2026-12-03T22:11:58Z",
     "2026-11-11T00:03:58Z",
@@ -2471,6 +2472,14 @@
     "2026-08-28T00:49:21Z"
    ],
    "releases": [
+    {
+     "tag": "v0.17.1",
+     "title": "v0.17.1",
+     "at": "2026-12-07T22:13:44Z",
+     "pre": false,
+     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.17.1",
+     "body": "`v0.17.1` makes **Update > Omarchy** work again and fixes new installs that choose their own username and password, which never showed Omarchy's setup form in v0.17.0.\n\n# Fixes\n\n* Fix **Update > Omarchy**, which was refused inside every install with a Hyprland library error. The guest now takes Arch packages from Omarchy's stable snapshot, as a stable Omarchy install does, and an existing install moves over the next time it starts. Packages already newer than the snapshot stay until it catches up; `omarchy refresh pacman` moves them back to the snapshot's versions. A mirror list you set yourself is kept (#449)\n* Fix the empty window after choosing \"My own username and password\" on a new install. Omarchy's setup form appears again and signs the new account in to the desktop. An install stuck on the empty window repairs itself the next time it starts with this version (#446, #447)\n\n## Dev\n\n* Complete the real first-boot form in the guest image build and the release checks (#447)\n* Build the guest image against Omarchy's stable snapshot and remove the package pins that held the Hyprland libraries back (#449)\n* Speed up the CI launcher tests, guest contract tests, upgrade checks, Windows CI, runtime builds and release workflows (#444, #445)\n\n## Thanks 🙏\n\n* @jbailleu32 for tracing the empty window to the console program missing from the image (#446)"
+    },
     {
      "tag": "v0.17.0",
      "title": "v0.17.0",
@@ -5690,7 +5699,7 @@
   ],
   [
    "2026-12-07",
-   43
+   49
   ]
  ]
 }
