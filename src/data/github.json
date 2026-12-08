@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-08T00:18:12.608Z",
+ "generatedAt": "2026-12-08T00:25:32.308Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-07T23:51:29Z",
-   "latest": "v2.4.6",
+   "pushedAt": "2026-12-08T00:22:48Z",
+   "latest": "v2.4.7",
    "releaseDates": [
+    "2026-12-08T00:22:21Z",
     "2026-12-07T03:03:29Z",
     "2026-11-29T21:36:52Z",
     "2026-11-29T05:54:17Z",
@@ -102,6 +103,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.4.7",
+     "title": "Toolport v2.4.7",
+     "at": "2026-12-08T00:22:21Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.4.7",
+     "body": "Toolport 2.4.7 improves the command line. The scan now finds API keys stored\nin plain text in a project's MCP files and tells you when a newer release is\nout. Each release also includes a standalone Linux gateway. The desktop apps\nget a security update to their JSON parser and no other changes.\n\n### Added\n\n- `toolport` and `toolport scan` now say when a newer Toolport release is\n  available, with how to update this copy. They check at most once a day, only\n  in a terminal and outside CI; set `TOOLPORT_NO_UPDATE_CHECK=1` to turn it off.\n  The gateway, daemon and stdio adapters never check; `toolport_status` repeats\n  the last result the command line saw. The headless guide now leads with the\n  container image and covers how each install stays up to date.\n- Each release now includes a standalone Linux x86_64 gateway,\n  `toolport-gateway-linux-x86_64.tar.gz`, with a `.sha256` checksum, so a\n  headless server can run `toolport-gateway` without Docker or a source build.\n- `toolport scan` now also checks the project's `.mcp.json`, `.cursor/mcp.json`\n  and `.vscode/mcp.json` for credentials stored in plain text, with the same\n  rules as agent configs, and `scan --check` now fails on a plaintext key in one\n  of them. Values are never printed, and `toolport fix` leaves these files alone.\n- The first `toolport scan` in a terminal prints one line asking for a GitHub\n  star. It shows once, contacts nothing, and `TOOLPORT_NO_UPDATE_CHECK=1` turns\n  it off.\n\n### Security\n\n- Updated `serde_json` to 1.0.157, which fixes two advisories published for the\n  JSON parser Toolport uses (RUSTSEC-"
+    },
     {
      "tag": "v2.4.6",
      "title": "Toolport v2.4.6",
@@ -5699,11 +5708,11 @@
   ],
   [
    "2026-12-07",
-   53
+   56
   ],
   [
    "2026-12-08",
-   0
+   2
   ]
  ]
 }
