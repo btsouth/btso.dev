@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T22:10:35.185Z",
+ "generatedAt": "2026-12-08T22:35:34.556Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -1011,9 +1011,10 @@
   },
   "btsouth/omakade": {
    "stars": 463,
-   "pushedAt": "2026-12-08T14:41:20Z",
-   "latest": "v1.19.2",
+   "pushedAt": "2026-12-08T22:33:40Z",
+   "latest": "v1.20.0",
    "releaseDates": [
+    "2026-12-08T22:31:31Z",
     "2026-12-05T02:12:31Z",
     "2026-11-29T19:22:32Z",
     "2026-11-15T12:43:36Z",
@@ -1050,6 +1051,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v1.20.0",
+     "title": "Omakade 1.20.0",
+     "at": "2026-12-08T22:31:31Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v1.20.0",
+     "body": "Omarchy 4.6's gaming features in one library: Game Vibes, Epic's Linux launcher, the\n`~/Games/roms` folder and game window rules, plus GameMode, MangoHud and Gamescope for the\ngames Omakade starts.\n\n### New sources\n\n- Omarchy's Game Vibes games, shipped and your own in `~/Games/vibes`, appear in the library\n  with their icons and open in Game Vibes Studio. Omakade follows the Studio window: the\n  in-game guide shows the game, and Quit and Stop close that window and nothing else,\n  since it may be your own browser. Games played with a keyboard show a Keyboard label on\n  their Game Mode cards.\n- Games installed by Epic's Linux launcher (the Epic Games Launcher preview on Omarchy\n  4.6) appear in the library under Epic Games and start through the launcher. With\n  session recording on, they get play time, Now Playing, the in-game guide and Stop from\n  Omakade. With recording off they launch, but none of those follow the game.\n- ROMs in Omarchy's `~/Games/roms` folder are found automatically, in console folders\n  like the EmuDeck ones and loose when their extension belongs to one console. A folder\n  reached through both `~/Games/roms` and `~/Emulation/roms` shows its games once.\n\n### Launch tools\n\n- GameMode, the MangoHud overlay and Gamescope for games Omakade starts itself. Settings\n  turns GameMode and the overlay on for every such game, and each game's Launch Setup can\n  turn either off or on and run the game in Gamescope at the display's size. Steam games\n  get a launch options line to copy, and other launchers a pointer to their own settings.\n- In Game Mode, parking a game"
+    },
     {
      "tag": "v1.19.2",
      "title": "Omakade 1.19.2",
@@ -2437,7 +2446,7 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 805,
-   "pushedAt": "2026-12-08T22:08:52Z",
+   "pushedAt": "2026-12-08T22:30:19Z",
    "latest": "v0.17.1",
    "releaseDates": [
     "2026-12-07T22:13:44Z",
@@ -5712,7 +5721,7 @@
   ],
   [
    "2026-12-08",
-   16
+   19
   ]
  ]
 }
