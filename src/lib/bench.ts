@@ -15,10 +15,12 @@ export type Run = {
   date: string; passed: boolean; score: number; wall_seconds: number; over_limit?: boolean;
   limits?: { before: Limits; after: Limits }; api_cost_usd?: number | null; tokens?: number; output?: number;
   review?: Review; harness_version?: string; plan?: string; failed?: string[]; kind: Kind;
+  /** The failed tests this model hadn't failed before (all of them when that's unknown). */
+  fresh?: string[];
 };
 type Latest = Omit<Run, 'tokens'> & { hidden_passed: number; hidden_total: number; tokens: Record<string, number> };
 type RawModel = {
-  model: string; plan: string; effort?: string; runs: number; latest: Latest; history: Omit<Run, 'kind'>[];
+  model: string; plan: string; effort?: string; runs: number; latest: Latest; history: Omit<Run, 'kind' | 'fresh'>[];
   label?: string; vendor?: string; family?: string; base?: string | null; successor?: string | null;
   retired?: string | null; until?: string | null; first?: string; last?: string;
 };
@@ -75,14 +77,15 @@ export function dayRange(first: string, last: string) {
 export const isRandomTest = (t: string) => /_random_|_run_time_/.test(t);
 
 /** Each run's kind, from the tests the same model failed on earlier days. */
-export function classify(history: Omit<Run, 'kind'>[]): Run[] {
+export function classify(history: Omit<Run, 'kind' | 'fresh'>[]): Run[] {
   const before = new Set<string>();
   return history.map((r) => {
     if (r.passed) return { ...r, kind: 'clean' };
     const failed = r.failed ?? [];
-    const kind: Kind = failed.length && failed.every((t) => before.has(t) && !isRandomTest(t)) ? 'known' : 'new';
+    const fresh = failed.filter((t) => !before.has(t) || isRandomTest(t));
+    const kind: Kind = failed.length && !fresh.length ? 'known' : 'new';
     failed.forEach((t) => before.add(t));
-    return { ...r, kind };
+    return { ...r, kind, fresh };
   });
 }
 

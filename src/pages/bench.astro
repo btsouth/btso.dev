@@ -47,12 +47,17 @@ const cards = new Map(active.map((m) => {
   else if (earlier.length < 3) status = { cls: 'dim', text: earlier.length ? 'Clean run · new model' : 'First run' };
   else if (last.wall_seconds > 1.5 * median(earlier.map((r) => r.wall_seconds))) status = { cls: 'warn', text: 'Clean · slower than usual' };
   else if ((last.tokens ?? 0) > 1.5 * median(earlier.map((r) => r.tokens ?? 0))) status = { cls: 'warn', text: 'Clean · more tokens' };
-  // The tests behind a miss, shown under the score: fixed inputs first, at most two.
-  const failed = [...(last.failed ?? [])].sort((a, b) => Number(isRandomTest(a)) - Number(isRandomTest(b)));
+  // The tests behind a miss, shown under the score, at most two: for a new miss only the
+  // ones it hadn't failed before, fixed inputs first.
+  const list = [...((last.kind === 'new' ? last.fresh : last.failed) ?? [])].sort((a, b) => Number(isRandomTest(a)) - Number(isRandomTest(b)));
+  const randoms = list.filter(isRandomTest).length;
+  const fixed = list.filter((t) => !isRandomTest(t));
+  const shown = fixed.slice(0, 2).map(testInput);
+  const rest = fixed.length - shown.length + randoms;
   const why = last.passed || m.last < data.date ? null : {
     lead: last.kind === 'known' ? 'Again:' : 'New:',
-    shown: failed.slice(0, 2).map((t) => (isRandomTest(t) ? 'a random case' : testInput(t))),
-    more: Math.max(0, missed - Math.min(2, failed.length)),
+    shown,
+    more: !list.length ? `${plural(missed, 'test')}` : rest ? `${shown.length ? '+' : ''}${plural(rest, shown.length ? 'more' : 'random case', shown.length ? 'more' : 'random cases')}` : '',
   };
   return [m.key, { m, last, limit, status, why }];
 }));
@@ -130,11 +135,13 @@ const knownGroups = models.flatMap((m) => {
 // three or more days. Those are habits, and they're why a model can miss most days
 // while getting 156 of 157 right.
 const HABIT_MIN = 3;
-const habits = active.flatMap((m) => {
+const habits = active.map((m) => {
   const n = new Map<string, number>();
   for (const r of m.history) for (const t of r.failed ?? []) if (!isRandomTest(t)) n.set(t, (n.get(t) ?? 0) + 1);
-  return [...n].filter(([, c]) => c >= HABIT_MIN).map(([t, c]) => ({ m, t, c, of: m.history.length }));
-}).sort((a, b) => b.c / b.of - a.c / a.of);
+  const tests = [...n].filter(([, c]) => c >= HABIT_MIN).sort((a, b) => b[1] - a[1]).map(([t, c]) => ({ t, c }));
+  return { m, tests, of: m.history.length };
+}).filter((h) => h.tests.length).sort((a, b) => b.tests[0].c / b.of - a.tests[0].c / a.of);
+const HABITS_SHOWN = 3;
 const recentRuns = models.flatMap((m) => m.history.filter((r) => r.date >= recentFrom));
 const recentCount = (k: Kind) => recentRuns.filter((r) => r.kind === k).length;
 
@@ -215,7 +222,7 @@ const clientData = JSON.stringify({
                       <span class:list={['badge', c.status.cls]}><i></i>{c.status.text}</span>
                     </div>
                     <div class="score" data-num={m.latest.hidden_passed}>{m.latest.hidden_passed}<small>/ {m.latest.hidden_total}</small></div>
-                    {c.why && <p class="why">{c.why.lead} {c.why.shown.map((x, k) => <>{k > 0 && ', '}<code>{x}</code></>)}{c.why.more > 0 && ` +${c.why.more} more`}</p>}
+                    {c.why && <p class="why">{c.why.lead} {c.why.shown.map((x, k) => <>{k > 0 && ' '}<code>{x}</code></>)} {c.why.more}</p>}
                     <dl>
                       <dt>Effort</dt><dd>{m.effort === 'default' ? 'model default' : m.effort}</dd>
                       <dt>Time</dt><dd>{secs(c.last.wall_seconds)}</dd>
@@ -322,9 +329,11 @@ const clientData = JSON.stringify({
                   <ul class="habits">
                     {habits.map((h) => (
                       <li style={`--pc:${h.m.color}`}>
-                        <span class="nm"><i></i>{h.m.name}</span>
-                        <code>{testInput(h.t)}</code>
-                        <span class="n" title={`Failed on ${h.c} of its ${h.of} runs`}>{h.c} of {h.of} runs</span>
+                        <span class="nm"><i></i><span>{h.m.name}<small>{h.of} runs</small></span></span>
+                        <span class="tests">
+                          {h.tests.slice(0, HABITS_SHOWN).map(({ t, c }) => <span class="t" title={`Failed on ${c} of ${h.m.name}'s ${h.of} runs`}><code>{testInput(t)}</code><em>{c}×</em></span>)}
+                          {h.tests.length > HABITS_SHOWN && <span class="more">+{h.tests.length - HABITS_SHOWN} more</span>}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -348,7 +357,7 @@ const clientData = JSON.stringify({
                         <th scope="row"><span class="nm"><i></i>{m.name}</span>{m.retired ? <small>retired</small> : m.successor ? <small>retiring</small> : null}</th>
                         <td class="when">{m.retired ? `${dayLabel(m.first)} to ${dayLabel(m.last)}` : `since ${dayLabel(m.first)}`}</td>
                         <td data-l="Runs">{life.runs}</td>
-                        <td data-l="Tests passed" class="tp">{life.score}<small>{life.clean} clean</small></td>
+                        <td data-l="Tests passed" class="tpass">{life.score}<small>{life.clean} clean</small></td>
                         <td data-l="Time">{life.time == null ? 'n/a' : secs(life.time)}</td>
                         <td data-l="Tokens">{life.tokens == null ? 'n/a' : short(life.tokens)}</td>
                         <td data-l="API price">{life.price == null ? 'n/a' : money(life.price)}</td>
