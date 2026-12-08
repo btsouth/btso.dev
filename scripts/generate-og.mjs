@@ -173,15 +173,26 @@ const relDays = new Set(projects.flatMap((p) => repoOf(p).releaseDates.map((d) =
   const colW = two ? 540 : 1060;
   const pitch = Math.min(54, perCol > 1 ? 270 / (perCol - 1) : 54);
   const size = pitch < 44 ? 19 : 22;
+  // Red only for a new miss: a model failing tests it has failed before is amber, the same
+  // rule as the page (src/lib/bench.ts classify).
+  const isRandom = (t) => /_random_|_run_time_/.test(t);
+  const lastKind = (m) => {
+    const h = [...m.history].sort((a, b) => a.date.localeCompare(b.date));
+    const last = h.at(-1);
+    if (last.passed) return 'clean';
+    const before = new Set(h.slice(0, -1).flatMap((r) => r.failed ?? []));
+    const f = last.failed ?? [];
+    return f.length && f.every((t) => before.has(t) && !isRandom(t)) ? 'known' : 'new';
+  };
   shown.forEach((k, i) => {
-    const m = all[k], name = nameOf(m), col = modelColor(name);
+    const m = all[k], name = nameOf(m), col = modelColor(name), kind = lastKind(m);
     const x = 70 + Math.floor(i / perCol) * colW, y = 318 + (i % perCol) * pitch;
     const label = name.length > 20 ? `${name.slice(0, 19)}…` : name;
     rows += `<rect x="${x}" y="${y - 22}" width="16" height="16" rx="3" fill="${col}"/>` + text(x + 32, y - 6, label, { size, weight: 700 }) +
-      text(x + colW - 132, y - 6, `${m.latest.hidden_passed}/${m.latest.hidden_total}`, { size: size + 2, weight: 700, fill: m.latest.passed ? col : '#ef5f6b', anchor: 'end' }) +
+      text(x + colW - 132, y - 6, `${m.latest.hidden_passed}/${m.latest.hidden_total}`, { size: size + 2, weight: 700, fill: kind === 'clean' ? col : kind === 'known' ? '#e0a04a' : '#ef5f6b', anchor: 'end' }) +
       text(x + colW - 20, y - 6, secs(m.latest.wall_seconds), { size, fill: C.fg2, anchor: 'end' });
   });
-  if (!shown.length) rows = text(70, 340, 'Every model I pay for, one task, every morning.', { size: 30, weight: 700 }) + text(70, 390, 'Pass rate, time, tokens and limit use, tracked daily.', { size: 22, fill: C.fg2 });
+  if (!shown.length) rows = text(70, 340, 'Every model I pay for, one task, every morning.', { size: 30, weight: 700 }) + text(70, 390, 'New mistakes, time, tokens and limit use, tracked daily.', { size: 22, fill: C.fg2 });
   const body = logo(70, 60) +
     text(70, 200, 'Daily model bench', { size: 72, weight: 800, spacing: -2 }) +
     text(70, 244, 'Same coding task for every model I pay for, every morning.', { size: 22, fill: C.fg2 }) +

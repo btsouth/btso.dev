@@ -4,7 +4,8 @@ import { short, money, secs, dayLabel } from '../lib/ai';
 import { dayRange, weekly, daysBetween } from '../lib/bench';
 
 type Metric = 's' | 't' | 'p' | 'q';
-type M = { k: string; n: string; c: string; l: string; g: string; r: 0 | 1; d: number[]; f: (0 | 1)[] } & Record<Metric, (number | null)[]>;
+/** f is each run's kind: 0 clean, 1 known miss, 2 new miss. */
+type M = { k: string; n: string; c: string; l: string; g: string; r: 0 | 1; d: number[]; f: (0 | 1 | 2)[] } & Record<Metric, (number | null)[]>;
 const data = JSON.parse(document.getElementById('benchData')?.textContent ?? '{"models":[]}') as {
   start?: string; days?: number; events?: { i: number; g: string; t: string }[]; models: M[];
 };
@@ -53,7 +54,7 @@ function addDays(iso: string, n: number) {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 const fmt: Record<Metric, (n: number) => string> = {
-  s: secs, t: short, p: money, q: (n) => `${Math.round(n * 100)}%`,
+  s: secs, t: short, p: money, q: (n) => (n >= 1 ? '100%' : `${Math.min(99.9, Math.round(n * 1000) / 10).toFixed(1)}%`),
 };
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag: string, attrs: Record<string, string | number>) => {
@@ -188,7 +189,7 @@ function hover(box: HTMLElement, e: PointerEvent) {
   const bucket = daily() ? [i] : [...Array(7)].map((_, k) => i - k);
   const rows = data.models
     .filter((m) => m.g === box.dataset.group && (showRetired || !m.r))
-    .map((m) => ({ m, p: points(m).find((p) => p.i === i), missed: daily() && m.d.some((d, k) => d === i && !m.f[k]) }))
+    .map((m) => ({ m, p: points(m).find((p) => p.i === i), kind: daily() ? m.f[m.d.indexOf(i)] ?? 0 : 0 }))
     .filter((x) => x.p)
     .sort((a, b) => b.p!.v - a.p!.v);
   const evs = (data.events ?? []).filter((ev) => ev.g === box.dataset.group && ev.i >= g.from && bucket.includes(ev.i));
@@ -200,7 +201,7 @@ function hover(box: HTMLElement, e: PointerEvent) {
   const head = daily() ? dayLabel(axis[i], { weekday: 'short', month: 'short', day: 'numeric' }) : `Week to ${dayLabel(axis[i])}, median`;
   tip.innerHTML = `<b>${head}</b>` +
     (rows.length ? '' : '<br><span class="r0">No run</span>') +
-    rows.map(({ m, p, missed }) => `<br><span class="sw" style="background:${m.c}"></span>${esc(m.n)} <b>${fmt[metric](p!.v)}</b>${missed ? ' <span class="r">missed tests</span>' : ''}`).join('') +
+    rows.map(({ m, p, kind }) => `<br><span class="sw" style="background:${m.c}"></span>${esc(m.n)} <b>${fmt[metric](p!.v)}</b>${kind === 2 ? ' <span class="r">new miss</span>' : kind === 1 ? ' <span class="kn">known miss</span>' : ''}`).join('') +
     evs.map((ev) => `<br><span class="evt">${dayLabel(axis[ev.i])}: ${esc(ev.t)}</span>`).join('');
   tip.classList.add('show');
   const pb = panel.getBoundingClientRect();

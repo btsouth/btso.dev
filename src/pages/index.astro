@@ -59,6 +59,7 @@ const termLines = [
 const bench = normalize(benchRaw as RawBench);
 const benchToday = bench.date ? bench.active.filter((m) => m.last === bench.date) : [];
 const benchPassed = benchToday.filter((m) => m.history.at(-1)?.passed);
+const benchNew = benchToday.filter((m) => m.history.at(-1)?.kind === 'new').length;
 const benchFastest = [...benchPassed].sort((a, b) => (a.history.at(-1)?.wall_seconds ?? Infinity) - (b.history.at(-1)?.wall_seconds ?? Infinity))[0] ?? null;
 const topModels30 = usage.models
   .filter((m) => m.tokens30 > 0 && m.name !== 'Unknown')
@@ -159,19 +160,19 @@ const usageTotals = usage.totals;
           <span class="eyebrow" style="margin:0;color:var(--accent2)">Daily model bench</span>
           {benchToday.length > 0 && bench.date && <span class="meta">{dayLabel(bench.date, { month: 'short', day: 'numeric' })}</span>}
         </div>
-        <h3>{benchToday.length ? `${benchPassed.length}/${benchToday.length} runs passed` : 'Every model, one task'}</h3>
-        <p>Same coding task every morning, rotated with a fresh daily spec variant to spot regressions, slowdowns and limit shifts.</p>
+        <h3>{benchToday.length ? (benchNew ? `${benchNew} new miss${benchNew === 1 ? '' : 'es'} today` : 'No new misses today') : 'Every model, one task'}</h3>
+        <p>Same coding task every morning with a fresh daily spec variant. Each model is checked against its own history to spot new mistakes, slowdowns and limit shifts.</p>
         {benchToday.length > 0 && (
           <div class="aicard-pills">
             {benchToday.slice(0, 6).map((m) => {
               const last = m.history.at(-1);
-              const failed = Boolean(last && !last.passed);
+              const kind = last?.kind ?? 'clean';
               return (
-                <span class:list={['ai-pill', { fail: failed }]}>
+                <span class:list={['ai-pill', { fail: kind === 'new', known: kind === 'known' }]}>
                   <i style={`background:${m.color}`} aria-hidden="true"></i>
                   <span>{m.name}</span>
-                  {last && <em>{secs(last.wall_seconds)}{failed ? ' · fail' : ''}</em>}
-                  {last && !failed && <span class="sr-only"> (passed)</span>}
+                  {last && <em>{secs(last.wall_seconds)}{kind === 'new' ? ' · new miss' : kind === 'known' ? ' · known miss' : ''}</em>}
+                  {last && kind === 'clean' && <span class="sr-only"> (clean run)</span>}
                 </span>
               );
             })}
@@ -179,7 +180,7 @@ const usageTotals = usage.totals;
         )}
         <div class="aicard-foot">
           <span class="meta">
-            {benchFastest ? `Fastest pass: ${benchFastest.name} (${secs(benchFastest.history.at(-1)!.wall_seconds)})` : `${bench.active.length} active configurations tracked`}
+            {benchFastest ? `Fastest clean run: ${benchFastest.name} (${secs(benchFastest.history.at(-1)!.wall_seconds)})` : `${bench.active.length} active configurations tracked`}
           </span>
           <span class="aicard-go">Open bench <span class="arr">→</span></span>
         </div>
