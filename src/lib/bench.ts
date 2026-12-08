@@ -5,14 +5,22 @@ import { modelColor, modelLabel, median } from './ai';
 
 export type Limits = { five_hour?: number | null; seven_day?: number | null; monthly?: number | null } | null;
 export type Review = { cause: string; checked?: string; note: string };
+/**
+ * What a run means for its model: clean (every hidden test passed), a known miss (it failed
+ * only tests this model has failed on an earlier day, so nothing changed) or a new miss (at
+ * least one test it never failed before, or a summary too old to say which tests failed).
+ */
+export type Kind = 'clean' | 'known' | 'new';
 export type Run = {
   date: string; passed: boolean; score: number; wall_seconds: number; over_limit?: boolean;
   limits?: { before: Limits; after: Limits }; api_cost_usd?: number | null; tokens?: number; output?: number;
-  review?: Review; harness_version?: string; plan?: string;
+  review?: Review; harness_version?: string; plan?: string; failed?: string[]; kind: Kind;
+  /** The failed tests this model hadn't failed before (all of them when that's unknown). */
+  fresh?: string[];
 };
 type Latest = Omit<Run, 'tokens'> & { hidden_passed: number; hidden_total: number; tokens: Record<string, number> };
 type RawModel = {
-  model: string; plan: string; effort?: string; runs: number; latest: Latest; history: Run[];
+  model: string; plan: string; effort?: string; runs: number; latest: Latest; history: Omit<Run, 'kind' | 'fresh'>[];
   label?: string; vendor?: string; family?: string; base?: string | null; successor?: string | null;
   retired?: string | null; until?: string | null; first?: string; last?: string;
 };
@@ -20,6 +28,8 @@ export type Variant = { tie?: string; rounding?: string; sep?: string; quote?: s
 export type RawBench = {
   schema?: number; updated?: string; date?: string; hidden_total?: number; task_version?: number;
   variant?: Variant; events?: { date: string; vendor: string; kind?: string; text: string }[];
+  /** The input of each hidden test that's the same every day, by test name. */
+  tests?: Record<string, string>;
   models: Record<string, RawModel>;
 };
 
@@ -33,7 +43,7 @@ export type Model = {
 };
 export type BenchEvent = { date: string; group: Group; text: string };
 export type Bench = {
-  date: string; hidden_total: number; variant: Variant;
+  date: string; hidden_total: number; variant: Variant; tests: Record<string, string>;
   models: Model[]; active: Model[]; retired: Model[]; axis: string[]; events: BenchEvent[];
 };
 
@@ -63,11 +73,27 @@ export function dayRange(first: string, last: string) {
   return out;
 }
 
+/** Hidden tests that get a new input every day, so failing one again isn't the same mistake. */
+export const isRandomTest = (t: string) => /_random_|_run_time_/.test(t);
+
+/** Each run's kind, from the tests the same model failed on earlier days. */
+export function classify(history: Omit<Run, 'kind' | 'fresh'>[]): Run[] {
+  const before = new Set<string>();
+  return history.map((r) => {
+    if (r.passed) return { ...r, kind: 'clean' };
+    const failed = r.failed ?? [];
+    const fresh = failed.filter((t) => !before.has(t) || isRandomTest(t));
+    const kind: Kind = failed.length && !fresh.length ? 'known' : 'new';
+    failed.forEach((t) => before.add(t));
+    return { ...r, kind, fresh };
+  });
+}
+
 export function normalize(raw: RawBench): Bench {
   const entries = Object.entries(raw.models ?? {}).filter(([, m]) => m.history?.length);
   const keys = new Set(entries.map(([k]) => k));
   const models = entries.map(([key, m]): Model => {
-    const history = [...m.history].sort((a, b) => a.date.localeCompare(b.date));
+    const history = classify([...m.history].sort((a, b) => a.date.localeCompare(b.date)));
     const label = m.label ?? modelLabel(m.model);
     const effort = m.effort ?? 'medium';
     const vendor = m.vendor ?? guessVendor(m.model);
@@ -109,30 +135,42 @@ export function normalize(raw: RawBench): Bench {
   const first = models.map((m) => m.first).sort()[0];
   const axis = first ? dayRange(first, date > lastRun! ? date : lastRun!) : [];
   return {
-    date, hidden_total: raw.hidden_total ?? 157, variant: raw.variant ?? {},
+    date, hidden_total: raw.hidden_total ?? 157, variant: raw.variant ?? {}, tests: raw.tests ?? {},
     models: ordered, active: ordered.filter((m) => !m.retired), retired: ordered.filter((m) => m.retired), axis,
     events: (raw.events ?? []).map((e) => ({ date: e.date, group: groupOf(e.vendor), text: e.text })),
   };
 }
 
-/** A pass rate that never rounds a miss away: 99.4% shows as 99%, not 100%. */
-export function passPct(passed: number, runs: number) {
-  const pct = (passed / runs) * 100;
-  return passed < runs ? Math.min(99, Math.round(pct)) : 100;
-}
+/** Review notes are plain text with `code` in backticks. */
+export const noteHtml = (note: string) => note
+  .replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!)
+  .replace(/`([^`]+)`/g, '<code>$1</code>');
 
 const nums = (xs: (number | null | undefined)[]) => xs.filter((x): x is number => x != null && Number.isFinite(x));
 const med = (xs: (number | null | undefined)[]) => { const v = nums(xs); return v.length ? median(v) : null; };
 
-/** Lifetime numbers for one model, medians over every counted run. */
+/**
+ * Average share of hidden tests passed, to one decimal, never rounded up to 100% while a
+ * test was missed: 99.96% shows as 99.9%.
+ */
+export function scorePct(runs: Run[]) {
+  if (!runs.length) return null;
+  const mean = (runs.reduce((n, r) => n + r.score, 0) / runs.length) * 100;
+  return runs.every((r) => r.passed) ? '100%' : `${Math.min(99.9, Math.round(mean * 10) / 10).toFixed(1)}%`;
+}
+
+/** Lifetime numbers for one model: run counts by kind, the average score and medians. */
 export function lifetime(m: Model) {
   const h = m.history;
-  const passed = h.filter((r) => r.passed).length;
+  const count = (k: Kind) => h.filter((r) => r.kind === k).length;
   return {
-    runs: h.length, passed, pass: passPct(passed, h.length),
+    runs: h.length, clean: count('clean'), known: count('known'), fresh: count('new'), score: scorePct(h),
     time: med(h.map((r) => r.wall_seconds)), tokens: med(h.map((r) => r.tokens)), price: med(h.map((r) => r.api_cost_usd)),
   };
 }
+
+/** Hidden tests failed by a run: the listed names, or a count worked out from the score. */
+export const missedCount = (r: Run, total: number) => r.failed?.length || Math.max(1, Math.round((1 - r.score) * total));
 
 export const PAIRED_MIN = 5;
 /**

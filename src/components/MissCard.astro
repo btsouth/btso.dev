@@ -1,12 +1,10 @@
 ---
 // One checked (or not yet checked) miss on /bench, anchored as #miss-<date>-<key>.
 import { dayLabel } from '../lib/ai';
-import type { Review } from '../lib/bench';
+import { noteHtml, type Review } from '../lib/bench';
 
 interface Props { date: string; mkey: string; name: string; color: string; passed: number; total: number; review?: Review; repo: string }
 const { date, mkey, name, color, passed, total, review, repo } = Astro.props;
-/** Review notes are plain text with `code` in backticks. */
-const noteHtml = (note: string) => note.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!).replace(/`([^`]+)`/g, '<code>$1</code>');
 ---
 <li class="panel rv" id={`miss-${date}-${mkey}`} style={`--pc:${color}`}>
   <div class="mh">
