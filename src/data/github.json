@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T04:00:33.036Z",
+ "generatedAt": "2026-12-09T04:10:31.632Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -2816,8 +2816,9 @@
   "btsouth/ceiling": {
    "stars": 35,
    "pushedAt": "2026-12-09T03:40:01Z",
-   "latest": "v1.5.54",
+   "latest": "v1.5.55",
    "releaseDates": [
+    "2026-12-09T04:09:39Z",
     "2026-11-29T19:46:35Z",
     "2026-11-27T15:39:07Z",
     "2026-11-26T19:17:49Z",
@@ -2866,6 +2867,14 @@
     "2026-07-14T05:04:40Z"
    ],
    "releases": [
+    {
+     "tag": "v1.5.55",
+     "title": "Ceiling 1.5.55",
+     "at": "2026-12-09T04:09:39Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/ceiling/releases/tag/v1.5.55",
+     "body": "## [Ceiling] 1.5.55 - 2026-12-08\n\nA security and maintenance update.\n\n### Security\n- **Fixed three security issues** in the library Ceiling uses to read JSON data (serde_json 1.0.157, RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659).\n\n### Changed\n- Updated the Windows API bindings and other libraries Ceiling is built on."
+    },
     {
      "tag": "v1.5.54",
      "title": "Ceiling 1.5.54",
@@ -5743,7 +5752,7 @@
   ],
   [
    "2026-12-09",
-   4
+   5
   ]
  ]
 }
