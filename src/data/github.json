@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T00:45:32.104Z",
+ "generatedAt": "2026-12-09T01:20:31.709Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -2446,9 +2446,10 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 805,
-   "pushedAt": "2026-12-09T00:39:18Z",
-   "latest": "v0.17.1",
+   "pushedAt": "2026-12-09T01:18:59Z",
+   "latest": "v0.17.2",
    "releaseDates": [
+    "2026-12-09T01:19:00Z",
     "2026-12-07T22:13:44Z",
     "2026-12-05T18:23:30Z",
     "2026-12-03T22:11:58Z",
@@ -2490,6 +2491,14 @@
     "2026-08-28T00:49:21Z"
    ],
    "releases": [
+    {
+     "tag": "v0.17.2",
+     "title": "v0.17.2",
+     "at": "2026-12-09T01:19:00Z",
+     "pre": false,
+     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.17.2",
+     "body": "`v0.17.2` makes full screen sharp again and keeps the pointer fix through **Update > Omarchy**.\n\n# Fixes\n\n* Fix the slightly blurry picture in full screen with GPU rendering. The window is kept one line taller than the screen, and Omarchy was stretched to fill it, which softened all text. It is now drawn at its own size (#450, #451)\n* Fix the picture sitting one line too high in full screen with CPU rendering (#451)\n* Fix **Update > Omarchy** replacing Try Omarchy's build of Omarchy's display library with the stock one on installs that came from v0.16.0 or older, which drew the pointer inside the desktop picture again. Those installs get the right build back the second time they run **Update > Omarchy** with this version (#454)\n\n## Dev\n\n* Build runtime r30 with the unscaled full screen picture (#451)\n* Refresh the guest's packages: Chrome 159 and Omarchy's aquamarine 0.16.0-1.4, rebuilt for the guest (#454)\n* Check in the upgrade tests which aquamarine build an install ends up with after each update (#454)\n\n## Thanks 🙏\n\n* @rzlihang for measuring the window against the guest's display and tracing the blur to the extra line (#450)"
+    },
     {
      "tag": "v0.17.1",
      "title": "v0.17.1",
@@ -5725,7 +5734,7 @@
   ],
   [
    "2026-12-09",
-   1
+   2
   ]
  ]
 }
