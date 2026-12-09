@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-09T01:20:31.709Z",
+ "generatedAt": "2026-12-09T04:00:33.036Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-08T23:29:12Z",
+   "pushedAt": "2026-12-09T03:41:15Z",
    "latest": "v2.4.7",
    "releaseDates": [
     "2026-12-08T00:22:21Z",
@@ -2815,7 +2815,7 @@
   },
   "btsouth/ceiling": {
    "stars": 35,
-   "pushedAt": "2026-12-09T00:12:37Z",
+   "pushedAt": "2026-12-09T03:40:01Z",
    "latest": "v1.5.54",
    "releaseDates": [
     "2026-11-29T19:46:35Z",
@@ -3238,9 +3238,10 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-12-09T00:12:32Z",
-   "latest": "v1.3.10",
+   "pushedAt": "2026-12-09T03:43:59Z",
+   "latest": "v1.3.11",
    "releaseDates": [
+    "2026-12-09T03:57:23Z",
     "2026-11-29T19:13:36Z",
     "2026-11-03T01:23:04Z",
     "2026-10-31T00:05:30Z",
@@ -3261,6 +3262,14 @@
     "2026-07-17T05:27:11Z"
    ],
    "releases": [
+    {
+     "tag": "v1.3.11",
+     "title": "Cubby Clipboard v1.3.11",
+     "at": "2026-12-09T03:57:23Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/cubby-clipboard/releases/tag/v1.3.11",
+     "body": "### Security\n- Fixed three security issues in the library Cubby uses to read JSON data (serde_json 1.0.157, RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659).\n\n### Changed\n- Updated build and development dependencies."
+    },
     {
      "tag": "v1.3.10",
      "title": "Cubby Clipboard v1.3.10",
@@ -3409,7 +3418,7 @@
   },
   "btsouth/matteshot": {
    "stars": 1,
-   "pushedAt": "2026-12-08T07:44:09Z",
+   "pushedAt": "2026-12-09T03:28:06Z",
    "latest": "v0.22.0",
    "releaseDates": [
     "2026-11-29T18:23:29Z",
@@ -3697,7 +3706,7 @@
   },
   "btsouth/stackreplay": {
    "stars": 3,
-   "pushedAt": "2026-12-06T01:59:49Z",
+   "pushedAt": "2026-12-09T03:03:31Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
@@ -4171,11 +4180,6 @@
      "n": 5,
      "title": "StackReplay release candidate: private workload analysis, honest Replay and Compare",
      "at": "2026-09-25T11:34:50Z"
-    },
-    {
-     "n": 4,
-     "title": "Find my AI histories, direct history roots and faster local import",
-     "at": "2026-09-24T18:41:28Z"
     }
    ]
   },
@@ -4226,11 +4230,16 @@
   },
   "btsouth/model-canary": {
    "stars": 0,
-   "pushedAt": "2026-12-08T23:31:08Z",
+   "pushedAt": "2026-12-09T03:07:50Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "merged": [
+    {
+     "n": 5,
+     "title": "Keep canary scratch off the /tmp quota",
+     "at": "2026-12-09T03:07:49Z"
+    },
     {
      "n": 1,
      "title": "Add Sol 6.2 and Astra 6.2, retire old versions, catch missing runs",
@@ -5730,11 +5739,11 @@
   ],
   [
    "2026-12-08",
-   46
+   60
   ],
   [
    "2026-12-09",
-   2
+   4
   ]
  ]
 }
