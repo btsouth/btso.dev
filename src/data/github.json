@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T03:15:28.958Z",
+ "generatedAt": "2026-12-10T03:50:30.749Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -1011,7 +1011,7 @@
   },
   "btsouth/omakade": {
    "stars": 463,
-   "pushedAt": "2026-12-08T22:38:14Z",
+   "pushedAt": "2026-12-10T03:42:11Z",
    "latest": "v1.20.0",
    "releaseDates": [
     "2026-12-08T22:31:31Z",
@@ -1335,9 +1335,10 @@
   },
   "btsouth/omaroll": {
    "stars": 87,
-   "pushedAt": "2026-12-10T02:55:54Z",
-   "latest": "v1.21.0",
+   "pushedAt": "2026-12-10T03:17:00Z",
+   "latest": "v1.21.1",
    "releaseDates": [
+    "2026-12-10T03:46:59Z",
     "2026-12-04T04:06:06Z",
     "2026-11-30T02:38:24Z",
     "2026-11-16T23:49:06Z",
@@ -1373,6 +1374,14 @@
     "2026-09-02T01:06:06Z"
    ],
    "releases": [
+    {
+     "tag": "v1.21.1",
+     "title": "Omaroll 1.21.1",
+     "at": "2026-12-10T03:46:59Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaroll/releases/tag/v1.21.1",
+     "body": "Faster library indexing, scanning and review sets, and lower idle CPU use.\n[Install or update](https://github.com/btsouth/omaroll#install-or-update).\n\n### Changed\n\n- Dates, camera and lens details for JPEG, WebP and TIFF photos, and creation\n  dates and camera details for MP4, MOV, MKV and WebM videos, are now read\n  directly in-process instead of starting `magick` or `ffprobe` for each batch.\n  Unsupported or oversized containers still fall back to those tools.\n- Library scanning walks directories directly without extra metadata lookups for\n  hidden or unsupported files, and folder filtering and grid scrolling do less\n  work per tile.\n- Exact duplicate and similar-photo scans run across multiple worker threads,\n  and duplicate scans compare a short prefix before hashing large files with the\n  same size.\n- Theme watching checks file timestamps before re-reading theme files and only\n  updates changed watches, cutting idle wakeups.\n\n### Fixed\n\n- Fixed a main-thread CPU slowdown introduced in 1.21.0 where indexing a large\n  library repeatedly recomputed file actions and pairing for hidden views.\n- Cancelled video seek-preview decoders are stopped together and waited on\n  cleanly when switching videos on a busy system."
+    },
     {
      "tag": "v1.21.0",
      "title": "Omaroll 1.21.0",
@@ -5770,11 +5779,11 @@
   ],
   [
    "2026-12-09",
-   44
+   46
   ],
   [
    "2026-12-10",
-   4
+   5
   ]
  ]
 }
