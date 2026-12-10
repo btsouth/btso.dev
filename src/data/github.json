@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T03:50:30.749Z",
+ "generatedAt": "2026-12-10T04:20:32.010Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -1011,9 +1011,10 @@
   },
   "btsouth/omakade": {
    "stars": 463,
-   "pushedAt": "2026-12-10T03:42:11Z",
-   "latest": "v1.20.0",
+   "pushedAt": "2026-12-10T04:18:45Z",
+   "latest": "v1.20.1",
    "releaseDates": [
+    "2026-12-10T04:17:50Z",
     "2026-12-08T22:31:31Z",
     "2026-12-05T02:12:31Z",
     "2026-11-29T19:22:32Z",
@@ -1051,6 +1052,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v1.20.1",
+     "title": "Omakade 1.20.1",
+     "at": "2026-12-10T04:17:50Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v1.20.1",
+     "body": "Faster startup, Game Mode, library browsing and scans across the board, with lower memory and background overhead.\n\n### Startup, browsing and UI\n\n- Opening Omakade and Game Mode is substantially faster on large libraries. Sources register in one batch instead of rebuilding the library for each source, and desktop mode no longer builds the hidden couch view or on-screen keyboards until you open them.\n- Search and filtering cache normalized titles and parse queries once per edit, keeping typing smooth across thousands of games.\n- Opening Home only reads artwork for the games on its shelves instead of the whole library, and editing collections updates in place without reloading every collection from disk.\n- Updating one source in Settings no longer rebuilds all 23 source rows. Game details clip previews and achievement icons decode at display size instead of full resolution, and ProtonDB badges are only created on desktop cards when enabled.\n- Theme reloads avoid redundant redraws, and idle controller polling no longer copies the controller list every tick.\n\n### Game Mode, background tracking and the in-game guide\n\n- Entering and leaving Game Mode is much faster on Hyprland. Omakade talks directly to Hyprland's socket when available, wakes on window events instead of waiting out poll intervals, reuses display and window snapshots, and lets Game Mode entry go ahead without waiting behind Settings device discovery.\n- The background session recorder (`omakade-sessiond`) no longer links GUI libraries (LayerShellQt, SDL3, libsecret, libzip, libzstd and OpenSSL), cutting its size an"
+    },
     {
      "tag": "v1.20.0",
      "title": "Omakade 1.20.0",
@@ -5779,11 +5788,11 @@
   ],
   [
    "2026-12-09",
-   46
+   48
   ],
   [
    "2026-12-10",
-   5
+   6
   ]
  ]
 }
