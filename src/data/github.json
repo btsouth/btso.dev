@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T02:55:29.445Z",
+ "generatedAt": "2026-12-10T03:15:28.958Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -1335,7 +1335,7 @@
   },
   "btsouth/omaroll": {
    "stars": 87,
-   "pushedAt": "2026-12-10T02:52:54Z",
+   "pushedAt": "2026-12-10T02:55:54Z",
    "latest": "v1.21.0",
    "releaseDates": [
     "2026-12-04T04:06:06Z",
@@ -2455,9 +2455,10 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 806,
-   "pushedAt": "2026-12-10T02:55:00Z",
-   "latest": "v0.17.2",
+   "pushedAt": "2026-12-10T03:15:02Z",
+   "latest": "v0.18.0",
    "releaseDates": [
+    "2026-12-10T03:15:02Z",
     "2026-12-09T01:19:00Z",
     "2026-12-07T22:13:44Z",
     "2026-12-05T18:23:30Z",
@@ -2500,6 +2501,14 @@
     "2026-08-28T00:49:21Z"
    ],
    "releases": [
+    {
+     "tag": "v0.18.0",
+     "title": "v0.18.0",
+     "at": "2026-12-10T03:15:02Z",
+     "pre": false,
+     "url": "https://github.com/omacom/try-omarchy-windows/releases/tag/v0.18.0",
+     "body": "`v0.18.0` cuts first-run downloads by 366 MB, speeds up first-run setup by about 40%, and makes Omarchy start noticeably faster on every launch.\n\n# Improvements\n\n* Smaller first-run download: trimmed the guest boot image from 259 MB down to 5.9 MB, shrunk the Windows QEMU runtime download from 83 MB down to 16.5 MB (72 MB unpacked instead of 528 MB), and trimmed another 46 MB from the system image (#456)\n* Faster first-run setup: downloads and decompresses verify checksums on the fly instead of re-reading the entire 8 GB disk image after unpacking, boot files download in parallel, and copying the writable disk skips unallocated space (#456)\n* Faster startup on every launch: Omarchy skips running a duplicate invisible boot cover behind the Windows startup curtain, avoids repeating unchanged first-boot housekeeping on warm starts, and opens the window as soon as the desktop finishes drawing (#456)\n* Less wasted disk space after updates: standard installs clean up old staged update payloads once an update is confirmed, and upgrade-only guest compatibility archives are attached only when an existing disk actually needs them (#456)\n\n## Dev\n\n* Build runtime r31 without debug info, stripped binaries, and only the x86_64 firmware and keymaps this guest uses (#456)\n* Move `compat-overlay.tar` and `kernel-modules.tar` out of `initramfs-linux.img` into release assets attached as read-only virtio-blk drives during disk upgrades, with offline folder update, rollback, and readiness-guard coverage (#456)\n* Switch the factory image from the custom `try-omarchy-mise` package to Omarchy's sn"
+    },
     {
      "tag": "v0.17.2",
      "title": "v0.17.2",
@@ -5761,11 +5770,11 @@
   ],
   [
    "2026-12-09",
-   41
+   44
   ],
   [
    "2026-12-10",
-   3
+   4
   ]
  ]
 }
