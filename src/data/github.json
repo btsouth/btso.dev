@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T00:18:16.868Z",
+ "generatedAt": "2026-12-10T01:55:29.710Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
@@ -1335,7 +1335,7 @@
   },
   "btsouth/omaroll": {
    "stars": 87,
-   "pushedAt": "2026-12-08T23:29:17Z",
+   "pushedAt": "2026-12-10T01:54:18Z",
    "latest": "v1.21.0",
    "releaseDates": [
     "2026-12-04T04:06:06Z",
@@ -1641,9 +1641,10 @@
   },
   "btsouth/omaframe": {
    "stars": 15,
-   "pushedAt": "2026-12-02T23:21:57Z",
-   "latest": "v0.12.0",
+   "pushedAt": "2026-12-10T01:49:09Z",
+   "latest": "v0.12.1",
    "releaseDates": [
+    "2026-12-10T01:50:50Z",
     "2026-12-02T23:19:33Z",
     "2026-10-11T16:10:58Z",
     "2026-10-10T12:58:02Z",
@@ -1669,6 +1670,14 @@
     "2026-09-28T12:15:00Z"
    ],
    "releases": [
+    {
+     "tag": "v0.12.1",
+     "title": "Omaframe 0.12.1",
+     "at": "2026-12-10T01:50:50Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaframe/releases/tag/v0.12.1",
+     "body": "A performance and responsiveness release across capture, editing, export,\nHistory, video review, scrolling capture and OCR.\n\n- **Faster screenshot startup and multi-monitor freeze.** Displays are now\n  captured concurrently over a single Wayland display connection instead of\n  connecting and waiting per monitor. Window and cursor queries talk directly\n  to Hyprland's IPC socket when available, the selection overlay component is\n  reused across displays, and startup draft and cleanup scans are deferred off\n  the capture hot path.\n- **Smoother editor previews and faster export.** Frame edge inspection and\n  drop-shadow blurring now run directly on scanlines and alpha-only buffers,\n  preview renders cache edited inputs across style, padding and aspect changes,\n  style switches skip regenerating finish thumbnails, and queued slider-drag\n  renders cancel early. Timed draft autosave moves off the GUI thread, OCR\n  runs on its own worker pool so it cannot delay a finish save, and PNG export\n  encodes once in memory with lighter lossless compression while overlapping\n  clipboard copy with the optional private original backup.\n- **Snappier History browsing.** Entry keys and timestamps are precomputed\n  during folder scans, image draft previews are composed at thumbnail size and\n  cached privately on disk, search is debounced without flashing thumbnails\n  blank, visible-row probing does far less work while scrolling, single-item\n  deletions update the list in place, and pinning a saved screenshot decodes\n  off the GUI thread.\n- **Faster video review, recording setup, scrolling captur"
+    },
     {
      "tag": "v0.12.0",
      "title": "Omaframe 0.12.0",
@@ -2445,7 +2454,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 805,
+   "stars": 806,
    "pushedAt": "2026-12-09T01:18:59Z",
    "latest": "v0.17.2",
    "releaseDates": [
@@ -2815,7 +2824,7 @@
   },
   "btsouth/ceiling": {
    "stars": 35,
-   "pushedAt": "2026-12-09T03:40:01Z",
+   "pushedAt": "2026-12-10T00:55:34Z",
    "latest": "v1.5.55",
    "releaseDates": [
     "2026-12-09T04:09:39Z",
@@ -5752,11 +5761,11 @@
   ],
   [
    "2026-12-09",
-   17
+   37
   ],
   [
    "2026-12-10",
-   1
+   2
   ]
  ]
 }
