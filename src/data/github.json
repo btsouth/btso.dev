@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-11T00:18:13.194Z",
+ "generatedAt": "2026-12-11T00:50:34.454Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 249,
-   "pushedAt": "2026-12-11T00:00:07Z",
-   "latest": "v2.4.7",
+   "pushedAt": "2026-12-11T00:47:41Z",
+   "latest": "v2.4.8",
    "releaseDates": [
+    "2026-12-11T00:46:50Z",
     "2026-12-08T00:22:21Z",
     "2026-12-07T03:03:29Z",
     "2026-11-29T21:36:52Z",
@@ -103,6 +104,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.4.8",
+     "title": "Toolport v2.4.8",
+     "at": "2026-12-11T00:46:50Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.4.8",
+     "body": "Toolport 2.4.8 adds support for AiderDesk and Snowflake Cortex Code and makes\nthe desktop apps, gateway, and command line faster and quieter in the\nbackground.\n\n### Added\n\n- Support for Snowflake Cortex Code (`cortex-code`), reading and writing the\n  shared CLI and Desktop MCP configuration at `~/.snowflake/cortex/mcp.json`\n  (or `$SNOWFLAKE_HOME/cortex/mcp.json`). (#1483, #1527)\n- Support for AiderDesk (`aiderdesk`), managing its\n  `~/.aider-desk/mcp-servers.json` configuration (or `AIDER_DESK_HOME_DIR` /\n  `AIDER_DESK_DIR`). (#1484, #1521)\n\n### Changed\n\n- Desktop app responsiveness and idle usage: moved blocking desktop commands\n  off the main thread and cut background polling while idle or hidden. On\n  Linux (GTK), unchanged Settings and Clients screens no longer rebuild on\n  background ticks, redraws wait while menus are open, and keyring polling\n  pauses while hidden in the tray. (#1530, #1532)\n- Gateway performance: the HTTP proxy reuses its cached daemon descriptor\n  instead of probing on every request and waits on blocking socket accepts\n  instead of polling, destructive tool checks no longer clone full tool\n  schemas, and reading spilled large results no longer blocks other gateway\n  work. (#1529)\n- Command-line startup and logging: skipped unnecessary retries when no\n  registry file exists yet, capped session-start hook lock waits at 250 ms,\n  and trimmed rotated logs by byte size so large log files stop rewriting on\n  every append. (#1528)\n\n### Thanks\n\n- AiderDesk support came from @raghavendrashivam474 (#1521) and Snowflake\n  Cortex Code support from @stan270 (#"
+    },
     {
      "tag": "v2.4.7",
      "title": "Toolport v2.4.7",
@@ -2473,7 +2482,7 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 808,
-   "pushedAt": "2026-12-10T03:15:02Z",
+   "pushedAt": "2026-12-11T00:39:47Z",
    "latest": "v0.18.0",
    "releaseDates": [
     "2026-12-10T03:15:02Z",
@@ -5792,11 +5801,11 @@
   ],
   [
    "2026-12-10",
-   23
+   24
   ],
   [
    "2026-12-11",
-   0
+   2
   ]
  ]
 }
