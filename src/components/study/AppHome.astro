@@ -37,7 +37,7 @@ const schema = {
         <p class="introtext">{product.intro}</p>
         <div class="actions">
           <a class="btn btn-ghost" href="#study">Free study tools ↓</a>
-          <StoreButton app={app} from="home" />
+          <StoreButton app={app} />
         </div>
         <p class="app-price">Free to start. Pro is ${price} once (US).<br/>No subscription or account required.</p>
       </div>
@@ -66,7 +66,7 @@ const schema = {
           </a>
         ))}
       </div>
-      <div class="actions"><StoreButton app={app} from="screens" /><span>Study offline. Live weather, purchases and restores need internet access.</span></div>
+      <div class="actions"><StoreButton app={app} /><span>Study offline. Live weather, purchases and restores need internet access.</span></div>
     </section>
     <section id="support">
       <div id="help">

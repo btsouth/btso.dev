@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import sharp from 'sharp';
 import { bearing, solve } from '../src/lib/study/holding.ts';
-import { apps, storeLink } from '../src/lib/study/catalog.ts';
+import { apps, campaign, campaignLink, storeLink } from '../src/lib/study/catalog.ts';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const lessons = JSON.parse(read('src/data/chart107-lessons.json'));
@@ -47,14 +47,16 @@ test('all study pages have source-backed questions, working figure crops and sto
   for (const [app, product] of Object.entries(apps)) {
     const html = read('dist/' + app + '/index.html');
     assert(html.includes(storeLink(app)));
+    const button = 'href="' + campaignLink(app).replaceAll('&', '&amp;') + '"';
+    assert(html.includes(button));
+    assert(/^[a-z-]{1,30}$/.test(campaign) && campaignLink(app).includes('pt=129029638&ct=' + campaign + '&mt=8'));
     assert(html.includes(product.full));
     for (const [slug] of product.tools) {
       const route = '/' + app + '/' + slug;
       const text = read('dist' + route + '/index.html');
       assert(html.includes('href="' + route + '"'));
       assert(sitemap.includes('https://btso.dev' + route + '</loc>'));
-      assert(text.includes(storeLink(app)));
-      assert((app + '-' + slug).length <= 30);
+      assert(text.includes(button));
       const keys = [...text.matchAll(/data-key="([012])"/g)];
       assert.equal(keys.length,sizes[slug],route);
       assert.equal((text.match(/data-choice="[012]"/g) || []).length,3*keys.length);

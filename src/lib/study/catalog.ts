@@ -50,9 +50,10 @@ export const aim = 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html
 export const holding = aim + 'chap5_section_3.html#5-3-8';
 export const weather = aim + 'chap7_section_1.html#7-1-28';
 
-export function storeLink(app: App, campaign?: string) {
-  const base = 'https://apps.apple.com/app/id' + apps[app].id;
-  const provider = import.meta.env?.APP_STORE_PROVIDER_TOKEN?.trim();
-  if (!campaign || !provider || !/^\d+$/.test(provider)) return base;
-  return base + '?' + new URLSearchParams({ pt: provider, ct: campaign, mt: '8' });
-}
+export const storeLink = (app: App) => 'https://apps.apple.com/app/id' + apps[app].id;
+
+// Apple's campaign link format. The provider token is public and identifies the developer account.
+// Apple reports a campaign only after five people download through it, so every button shares one name.
+export const campaign = 'btso-site';
+export const campaignLink = (app: App) =>
+  'https://apps.apple.com/app/apple-store/id' + apps[app].id + '?' + new URLSearchParams({ pt: '129029638', ct: campaign, mt: '8' });

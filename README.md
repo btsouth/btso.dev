@@ -48,7 +48,7 @@ The Chart107 and PlateIFR home pages and six study tools share the product facts
 
 After a build, run `node --test tests/study.test.mjs` with Node 22.18 or later. This checks the published HTML, links, quiz structure, figure dimensions and holding sectors.
 
-App Store links work directly by default. For campaign attribution, set `APP_STORE_PROVIDER_TOKEN` at build time to the numeric provider token from an [App Store Connect campaign link](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/). This public link parameter is shared across apps. Never use a signing key, API credential or team ID here.
+App Store buttons use an [App Store Connect campaign link](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/) named `btso-site`, set in `catalog.ts`. The provider token in it is public and shared across apps. Apple reports a campaign only after five people download through it, so keep one campaign name until traffic can support more.
 
 ## GitHub data
 
