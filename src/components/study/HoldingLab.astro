@@ -1,0 +1,81 @@
+---
+const controls = [['course', 'Inbound holding course', 360], ['heading', 'Heading to the fix', 150]] as const;
+---
+<div class="lab">
+  <svg viewBox="-180 -180 360 360" role="img" aria-label="North-up hold with the aircraft flying toward the fix. Blue is direct, gold is parallel and green is teardrop.">
+    <g id="pattern">
+      <path d="M0 0 L-129.68 -47.20 A138 138 0 0 1 0 -138 Z" fill="var(--c-green)" opacity=".24"/>
+      <path d="M0 0 L129.68 47.20 A138 138 0 0 1 -129.68 -47.20 Z" fill="var(--c-sky)" opacity=".18"/>
+      <path d="M0 0 V-138 A138 138 0 0 1 129.68 47.20 Z" fill="var(--c-amber)" opacity=".25"/>
+      <path d="M-129.68 -47.2 L129.68 47.2 M0 -138V0" stroke="var(--fg2)" stroke-dasharray="4 4"/>
+      <path d="M0 0 a24 24 0 0 1 48 0 v70 a24 24 0 0 1 -48 0 Z" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+      <path d="M0 23 l-5 12 h10 Z M48 52 l-5 -12 h10 Z" fill="var(--fg)"/>
+    </g>
+    {Array.from({length:36},(_,i)=><path transform={`rotate(${i*10})`} d={i%3 ? 'M0 -138v5':'M0 -138v10'} stroke="var(--fg2)"/>)}
+    {['N','030','060','E','120','150','S','210','240','W','300','330'].map((s,i)=>
+      <text x={156*Math.sin(i*Math.PI/6)} y={-156*Math.cos(i*Math.PI/6)+4} text-anchor="middle" fill="var(--fg)" font-size="13">{s}</text>)}
+    <g id="arrival" transform="rotate(150)">
+      <path d="M0 107 V0" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>
+      <path d="M0 85 L4 98 L17 106 V110 L3 106 L2 117 L7 121 V124 L0 122 L-7 124 V121 L-2 117 L-3 106 L-17 110 V106 L-4 98 Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"/>
+    </g>
+    <circle r="5" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/>
+  </svg>
+  <div class="controls">
+    <div class="legend"><span>Direct</span><span>Parallel</span><span>Teardrop</span></div>
+    {controls.map(([id, label, value]) => (
+      <label>{label} <output for={id}>{value}°</output>
+        <input id={id} type="range" min="1" max="360" step="1" value={value} />
+      </label>
+    ))}
+    <label>Turns <select id="turns"><option value="right">Right</option><option value="left">Left</option></select></label>
+    <button type="button" class="btn btn-ghost" id="scenario">New scenario ↻</button>
+  </div>
+  <div class="solution" aria-live="polite"><strong></strong><p></p></div>
+</div>
+<noscript>This diagram shows a 360° inbound course with right turns and a 150° arrival heading, a teardrop entry. Enable JavaScript to change it.</noscript>
+<script>
+  import { bearing, solve } from '../../lib/study/holding';
+  const course = document.querySelector<HTMLInputElement>('#course')!;
+  const heading = document.querySelector<HTMLInputElement>('#heading')!;
+  const turns = document.querySelector<HTMLSelectElement>('#turns')!;
+  function update() {
+    const left = turns.value === 'left';
+    const {entry, outbound, teardrop} = solve(course.valueAsNumber, heading.valueAsNumber, left);
+    for (const el of [course, heading]) {
+      const value = bearing(el.valueAsNumber);
+      document.querySelector('output[for="' + el.id + '"]')!.textContent = value;
+      el.setAttribute('aria-valuetext', value);
+    }
+    document.querySelector('#pattern')!.setAttribute('transform', 'rotate(' + course.value + ') scale(' + (left ? -1 : 1) + ' 1)');
+    document.querySelector('#arrival')!.setAttribute('transform', 'rotate(' + heading.value + ')');
+    document.querySelector('.solution strong')!.textContent = entry;
+    const explanation = entry === 'Direct' ? 'At the fix, turn ' + turns.value + ' to follow the hold.'
+      : entry === 'Parallel' ? 'Picture a leg parallel to the outbound course on the nonholding side, followed by a turn back toward the inbound course.'
+      : entry === 'Teardrop' ? 'Offset 30° toward the holding side. The no-wind teardrop heading is ' + bearing(teardrop) + '.'
+      : 'This heading lies on the dividing line. Move the arrival heading one degree either way to compare the adjacent sectors.';
+    document.querySelector('.solution p')!.textContent = 'Outbound course ' + bearing(outbound) + '. ' + explanation;
+  }
+  for (const el of [course,heading,turns]) el.addEventListener('input',update);
+  document.querySelector('#scenario')!.addEventListener('click', () => {
+    course.value = String(10 + Math.floor(Math.random()*36)*10);
+    heading.value = String(5 + Math.floor(Math.random()*36)*10);
+    turns.value = Math.random() < 0.5 ? 'left' : 'right';
+    update();
+  });
+  update();
+</script>
+<style>
+  .lab { display:grid; grid-template-columns:1.15fr 1fr; gap:24px; align-items:center; padding:clamp(16px,3vw,30px); border:1px solid var(--line); background:var(--bg2); border-radius:18px; font:500 14px/1.5 var(--mono) }
+  svg { width:100%; max-width:420px; margin:auto }
+  .controls { display:grid; gap:20px }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--c-sky) }
+  .legend span:nth-child(2){ color:var(--c-amber) }
+  .legend span:last-child { color:var(--c-green) }
+  output, select { float:right; font:inherit; color:var(--c-sky) }
+  select { background:var(--bg); padding:6px 12px; border:1px solid var(--line-strong); border-radius:6px }
+  input { width:100%; accent-color:var(--accent); height:30px; margin:8px 0 0 }
+  .solution { grid-column:1/-1; border-top:1px solid var(--line-strong); padding-top:22px }
+  strong { font-size:20px }
+  p { font:400 16px/1.6 var(--sans); color:var(--fg2); margin:6px 0 0 }
+  @media(max-width:720px){ .lab { grid-template-columns:1fr } }
+</style>

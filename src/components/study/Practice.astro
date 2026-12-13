@@ -1,0 +1,145 @@
+---
+import type { Question } from '../../lib/study/questions';
+interface Props { questions: Question[]; sample?: boolean }
+const { questions, sample = false } = Astro.props;
+---
+<div class:list={['practice', { sample }]} data-quiz>
+  <noscript><p>Open each explanation to check your answer. Enable JavaScript to keep score. Use the full image links for figure questions.</p></noscript>
+  <div class="meter"><span>{sample ? 'Try a question' : 'Practice'}</span><span data-count></span></div>
+  {questions.map((q, n) => (
+    <section data-question data-key={q.answer}>
+      {q.figure && (
+        <a class="figure" href={q.figure.src} target="_blank" rel="noopener">
+          <svg role="img" aria-label={q.figure.label + ' excerpt'} viewBox={q.figure.box.join(' ')} width={q.figure.box[2]} height={q.figure.box[3]}>
+            <image href={n === 0 ? q.figure.src : undefined} />
+          </svg>
+          <span>{q.figure.label} <b>Full image ↗</b></span>
+        </a>
+      )}
+      <h2 tabindex="-1">{q.prompt}</h2>
+      <div class="choices">
+        {q.choices.map((choice, i) => (
+          <button type="button" data-choice={i}><span>{'ABC'[i]}</span>{choice}</button>
+        ))}
+      </div>
+      <details>
+        <summary>Answer and explanation</summary>
+        <div class="reason">
+          <strong data-verdict>Answer {'ABC'[q.answer]} · {q.choices[q.answer]}</strong>
+          <p>{q.why}</p>
+          <a href={q.source[1]} target="_blank" rel="noopener">{q.source[0]} ↗</a>
+        </div>
+      </details>
+      {!sample && <button class="btn btn-primary next" hidden>{n < questions.length-1 ? 'Next question →' : 'See results →'}</button>}
+    </section>
+  ))}
+  <div class="results" hidden>
+    <h2 tabindex="-1"></h2>
+    <p></p>
+    <button class="btn btn-primary retry" hidden>Retry missed questions</button>
+    <button class="btn btn-ghost restart">Start over</button>
+  </div>
+</div>
+<script>
+  for (const quiz of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const all = Array.from(quiz.querySelectorAll<HTMLElement>('[data-question]'));
+    const results = quiz.querySelector<HTMLElement>('.results')!;
+    const retry = results.querySelector<HTMLButtonElement>('.retry')!;
+    const count = quiz.querySelector<HTMLElement>('[data-count]')!;
+    let round = all;
+    let missed: HTMLElement[] = [];
+    let current = 0;
+    function show(focus = true) {
+      const question = round[current];
+      results.hidden = !!question;
+      for (const el of all) el.hidden = el !== question;
+      if (question) {
+        count.textContent = round.length === 1 && quiz.classList.contains('sample') ? 'FAA figure' : (current+1) + ' / ' + round.length;
+        const figure = question.querySelector('image');
+        const link = question.querySelector<HTMLAnchorElement>('.figure');
+        if (figure && link && !figure.hasAttribute('href')) figure.setAttribute('href', link.href);
+        question.querySelector('details')!.hidden = true;
+        const next = question.querySelector<HTMLButtonElement>('.next');
+        if (next) {
+          next.hidden = true;
+          next.textContent = current + 1 === round.length ? 'See results →' : 'Next question →';
+        }
+        question.querySelectorAll('button[data-choice]').forEach(btn => {
+          btn.removeAttribute('aria-disabled');
+          btn.removeAttribute('data-result');
+        });
+      } else {
+        count.textContent = 'Complete';
+        results.querySelector('h2')!.textContent = (round.length - missed.length) + ' of ' + round.length + ' correct';
+        results.querySelector('p')!.textContent = missed.length ? 'Try the ones you missed again.' : 'You got every question in this round.';
+        retry.hidden = !missed.length;
+      }
+      if (focus) {
+        (question ?? results).querySelector('h2')!.focus({preventScroll:true});
+        quiz.scrollIntoView({block:'start', behavior:'instant'});
+      }
+    }
+    for (const q of all) {
+      const details = q.querySelector('details')!;
+      const verdict = q.querySelector<HTMLElement>('[data-verdict]')!;
+      const answer = verdict.textContent;
+      const buttons = q.querySelectorAll<HTMLButtonElement>('button[data-choice]');
+      const next = q.querySelector<HTMLButtonElement>('.next');
+      for (const btn of buttons) btn.addEventListener('click', () => {
+        if (!details.hidden) return;
+        const right = btn.dataset.choice === q.dataset.key;
+        if (!right) missed.push(q);
+        buttons.forEach(b => {
+          b.setAttribute('aria-disabled', 'true');
+          if (b.dataset.choice === q.dataset.key) b.dataset.result = 'correct';
+          else if (b === btn) b.dataset.result = 'wrong';
+        });
+        verdict.textContent = (right ? 'Correct. ' : 'Incorrect. ') + answer;
+        details.hidden = false;
+        details.open = true;
+        verdict.tabIndex = -1;
+        if (next) next.hidden = false;
+        verdict.focus();
+      });
+      next?.addEventListener('click', () => { current++; show(); });
+    }
+    function start(questions: HTMLElement[]) {
+      round = questions;
+      missed = [];
+      current = 0;
+      show();
+    }
+    retry.addEventListener('click', () => start(missed));
+    results.querySelector('.restart')!.addEventListener('click', () => start(all));
+    show(false);
+  }
+</script>
+<style>
+  .practice { background:var(--bg2); padding:clamp(16px, 3vw, 30px); border:1px solid var(--line-strong); border-radius:18px; scroll-margin-top:80px; }
+  .practice [hidden] { display:none }
+  .meter,.figure span { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font:600 12px/1.5 var(--mono); color:var(--fg2) }
+  .meter { margin-bottom:16px; text-transform:uppercase; letter-spacing:.08em; color:var(--c-sky) }
+  .figure { display:block; margin-bottom:20px }
+  .figure svg { width:100%; max-height:460px; height:auto; display:block; border-radius:9px; background:white }
+  .figure span { margin-top:9px; font-size:11px }
+  .figure b,.reason a { color:var(--c-sky) }
+  h2 { font:650 clamp(17px, 2vw, 22px)/1.43 var(--sans); letter-spacing:-.02em; margin-bottom:18px }
+  .sample h2 { font-size:18px }
+  .choices { display:grid; gap:9px }
+  .choices button { display:flex; align-items:center; gap:14px; text-align:left; line-height:1.5; border:1px solid var(--line-strong); padding:12px 15px; background:var(--bg); border-radius:10px; font-size:15px }
+  .choices span { font:600 14px var(--mono); color:var(--fg2) }
+  .choices button:not([aria-disabled]):hover { border-color:var(--c-sky) }
+  .choices button[aria-disabled] { cursor:default }
+  .choices button[data-result] { border-color:currentColor; background:color-mix(in srgb, currentColor 7%, var(--bg)) }
+  [data-result="correct"] { color:var(--c-green) }
+  [data-result="wrong"] { color:var(--c-red) }
+  details { margin-top:18px; line-height:1.55; font-size:15px }
+  summary { cursor:pointer; color:var(--fg2); font-size:14px }
+  .reason { margin-top:10px }
+  .reason p,.results p { color:var(--fg2); margin:6px 0 }
+  .reason a { text-decoration:underline; text-underline-offset:3px; font-size:14px }
+  .btn { margin:18px 8px 0 0 }
+  :focus:not(:focus-visible),[tabindex="-1"]:focus { outline:none }
+  [data-verdict] { display:block; scroll-margin-top:90px }
+  section:not([hidden]) + section:not([hidden]) { margin-top:28px }
+</style>

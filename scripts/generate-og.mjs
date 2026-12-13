@@ -250,4 +250,17 @@ for (const p of projects) {
   render(svg, `public/og/p/${p.id}.png`);
 }
 
-console.log(`Generated ${5 + projects.length} social images in public/og/`);
+for (const [app, exam, topics] of [
+  ['Chart107', 'Part 107 Remote Pilot', 'Sectional charts · METARs · Practice test'],
+  ['PlateIFR', 'Instrument Rating Airplane', 'Approach plates · Holding entries · Practice test'],
+]) {
+  const slug = app.toLowerCase();
+  const body = logo(70, 60) +
+    text(70, 215, 'FAA ' + exam, { size: 30, fill: C.accent2 }) +
+    text(70, 340, app, { size: 102, weight: 800, spacing: -4 }) +
+    text(70, 430, topics, { size: 32, fill: C.fg2 }) +
+    text(70, 555, 'Free study tools   /   btso.dev/' + slug, { size: 25, fill: C.accent });
+  render(frame(body, hash(slug), [[0, 0, W, H]]), `public/og/${slug}.png`);
+}
+
+console.log(`Generated ${7 + projects.length} social images in public/og/`);

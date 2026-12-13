@@ -1,0 +1,6 @@
+---
+import { apps, storeLink, type App } from '../../lib/study/catalog';
+interface Props { app: App; from: string }
+const { app, from } = Astro.props;
+---
+<a class="btn btn-primary" href={storeLink(app, app + '-' + from)} aria-label={`Get ${apps[app].name} on the App Store`}>App Store ↗</a>

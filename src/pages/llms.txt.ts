@@ -22,6 +22,11 @@ ${section('omarchy')}
 ## ${GROUPS.windows}
 ${section('windows')}
 
+## Aviation study tools
+- [Chart107](${base}/chart107) has free Part 107 questions, sectional chart guides and METAR practice.
+- [PlateIFR](${base}/plateifr) has free instrument rating questions, approach plate exercises and a holding entry simulator.
+- All figures are for study only. Never use them for navigation.
+
 ## On this site
 - [Ship log](${base}/ship): every release across every app, with release notes. RSS: ${base}/ship.xml
 - [Omarchy apps and plugins](${base}/omarchy) (signed pacman repo: https://pkgs.btso.dev)

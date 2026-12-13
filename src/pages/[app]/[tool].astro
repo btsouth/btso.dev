@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Practice from '../../components/study/Practice.astro';
+import HoldingLab from '../../components/study/HoldingLab.astro';
+import Metar from '../../components/Chart107MetarWidget.astro';
+import StoreButton from '../../components/study/StoreButton.astro';
+import StudyLinks from '../../components/study/StudyLinks.astro';
+import { guide, supplements, apps, type App, holding, weather } from '../../lib/study/catalog';
+import { sectionals, approaches } from '../../lib/study/figures';
+import { remote, instrument, rule } from '../../lib/study/questions';
+import { SITE_URL } from '../../lib/site';
+
+export function getStaticPaths() {
+  return (Object.keys(apps) as App[]).flatMap(app => apps[app].tools.map(([tool,title,description]) =>
+    ({ params: {app, tool}, props: {app,tool,title,description} })));
+}
+interface Props { app: App; tool: string; title: string; description: string }
+const { app, tool, title, description } = Astro.props;
+const product = apps[app];
+const drone = app === 'chart107';
+const questions = tool === 'practice-test' ? (drone ? remote : instrument)
+  : tool === 'sectional-chart-quiz' ? sectionals : tool === 'approach-plates' ? approaches : null;
+const path = '/' + app + '/' + tool;
+const resource = { '@type':'LearningResource', name:title, description, isAccessibleForFree:true, url:SITE_URL + path, educationalUse:'Practice' };
+---
+<Base title={`Free ${title} | ${product.name}`} description={description + ' Free in your browser with explanations and sources. No account needed.'}
+  path={path} image={SITE_URL+'/og/'+app+'.png'} imageAlt={product.name+' study tools'} schema={[resource]}>
+  <article class="wrap course">
+    <nav><a href={'/'+app}>← {product.name}</a> / <a href={'/'+app+'#study'}>Free study tools</a></nav>
+    <h1>{title}</h1>
+    <p>{description} {questions && 'Choose one answer to see the explanation. Retry any misses at the end.'}</p>
+    <aside>
+      {tool === 'practice-test' && (drone ? 'Assume standard US Part 107 operations without waivers.' : 'Assume US Part 91 airplane operations with no special authorizations.')}
+      {tool === 'metar' && 'These are simulated US reports. They do not describe current conditions or establish whether a flight is legal.'}
+      {tool === 'holding-entries' && 'This no-wind illustration uses magnetic headings. The aircraft points toward the fix. The shaded sectors show where it approaches from.'}
+      {tool === 'sectional-chart-quiz' && 'Use the 2018 FAA-CT-8080-2H figures shown. Open each excerpt for the full chart.'}
+      {tool === 'approach-plates' && 'Use only these historical FAA-CT-8080-3F figures from 2017. Addison shows Runway 33 in this edition. Open an excerpt to see the full plate.'}
+      {' '}For study only. Never use for navigation or flight planning.
+    </aside>
+    {questions && <Practice questions={questions} />}
+    {tool === 'metar' && <Metar />}
+    {tool === 'holding-entries' && <HoldingLab />}
+    <div class="notes">
+      {tool === 'holding-entries' && <>
+        <h2>How to read the entry sectors</h2>
+        <p>Extend the inbound course straight through the fix. For a 360° course this line points north. It separates the parallel and teardrop sectors. For a teardrop entry, the aircraft approaches from the 70° sector on the nonholding side. After crossing the fix it flies outbound on the holding side. The parallel sector spans 110° and the direct sector spans 180°. Left turns mirror the diagram.</p>
+        <p>Try a 360° inbound course with right turns. Compare arrival headings of 150°, 240° and 360°. They illustrate teardrop, parallel and direct entries respectively.</p>
+        <p>The FAA recommends these entries. The diagram shows the hold and arrival direction, without modeling the entry flight path, wind, timing, speeds or protected airspace. See <a href={holding}>FAA AIM 5-3-8, Holding</a>.</p>
+      </>}
+      {tool === 'metar' && <>
+        <h2>Ceiling and cloud clearance</h2>
+        <p>In these reports, the lowest broken or overcast layer sets the ceiling. An obscured sky can instead have a reported vertical visibility. Lower scattered or few clouds still matter for separation.</p>
+        <p>Compare the <a href={weather}>FAA METAR key</a> with <a href={rule('107.51','')[1]}>14 CFR § 107.51(c) and (d)</a>. A station observation cannot tell you the flight visibility from your control station or your distance from individual clouds.</p>
+      </>}
+      {tool === 'sectional-chart-quiz' && <>
+        <h2>Review the symbols</h2>
+        <p>Use the <a href={guide}>FAA Chart Users’ Guide</a> and Legend 1 in the <a href={supplements}>remote pilot testing supplement</a>. Explore the <a href="/chart107#figures">12 interactive guides</a> to find the symbols in context.</p>
+      </>}
+      {tool === 'approach-plates' && <>
+        <h2>Read the plate in context</h2>
+        <p>Find the course in the briefing strip, locate each fix on the plan view, then trace the profile and match the minimums row to the procedure. Compare <a href="/assets/plateifr/fig170.png">Addison ILS or LOC</a>, <a href="/assets/plateifr/fig171.png">Addison RNAV</a> and <a href="/assets/plateifr/fig186.png">Portland ILS or LOC</a>.</p>
+        <p>See Figures 170, 171 and 186 in the <a href={supplements}>instrument rating supplement</a> and the terminal procedures section of the <a href={guide}>FAA Chart Users’ Guide</a>.</p>
+      </>}
+      <p>Original study exercises, independent of the FAA. These are not official exam questions or a prediction of your score. <a href={`mailto:tyler@btso.dev?subject=${encodeURIComponent(product.name+' / '+title)}`}>Report a correction</a></p>
+    </div>
+    <section>
+      <h2>Continue in {product.name}</h2>
+      <p>Try {product.free}, plus one full mock exam for free on iPhone or iPad.</p>
+      <StoreButton app={app} from={tool} />
+    </section>
+    <StudyLinks app={app} current={tool} />
+  </article>
+</Base>
+<style>
+  .course { max-width:800px; padding:40px 0 68px }
+  nav { font:600 13px/1.6 var(--mono); color:var(--fg2) }
+  nav a,.notes a { color:var(--c-sky); text-decoration:underline; text-underline-offset:3px }
+  h1 { font:700 clamp(32px,5vw,50px)/1.1 var(--sans); letter-spacing:-.045em; margin:25px 0 14px }
+  p { font-size:16px; color:var(--fg2); line-height:1.65 }
+  aside { border-left:3px solid var(--c-amber); padding-left:14px; color:var(--fg2); font-size:14px; line-height:1.55; margin:20px 0 28px }
+  h2 { font:650 22px/1.3 var(--mono); letter-spacing:-.035em; margin:0 0 12px }
+  .notes,section { margin:30px 0 }
+  .notes p:last-child { font-size:14px }
+  section { padding:28px 0; border-top:1px solid var(--line) }
+</style>

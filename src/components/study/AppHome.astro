@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../lib/site';
+import { apps, price, storeLink, supplements, type App } from '../../lib/study/catalog';
+import { approaches, sectionals } from '../../lib/study/figures';
+import Practice from './Practice.astro';
+import StoreButton from './StoreButton.astro';
+import StudyLinks from './StudyLinks.astro';
+
+interface Props { app: App }
+const { app } = Astro.props;
+const product = apps[app];
+const isDrone = app === 'chart107';
+const schema = {
+  '@type': 'MobileApplication', name: product.name, operatingSystem: 'iOS, iPadOS',
+  applicationCategory: 'EducationalApplication', url: SITE_URL + '/' + app,
+  image: SITE_URL + '/assets/' + app + '/' + product.icon,
+  author: { '@id': SITE_URL + '/#person' },
+  offers: [
+    { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: product.free + ' and one timed mock exam' },
+    { '@type': 'Offer', price, priceCurrency: 'USD', description: 'One-time Pro purchase with ' + product.full + ' and unlimited mock exams' },
+  ], sameAs: [storeLink(app)],
+};
+---
+<Base title={`${product.name} | FAA ${product.exam} test prep and free practice`}
+  description={isDrone ? 'Try a free Part 107 practice test, 12 interactive sectional chart guides and METAR drills. Study 634 questions in Chart107 on iPhone and iPad.' : 'Try a free IFR practice test, approach plate exercises and a holding entry simulator. Study 1,052 questions in PlateIFR on iPhone and iPad.'}
+  image={SITE_URL + '/og/' + app + '.png'} imageAlt={product.name + ' · ' + product.headline}
+  schema={[schema]}>
+  <div class="wrap aviation">
+    <section class="intro">
+      <div>
+        <div class="brand">
+          <img src={`/assets/${app}/${product.icon}`} alt="" width="60" height="60"/>
+          <div><b>{product.name}</b><p>FAA {product.exam}</p></div>
+        </div>
+        <h1>{product.headline}</h1>
+        <p class="introtext">{product.intro}</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="#study">Free study tools ↓</a>
+          <StoreButton app={app} from="home" />
+        </div>
+        <p class="app-price">Free to start. Pro is ${price} once (US).<br/>No subscription or account required.</p>
+      </div>
+      <div>
+        <Practice questions={[isDrone ? sectionals[0] : approaches[0]]} sample />
+        <p class="caption">Historical FAA test figure. For study only. Never use for navigation.</p>
+      </div>
+    </section>
+    <section id="study">
+      <p class="eyebrow">Practice in your browser</p>
+      <h2>Free study tools</h2>
+      <StudyLinks app={app} />
+    </section>
+    <slot />
+    <section id="app">
+      <p class="eyebrow">iPhone &amp; iPad</p>
+      <h2>Inside {product.name}</h2>
+      <div class="compare">
+        <div><h3>Free in the app</h3><p>{product.free}, plus one 60-question mock exam with a two-hour timer.</p></div>
+        <div><h3>Pro · ${price} once (US)</h3><p>{product.full}, plus unlimited mock exams. Store prices vary by region.</p></div>
+      </div>
+      <div class="shots">
+        {product.shots.map(([file, alt]) => (
+          <a href={`/assets/${app}/${file}.jpg`} target="_blank" rel="noopener">
+            <img src={`/assets/${app}/${file}.jpg`} width="524" height="1136" loading="lazy" alt={alt} />
+          </a>
+        ))}
+      </div>
+      <div class="actions"><StoreButton app={app} from="screens" /><span>Study offline. Live weather, purchases and restores need internet access.</span></div>
+    </section>
+    <section id="support">
+      <div id="help">
+        <p class="eyebrow">Sources &amp; support</p>
+        <h2>Check the material</h2>
+        <p>Exercises use the <a href={supplements}>FAA testing supplements</a> and linked references. {isDrone
+          ? 'The sectional figures come from FAA-CT-8080-2H (2018).'
+          : 'The approach exercises use FAA-CT-8080-3F (2017). The older Addison plates show Runway 33. The November 2026 chart in the app shows Runway 34.'}
+          These are independent study aids. The FAA does not endorse them. Never use these figures for navigation or flight planning.</p>
+        <p>To restore Pro, use the Apple Account that made the purchase and choose <b>Restore</b> in the Readiness tab.</p>
+        <p>Found a discrepancy? Send the question or figure number to <a href="mailto:tyler@btso.dev">tyler@btso.dev</a>. <a href={`/${app}/privacy`}>Privacy policy</a></p>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .aviation { max-width:1140px; padding-bottom:60px }
+  section { padding:54px 0; border-bottom:1px solid var(--line); scroll-margin-top:60px }
+  .intro { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; padding:clamp(40px,6vw,80px) 0 }
+  .intro > div { min-width:0 }
+  .brand,.actions { display:flex; align-items:center; gap:14px }
+  .brand img { border-radius:14px }
+  .brand b { font:700 23px var(--mono); letter-spacing:-.05em }
+  .brand p,.eyebrow { font:600 13px/1.5 var(--mono); color:var(--c-sky); margin:3px 0 0 }
+  h1 { margin:29px 0 18px; font:700 clamp(40px,4.7vw,64px)/1.04 var(--sans); letter-spacing:-.055em; text-wrap:balance }
+  .introtext { font-size:18px; line-height:1.6; color:var(--fg2); max-width:46ch }
+  .actions { flex-wrap:wrap; gap:12px; margin:26px 0 16px }
+  .app-price,.actions span,.caption { font-size:14px; color:var(--fg2); line-height:1.6; margin:0 }
+  .caption { margin-top:10px; font-size:12px; text-align:center }
+  h2 { font:650 clamp(25px,3vw,34px)/1.2 var(--mono); letter-spacing:-.045em; margin:8px 0 26px }
+  h3 { margin:0 0 5px; font-size:18px }
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+  .compare p,#help p:not(.eyebrow) { color:var(--fg2); line-height:1.65; max-width:75ch }
+  .shots { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:12px; overflow:auto; scroll-snap-type:x mandatory }
+  .shots img { width:100%; height:auto; display:block; border-radius:12px }
+  .shots a { scroll-snap-align:start }
+  #help a { color:var(--c-sky); text-decoration:underline; text-underline-offset:3px }
+  #help { scroll-margin-top:80px }
+  @media(max-width:840px){
+    .intro,.compare { grid-template-columns:1fr; gap:22px }
+    .intro { max-width:600px; margin:auto }
+    .introtext { font-size:16px }
+    .actions { margin-top:18px; gap:8px }
+    .actions :global(.btn) { font-size:12px; padding:0 11px }
+    .app-price { font-size:13px }
+    .shots { grid-template-columns:repeat(5,min(62vw,230px)) }
+    section { padding:38px 0 }
+  }
+</style>

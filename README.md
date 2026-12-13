@@ -42,6 +42,14 @@ npm run lint
 - `src/pages/llms.txt.ts` - plain-text site summary for AI tools, built from the project list
 - `public/` - static assets and favicons
 
+## Aviation study pages
+
+The Chart107 and PlateIFR home pages and six study tools share the product facts in `src/lib/study/catalog.ts`. Check the US listings, free limits, screenshots and price together when either app ships. Keep the historical FAA supplement numbers and dates with the figures. Crop coordinates use the full image in pixels. Guide pins use fractional coordinates.
+
+After a build, run `node --test tests/study.test.mjs` with Node 22.18 or later. This checks the published HTML, links, quiz structure, figure dimensions and holding sectors.
+
+App Store links work directly by default. For campaign attribution, set `APP_STORE_PROVIDER_TOKEN` at build time to the numeric provider token from an [App Store Connect campaign link](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/). This public link parameter is shared across apps. Never use a signing key, API credential or team ID here.
+
 ## GitHub data
 
 `src/data/projects.json` is the opt-in list of apps shown on the site (name, group, tagline,

@@ -45,6 +45,14 @@ body { font-size: 16px; line-height: 1.6; background: var(--bg); color: var(--fg
 .nav a { white-space: nowrap; }
 @media (max-width: 520px) { .hdr .wrap { gap: 10px; } .nav a { padding: 8px 7px; } .logo-mark { display: none; } .hide-xs { display: none !important; } }
 
+@media (max-width: 400px) {
+  .hdr .wrap { gap: 6px; }
+  .hdr .logo { font-size: 16px; }
+  .hdr .nav { font-size: 12px; gap: 0; min-width: 0; overflow-x: auto; }
+  .hdr .nav a { padding-inline: 4px; }
+  .hdr .icon-btn { padding-inline: 6px; }
+}
+
 /* Theme menu */
 .theme-menu { position: absolute; right: 0; top: 46px; width: 240px; padding: 6px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 20px 50px var(--shade); display: none; }
 .theme-menu.open { display: block; animation: pop .16s ease-out; }
