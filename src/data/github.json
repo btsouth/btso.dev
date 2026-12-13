@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-13T12:18:18.483Z",
+ "generatedAt": "2026-12-13T18:18:15.790Z",
  "repos": {
   "btsouth/toolport": {
-   "stars": 249,
-   "pushedAt": "2026-12-11T02:20:00Z",
+   "stars": 250,
+   "pushedAt": "2026-12-13T16:02:10Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -1353,7 +1353,7 @@
   },
   "btsouth/omaroll": {
    "stars": 87,
-   "pushedAt": "2026-12-10T03:17:00Z",
+   "pushedAt": "2026-12-13T17:00:13Z",
    "latest": "v1.21.1",
    "releaseDates": [
     "2026-12-10T03:46:59Z",
@@ -3301,7 +3301,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-12-12T08:32:40Z",
+   "pushedAt": "2026-12-13T16:50:48Z",
    "latest": "v1.3.11",
    "releaseDates": [
     "2026-12-09T03:57:23Z",
@@ -3769,11 +3769,21 @@
   },
   "btsouth/stackreplay": {
    "stars": 3,
-   "pushedAt": "2026-12-09T03:03:31Z",
+   "pushedAt": "2026-12-13T16:54:06Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "merged": [
+    {
+     "n": 171,
+     "title": "Bump fflate under satori for a ZIP64 parsing advisory",
+     "at": "2026-12-13T16:54:05Z"
+    },
+    {
+     "n": 170,
+     "title": "Bump wrangler, vitest and satori for 22 security alerts",
+     "at": "2026-12-13T16:41:09Z"
+    },
     {
      "n": 168,
      "title": "Patch React Server Components RCE (CVE-2026-126187)",
@@ -4233,16 +4243,6 @@
      "n": 7,
      "title": "Finalize share-link copy and docs",
      "at": "2026-09-25T13:18:16Z"
-    },
-    {
-     "n": 6,
-     "title": "Short public share links",
-     "at": "2026-09-25T12:33:26Z"
-    },
-    {
-     "n": 5,
-     "title": "StackReplay release candidate: private workload analysis, honest Replay and Compare",
-     "at": "2026-09-25T11:34:50Z"
     }
    ]
   },
@@ -4293,11 +4293,16 @@
   },
   "btsouth/model-canary": {
    "stars": 0,
-   "pushedAt": "2026-12-13T11:24:11Z",
+   "pushedAt": "2026-12-13T16:27:48Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "merged": [
+    {
+     "n": 6,
+     "title": "Retire DeepSeek and Neon from daily runs while keeping their history",
+     "at": "2026-12-13T16:27:47Z"
+    },
     {
      "n": 5,
      "title": "Keep canary scratch off the /tmp quota",
@@ -5794,7 +5799,7 @@
   ],
   [
    "2026-12-13",
-   6
+   18
   ]
  ]
 }
