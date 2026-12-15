@@ -417,10 +417,16 @@ footer.ft .links { display: flex; gap: 18px; flex-wrap: wrap; }
 /* Toolport CLI copy bar */
 .tp-cli { margin-top: 20px; max-width: 340px; }
 
-/* Homepage live AI / bench teaser cards */
+/* Homepage live AI usage teaser card */
 .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ai-grid.one { grid-template-columns: 1fr; }
 @media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
 .aicard { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg2); text-align: left; transition: border-color .2s, transform .2s; }
+.aicard-wide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px 32px; align-items: center; }
+.aicard-wide .aicard-main { display: flex; flex-direction: column; gap: 12px; }
+.aicard-wide .aicard-main p { margin: 0; color: var(--fg2); font-size: 14.5px; line-height: 1.55; }
+.aicard-wide .aicard-foot { grid-column: 1 / -1; margin-top: 2px; }
+@media (max-width: 900px) { .aicard-wide { grid-template-columns: 1fr; gap: 16px; } }
 .aicard:hover { border-color: color-mix(in oklab, var(--pc) 55%, var(--line)); transform: translateY(-2px); }
 .aicard-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .aicard h3 { margin: 0; font: 700 clamp(22px, 2.4vw, 28px)/1.15 "JetBrains Mono", monospace; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }

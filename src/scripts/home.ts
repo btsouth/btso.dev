@@ -146,12 +146,12 @@ if (term && termIn && dataEl) {
   };
   const find = (q: string) => apps.find(([id, name]) => id === q || name.toLowerCase() === q);
   const commands: Record<string, (args: string[]) => string | void> = {
-    help: () => 'whoami  ls  open <app>  theme [name]  stars  ship  bench  stats  clear',
+    help: () => 'whoami  ls  open <app>  theme [name]  stars  ship  stats  clear',
     whoami: () => 'tyler south. i make omarchy apps, windows utilities and tools for ai agents.',
     ls: () => apps.map(([id]) => id).join('  '),
     stars: () => `${stars.toLocaleString('en-US')} stars across ${apps.length} repos. thank you.`,
     ship: () => { setTimeout(() => (location.href = '/ship'), 400); return 'opening the ship log...'; },
-    bench: () => { setTimeout(() => (location.href = '/bench'), 400); return 'opening the daily model bench...'; },
+    bench: () => { setTimeout(() => (location.href = '/bench'), 400); return 'opening the archived model bench...'; },
     stats: () => { setTimeout(() => (location.href = '/stats'), 400); return 'opening ai usage stats...'; },
     open: ([q = '']) => {
       const app = find(q.toLowerCase());

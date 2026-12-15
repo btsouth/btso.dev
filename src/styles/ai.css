@@ -201,6 +201,8 @@
 .eyebrow.stale { color: var(--warn); }
 .eyebrow.stale .live { background: var(--warn); }
 .eyebrow.stale .live::after { display: none; }
+.eyebrow.retired-eyebrow { color: var(--fg3); }
+.eyebrow.retired-eyebrow .dot-off { width: 7px; height: 7px; border-radius: 50%; background: var(--fg3); display: inline-block; flex: none; }
 
 /* Older versions draw dashed and higher-effort variants dotted, in charts and swatches. */
 .chart .ln.dashed { stroke-dasharray: 7 5; stroke-linecap: butt; }

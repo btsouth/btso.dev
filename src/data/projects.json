@@ -16,6 +16,5 @@
   { "id": "matteshot", "repo": "btsouth/matteshot", "name": "MatteShot", "group": "windows", "accent": "#d9645a", "site": "https://matteshot.app", "icon": "/assets/projects/matteshot-icon.png", "shot": "/assets/projects/matteshot.webp", "tagline": "Press PrtScn, pick a look, paste. Screenshots that are ready to share." },
   { "id": "stackreplay", "repo": "btsouth/stackreplay", "name": "StackReplay", "group": "ai", "accent": "#7c8cf0", "site": "https://stackreplay.com", "icon": "/assets/projects/stackreplay-icon.png", "shot": "/assets/projects/stackreplay.webp", "tagline": "Your AI coding, measured. Scan your agent logs in the browser for tokens, models, speed and rhythm." },
   { "id": "coderev", "repo": "btsouth/coderev", "name": "CodeRev", "group": "ai", "accent": "#6ea8fe", "tagline": "Self-hosted PR review: a cheap model scans the diff, then a skeptic panel filters findings." },
-  { "id": "model-canary", "repo": "btsouth/model-canary", "name": "Model Canary", "group": "ai", "accent": "#f2b45a", "site": "https://btso.dev/bench", "tagline": "The same fixed-difficulty coding task for every model I pay for, every morning." },
   { "id": "t3code-customize", "repo": "btsouth/t3code-customize", "name": "t3code-customize", "group": "ai", "accent": "#d46fa8", "tagline": "Usage limits, context and tokens per second, right under the T3 Code composer." }
 ]
