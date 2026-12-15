@@ -194,8 +194,8 @@ const relDays = new Set(projects.flatMap((p) => repoOf(p).releaseDates.map((d) =
   });
   if (!shown.length) rows = text(70, 340, 'Every model I pay for, one task, every morning.', { size: 30, weight: 700 }) + text(70, 390, 'New mistakes, time, tokens and limit use, tracked daily.', { size: 22, fill: C.fg2 });
   const body = logo(70, 60) +
-    text(70, 200, 'Daily model bench', { size: 72, weight: 800, spacing: -2 }) +
-    text(70, 244, 'Same coding task for every model I pay for, every morning.', { size: 22, fill: C.fg2 }) +
+    text(70, 200, 'Model bench (archived)', { size: 68, weight: 800, spacing: -2 }) +
+    text(70, 244, 'Retired · recorded runs from October to December 2026.', { size: 22, fill: C.fg2 }) +
     `<path d="M70 262h1060" stroke="${C.line}" stroke-width="2"/>` + rows;
   render(frame(body, 61, [[40, 40, 1160, 590]]), 'public/og/bench.png');
 }

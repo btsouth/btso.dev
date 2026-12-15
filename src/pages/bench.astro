@@ -33,8 +33,9 @@ const KIND_CLS: Record<Kind, string> = { clean: 'ok', known: 'warn', new: 'bad' 
 const testInput = (t: string) => data.tests[t] ?? t;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-// Today's card for each active model. The badge says what today's run means for that model
-// against its own earlier runs; time and tokens get a note only on a clean run.
+// Final recorded run for each model that was active when the benchmark retired.
+// The badge says what its final run meant against its earlier runs; time and tokens
+// get a note only on a clean run.
 const cards = new Map(active.map((m) => {
   const runs = m.history;
   const last = runs.at(-1)!;
@@ -42,8 +43,7 @@ const cards = new Map(active.map((m) => {
   const limit = limitUse(last);
   const missed = last.passed ? 0 : missedCount(last, TOTAL);
   let status = { cls: KIND_CLS[last.kind], text: KIND_TEXT[last.kind] };
-  if (m.last < data.date) status = { cls: 'dim', text: 'No run today' };
-  else if (!last.passed) status.text += missed > 1 ? ` · ${missed} tests` : '';
+  if (!last.passed) status.text += missed > 1 ? ` · ${missed} tests` : '';
   else if (earlier.length < 3) status = { cls: 'dim', text: earlier.length ? 'Clean run · new model' : 'First run' };
   else if (last.wall_seconds > 1.5 * median(earlier.map((r) => r.wall_seconds))) status = { cls: 'warn', text: 'Clean · slower than usual' };
   else if ((last.tokens ?? 0) > 1.5 * median(earlier.map((r) => r.tokens ?? 0))) status = { cls: 'warn', text: 'Clean · more tokens' };
@@ -54,7 +54,7 @@ const cards = new Map(active.map((m) => {
   const fixed = list.filter((t) => !isRandomTest(t));
   const shown = fixed.slice(0, 2).map(testInput);
   const rest = fixed.length - shown.length + randoms;
-  const why = last.passed || m.last < data.date ? null : {
+  const why = last.passed ? null : {
     lead: last.kind === 'known' ? 'Again:' : 'New:',
     shown,
     more: !list.length ? `${plural(missed, 'test')}` : rest ? `${shown.length ? '+' : ''}${plural(rest, shown.length ? 'more' : 'random case', shown.length ? 'more' : 'random cases')}` : '',
@@ -62,10 +62,10 @@ const cards = new Map(active.map((m) => {
   return [m.key, { m, last, limit, status, why }];
 }));
 
-// Today across every model that ran.
-const ranToday = active.filter((m) => m.last === data.date);
-const todayCount = (k: Kind) => ranToday.filter((m) => m.history.at(-1)!.kind === k).length;
-const today = { clean: todayCount('clean'), known: todayCount('known'), fresh: todayCount('new') };
+// Archive totals across every recorded run.
+const allRuns = models.flatMap((m) => m.history);
+const totalCount = (k: Kind) => allRuns.filter((r) => r.kind === k).length;
+const totals = { runs: allRuns.length, clean: totalCount('clean'), known: totalCount('known'), fresh: totalCount('new') };
 
 const v = data.variant;
 const s: NonNullable<typeof v.schedule> = v.schedule ?? {};
@@ -179,14 +179,14 @@ const clientData = JSON.stringify({
   })),
 }).replace(/</g, '\\u003c');
 ---
-<Base title="Daily model bench | btso.dev" description="Every morning each AI model I pay for gets the same kind of coding task. New mistakes, time, tokens and limit use, each model against its own history." path="/bench" image={ogImage('/og/bench.png')} imageAlt="The daily model bench on btso.dev">
+<Base title="Model bench (retired) | btso.dev" description="Archived daily coding benchmark across paid AI models from October to December 2026. No longer active." path="/bench" image={ogImage('/og/bench.png')} imageAlt="Archived model bench on btso.dev">
   <section class="page-head">
     <div class="px-band" id="pxBand" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
-      <p class="eyebrow" id="benchEyebrow" data-date={data.date}><span class="live"></span> <span class="t">Runs every morning at 6:00 ET</span></p>
+      <p class="eyebrow retired-eyebrow"><span class="dot-off" aria-hidden="true"></span> Retired · no longer active</p>
       <h1>Daily model bench</h1>
-      <p>Every morning each model I pay for gets the same coding job: fix nine bugs, then build a scheduler from a written spec. The details change daily so nothing can be memorized, but the work stays the same size. It's a tripwire, not a leaderboard: each model is held to its own earlier runs, so when its results move, the model or the plan changed.</p>
-      <div class="row"><AiTabs />{hasData && <span class="ai-note">last run {dayLabel(data.date, { weekday: 'long', month: 'short', day: 'numeric' })} · <a href={REPO} target="_blank" rel="noreferrer">every run on GitHub</a></span>}</div>
+      <p>This benchmark is retired and no longer runs. From October to December 2026, each model I paid for got the same daily coding job: fix nine bugs, then build a scheduler from a written spec. The details changed daily so nothing could be memorized, while the work stayed the same size. Everything below stays up as an archive of those runs.</p>
+      <div class="row"><AiTabs />{hasData && <span class="ai-note">archived {dayLabel(axis[0], { month: 'short', day: 'numeric' })} to {dayLabel(data.date, { month: 'short', day: 'numeric', year: 'numeric' })} · <a href={REPO} target="_blank" rel="noreferrer">every run on GitHub</a></span>}</div>
     </div>
   </section>
 
@@ -204,8 +204,8 @@ const clientData = JSON.stringify({
           <div class="k ok"><b><i></i>Clean run</b><span>All {TOTAL} hidden tests passed.</span></div>
           <div class="k warn"><b><i></i>Known miss</b><span>Failed only tests this model has failed before. A habit, not a change.</span></div>
           <div class="k bad"><b><i></i>New miss</b><span>Failed a test it never failed before. This is the signal to look at.</span></div>
-          {ranToday.length > 0 && (
-            <p class="k-today"><span>{dayLabel(data.date, { weekday: 'long' })}</span> <b>{today.clean}</b> clean · <b>{today.known}</b> known · <b class:list={{ hot: today.fresh }}>{today.fresh}</b> new{ranToday.length < active.length && <> · {active.length - ranToday.length} didn't run</>}</p>
+          {totals.runs > 0 && (
+            <p class="k-today"><span>Final archive ({dayLabel(axis[0])} to {dayLabel(data.date, { month: 'short', day: 'numeric', year: 'numeric' })})</span> <b>{totals.runs}</b> runs · <b>{totals.clean}</b> clean · <b>{totals.known}</b> known · <b class:list={{ hot: totals.fresh }}>{totals.fresh}</b> new</p>
           )}
         </div>
 
@@ -216,9 +216,9 @@ const clientData = JSON.stringify({
               {list.map((m, i) => {
                 const c = cards.get(m.key)!;
                 return (
-                  <article class:list={['run', 'glow', 'rv', { stale: m.last < data.date }]} style={`--pc:${m.color};transition-delay:${i * 50}ms`}>
+                  <article class="run glow rv" style={`--pc:${m.color};transition-delay:${i * 50}ms`}>
                     <div class="top">
-                      <h4>{m.name}</h4><div class="plan">{m.plan}{m.last < data.date && ` · last ran ${dayLabel(m.last)}`}{m.successor && !m.retired && m.until && ` · retires after ${dayLabel(m.until)}`}</div>
+                      <h4>{m.name}</h4><div class="plan">{m.plan} · {dayLabel(m.last)}</div>
                       <span class:list={['badge', c.status.cls]}><i></i>{c.status.text}</span>
                     </div>
                     <div class="score" data-num={m.latest.hidden_passed}>{m.latest.hidden_passed}<small>/ {m.latest.hidden_total}</small></div>
@@ -238,7 +238,7 @@ const clientData = JSON.stringify({
         ))}
 
         <section class="ai-sec">
-          <div class="blk-head rv"><div><p class="eyebrow">Trends</p><h2>Same work, every day</h2><p>Each line is one model on the day's task, one chart per vendor. Dashed lines are older versions on their way out, dotted ones the same model at a higher effort. Ticks mark a CLI or plan change. Hover for the numbers, or click a name to pick it out.</p></div></div>
+          <div class="blk-head rv"><div><p class="eyebrow">Trends</p><h2>Same work, every day</h2><p>Each line is one model on the day's task, one chart per vendor. Dashed lines are older versions, dotted ones the same model at a higher effort. Ticks mark a CLI or plan change. Hover for the numbers, or click a name to pick it out.</p></div></div>
           <div class="panel rv tipbox" id="trendPanel">
             <div class="panel-h trend-h">
               <div class="chips" role="group" aria-label="Measure">
@@ -248,10 +248,10 @@ const clientData = JSON.stringify({
                 <button type="button" class="chip" data-metric="q">Score</button>
               </div>
               <div class="chips" role="group" aria-label="Range">
-                <button type="button" class="chip on" data-range="30" title="Daily, last 30 days">30 days</button>
-                <button type="button" class="chip" data-range="90" title="Weekly medians, last 90 days">90 days</button>
-                <button type="button" class="chip" data-range="all" title="Weekly medians since the first run">All</button>
-                {retired.length > 0 && <button type="button" class="chip" id="showRetired" aria-pressed="false">Show retired</button>}
+                <button type="button" class="chip on" data-range="30" title="Daily, final 30 days">30 days</button>
+                <button type="button" class="chip" data-range="90" title="Weekly medians, final 90 days">90 days</button>
+                <button type="button" class="chip" data-range="all" title="Weekly medians across the full archive">All</button>
+                {retired.length > 0 && <button type="button" class="chip" id="showRetired" aria-pressed="false">Show earlier models</button>}
               </div>
             </div>
             <div class="vcharts">
@@ -269,7 +269,7 @@ const clientData = JSON.stringify({
                 );
               })}
             </div>
-            <p class="ai-note range-note" id="rangeNote">Daily runs over the last 30 days. Gaps are days without a run.</p>
+            <p class="ai-note range-note" id="rangeNote">Daily runs over the final 30 days. Gaps are days without a run.</p>
             <div class="tip" id="trendTip"></div>
           </div>
 
@@ -277,7 +277,7 @@ const clientData = JSON.stringify({
             <div class="panel rv record-panel">
               <div class="panel-h"><div><h3>Record</h3><p>One bar per day, taller when that model took longer: <span class="sw ok"></span>clean, <span class="sw warn"></span>known miss, <span class="sw bad"></span>new miss. Tests passed is the average share of the {TOTAL} hidden tests over every run; time compares with the week before.</p></div></div>
               <div class="record">
-                <div class="row head"><span>Model</span><span>Last {WINDOW} days</span><span>Tests passed</span><span>Avg time, 7d</span></div>
+                <div class="row head"><span>Model</span><span>Final {WINDOW} days</span><span>Tests passed</span><span>Avg time, last 7d</span></div>
                 {record.map(({ g, rows }) => (
                   <>
                     <div class="row grp"><span>{g}</span></div>
@@ -299,7 +299,7 @@ const clientData = JSON.stringify({
               </div>
               {retiredRows.length > 0 && (
                 <details class="retired">
-                  <summary>Retired models ({retiredRows.length})</summary>
+                  <summary>Earlier retired models ({retiredRows.length})</summary>
                   <div class="record">
                     {retiredRows.map(({ m, days, byDate, slowest, score, clean, runs }) => (
                       <div class:list={['row', m.line]} style={`--pc:${m.color}`}>
@@ -319,11 +319,11 @@ const clientData = JSON.stringify({
               )}
             </div>
             <div class="panel rv">
-              <div class="panel-h"><div><h3>Today's twist</h3><p>What changed in {dayLabel(data.date)}'s version of the task.</p></div></div>
+              <div class="panel-h"><div><h3>Final run's twist</h3><p>What changed in {dayLabel(data.date)}'s version of the task.</p></div></div>
               <dl class="twist">{twists.map(([k, val]) => <div><dt>{k}</dt><dd set:html={val}></dd></div>)}</dl>
             </div>
             <div class="panel rv">
-              <div class="panel-h"><div><h3>Habits</h3><p>Tests a model has failed on {HABIT_MIN} or more days. After the first time each one counts as a known miss, so a habit can't make a model look broken.</p></div></div>
+              <div class="panel-h"><div><h3>Habits</h3><p>Tests a model failed on {HABIT_MIN} or more days. After the first time each one counted as a known miss, so a habit couldn't make a model look broken.</p></div></div>
               <div class="misses">
                 {habits.length ? (
                   <ul class="habits">
@@ -337,8 +337,8 @@ const clientData = JSON.stringify({
                       </li>
                     ))}
                   </ul>
-                ) : <p>No habits: nothing has been failed on {HABIT_MIN} or more days.</p>}
-                <p class="older">Last {WINDOW} days, every model: <b>{recentCount('clean')}</b> clean, <b>{recentCount('known')}</b> known, <b>{recentCount('new')}</b> new. {allMisses > 0 && <a href="#misses">Every miss, checked ↓</a>}</p>
+                ) : <p>No habits: nothing was failed on {HABIT_MIN} or more days.</p>}
+                <p class="older">Final {WINDOW} days, every model: <b>{recentCount('clean')}</b> clean, <b>{recentCount('known')}</b> known, <b>{recentCount('new')}</b> new. {allMisses > 0 && <a href="#misses">Every miss, checked ↓</a>}</p>
               </div>
             </div>
           </div>
@@ -354,8 +354,8 @@ const clientData = JSON.stringify({
                   <tbody>
                     {rows.map(({ m, life, prev, vs }) => (
                       <tr class:list={[m.line, { old: m.retired }]} style={`--pc:${m.color}`}>
-                        <th scope="row"><span class="nm"><i></i>{m.name}</span>{m.retired ? <small>retired</small> : m.successor ? <small>retiring</small> : null}</th>
-                        <td class="when">{m.retired ? `${dayLabel(m.first)} to ${dayLabel(m.last)}` : `since ${dayLabel(m.first)}`}</td>
+                        <th scope="row"><span class="nm"><i></i>{m.name}</span>{m.retired ? <small>retired early</small> : null}</th>
+                        <td class="when">{dayLabel(m.first)} to {dayLabel(m.last)}</td>
                         <td data-l="Runs">{life.runs}</td>
                         <td data-l="Tests passed" class="tpass">{life.score}<small>{life.clean} clean</small></td>
                         <td data-l="Time">{life.time == null ? 'n/a' : secs(life.time)}</td>
@@ -364,7 +364,7 @@ const clientData = JSON.stringify({
                         <td class="vs">{prev && vs ? (
                           'time' in vs
                             ? <><span class="ch">{[['time', vs.time], ['tokens', vs.tokens], ['price', vs.price]].map(([k, x]) => x != null && <span class={changeCls(x as number)}>{k} <b>{pctChange(x as number)}</b></span>)}</span><small>vs {prev.name}, {vs.n} shared days</small></>
-                            : <small>vs {prev.name}: {vs.n} shared day{vs.n === 1 ? '' : 's'} so far, compared once there are {PAIRED_MIN}</small>
+                            : <small>vs {prev.name}: {vs.n} shared day{vs.n === 1 ? '' : 's'}, below the {PAIRED_MIN}-day minimum</small>
                         ) : <small class="none">–</small>}</td>
                       </tr>
                     ))}
@@ -377,12 +377,12 @@ const clientData = JSON.stringify({
 
         {allMisses > 0 && (
           <section class="ai-sec" id="misses">
-            <div class="blk-head rv"><div><p class="eyebrow">Misses</p><h2>Every miss, checked</h2><p>Each failed run is graded again from its saved diff to confirm the result, then read against that day's spec to find what went wrong.{unchecked > 0 && ` ${unchecked === 1 ? 'One is' : `${unchecked} are`} still waiting for a look.`}</p></div><a class="link" href={`${REPO}#checking-failures`} target="_blank" rel="noreferrer">How it's checked ↗</a></div>
+            <div class="blk-head rv"><div><p class="eyebrow">Misses</p><h2>Every miss, checked</h2><p>Each failed run was graded again from its saved diff to confirm the result, then read against that day's spec to find what went wrong.{unchecked > 0 && ` ${unchecked === 1 ? 'One was' : `${unchecked} were`} left unchecked.`}</p></div><a class="link" href={`${REPO}#checking-failures`} target="_blank" rel="noreferrer">How it was checked ↗</a></div>
 
-            <h3 class="sub-h rv"><span class="badge bad"><i></i>New</span> First time failing these tests{recentMisses.length > 0 && <small>last {WINDOW} days</small>}</h3>
+            <h3 class="sub-h rv"><span class="badge bad"><i></i>New</span> First time failing these tests{recentMisses.length > 0 && <small>final {WINDOW} days</small>}</h3>
             {recentMisses.length > 0
               ? <ol class="miss-notes">{recentMisses.map((x) => <MissCard date={x.date} mkey={x.m.key} name={x.m.name} color={x.m.color} passed={TOTAL - x.missed} total={TOTAL} review={x.review} repo={REPO} />)}</ol>
-              : <p class="ai-note rv">No new misses in the last {WINDOW} days.</p>}
+              : <p class="ai-note rv">No new misses in the final {WINDOW} days.</p>}
             {missMonths.length > 0 && (
               <div class="miss-months" id="misses-older">
                 {missMonths.map(({ ym, list }) => (
@@ -420,13 +420,13 @@ const clientData = JSON.stringify({
     )}
 
     <section class="ai-sec">
-      <div class="blk-head rv"><div><p class="eyebrow">How it works</p><h2>Fair, boring, every day</h2></div><a class="link" href={REPO} target="_blank" rel="noreferrer">Source and every result ↗</a></div>
+      <div class="blk-head rv"><div><p class="eyebrow">How it worked</p><h2>Fair, boring, every day</h2></div><a class="link" href={REPO} target="_blank" rel="noreferrer">Source and every result ↗</a></div>
       <ol class="steps">
-        <li class="rv"><b>Same work, new details</b>Nine bugs across five small modules, plus a cron-style scheduler built from a spec. A new variant is generated from the date, so every model gets the same task on the same day.</li>
-        <li class="rv"><b>Graded by hidden tests</b>{TOTAL} tests the model never sees check the work. Their answers come from a reference implementation that's itself checked against a brute-force search. A run is clean only if all {TOTAL} pass.</li>
-        <li class="rv"><b>No peeking</b>Each model runs through its own CLI with none of my instructions, at medium effort unless its card says otherwise{effortNote ? `: ${effortNote}` : ''}. The hidden tests only exist after it's done, and any run that touches the grader is thrown out.</li>
+        <li class="rv"><b>Same work, new details</b>Nine bugs across five small modules, plus a cron-style scheduler built from a spec. A new variant was generated from the date, so every model got the same task on the same day.</li>
+        <li class="rv"><b>Graded by hidden tests</b>{TOTAL} tests the model never saw checked the work. Their answers came from a reference implementation checked against a brute-force search. A run was clean only if all {TOTAL} passed.</li>
+        <li class="rv"><b>No peeking</b>Each model ran through its own CLI with none of my instructions, at medium effort unless its card says otherwise{effortNote ? `: ${effortNote}` : ''}. The hidden tests only existed after it finished, and any run that touched the grader was thrown out.</li>
       </ol>
-      <p class="ai-note rv" style="margin-top:20px">This is one small task, so it can't say which model is best. A model with one stubborn habit can miss most days while getting {TOTAL - 1} of {TOTAL} right, and a model that's great at long agent work gets no credit for it here. What it can show is a model changing: a new miss, or time, tokens and limit use moving. Effort names mean different things to each vendor, which is one more reason to compare each model with itself. When a vendor ships a new version, it runs beside the old one for two weeks, then the old one retires from the daily run and stays in <a href="#generations">Generations</a>. Limit readings are whole percents shared with my other work, so a single day's number is rough.</p>
+      <p class="ai-note rv" style="margin-top:20px">This was one small task, so it could never say which model is best. A model with one stubborn habit could miss most days while getting {TOTAL - 1} of {TOTAL} right, and a model great at long agent work got no credit for it here. What it tracked was each model against its own history: new misses, time, tokens and limit use. Effort names mean different things to each vendor, which was one more reason to compare each model with itself. When a vendor shipped a new version, it ran beside the old one for two weeks, then the old one retired from the daily run and stayed in <a href="#generations">Generations</a>. Limit readings were whole percents shared with my other work, so a single day's number was rough.</p>
     </section>
   </div>
 

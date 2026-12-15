@@ -27,6 +27,7 @@
 
     { "source": "/blog", "destination": "/", "permanent": false },
     { "source": "/blog/(.*)", "destination": "/", "permanent": false },
+    { "source": "/p/model-canary", "destination": "/bench", "permanent": false },
     { "source": "/rss.xml", "destination": "/ship.xml", "permanent": false }
   ]
 }

@@ -30,8 +30,8 @@ ${section('windows')}
 ## On this site
 - [Ship log](${base}/ship): every release across every app, with release notes. RSS: ${base}/ship.xml
 - [Omarchy apps and plugins](${base}/omarchy) (signed pacman repo: https://pkgs.btso.dev)
-- [Daily model bench](${base}/bench): fixed-difficulty coding canary across paid models, updated daily.
 - [My AI usage](${base}/stats): nightly token, model and API-value totals from local coding agent logs.
+- [Model bench archive](${base}/bench): retired daily coding benchmark across paid models (October to December 2026; no longer active).
 - One page per app with its changelog: ${base}/p/<app>, for example ${base}/p/toolport
 
 ## About

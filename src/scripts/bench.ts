@@ -1,7 +1,7 @@
 // /bench: the trend charts (one per vendor, sharing the measure, range and retired
-// switches; hover readout; pick-a-model legend) and the stale-data notice.
+// switches; hover readout; pick-a-model legend) for the archived model bench.
 import { short, money, secs, dayLabel } from '../lib/ai';
-import { dayRange, weekly, daysBetween } from '../lib/bench';
+import { dayRange, weekly } from '../lib/bench';
 
 type Metric = 's' | 't' | 'p' | 'q';
 /** f is each run's kind: 0 clean, 1 known miss, 2 new miss. */
@@ -9,17 +9,6 @@ type M = { k: string; n: string; c: string; l: string; g: string; r: 0 | 1; d: n
 const data = JSON.parse(document.getElementById('benchData')?.textContent ?? '{"models":[]}') as {
   start?: string; days?: number; events?: { i: number; g: string; t: string }[]; models: M[];
 };
-
-// If the morning run didn't happen, say so instead of showing the live dot.
-const eyebrow = document.getElementById('benchEyebrow');
-const last = eyebrow?.dataset.date;
-if (eyebrow && last) {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  if (daysBetween(last, today) > 1) {
-    eyebrow.classList.add('stale');
-    eyebrow.querySelector('.t')!.textContent = `No run since ${dayLabel(last, { weekday: 'short', month: 'short', day: 'numeric' })}`;
-  }
-}
 
 // A link to a miss in a folded month opens that month first, so it lands on the card.
 function openHash() {
@@ -174,8 +163,8 @@ function drawAll() {
     if (!box.hidden) draw(box);
   }
   if (note) note.textContent = daily()
-    ? 'Daily runs over the last 30 days. Gaps are days without a run.'
-    : `Weekly medians ${range === '90' ? 'over the last 90 days' : 'since the first run'}, each ending on the day shown. Gaps are weeks without a run.`;
+    ? 'Daily runs over the final 30 days. Gaps are days without a run.'
+    : `Weekly medians ${range === '90' ? 'over the final 90 days' : 'across the full archive'}, each ending on the day shown. Gaps are weeks without a run.`;
 }
 
 function hover(box: HTMLElement, e: PointerEvent) {
