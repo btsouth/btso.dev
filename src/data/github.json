@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-17T12:18:12.716Z",
+ "generatedAt": "2026-12-17T18:18:20.161Z",
  "repos": {
   "btsouth/toolport": {
-   "stars": 251,
-   "pushedAt": "2026-12-13T16:02:10Z",
+   "stars": 252,
+   "pushedAt": "2026-12-17T14:49:35Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -847,14 +847,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.3",
      "body": "This release makes Conduit easier to get started with and able to update itself.\n\n### New\n- **First-run onboarding** - a quick guided setup detects your AI clients, helps you add your first servers (import what you've already got, pick a popular one, or browse the catalog), and connects a client. Revisit it anytime from \"Run setup again\" in the sidebar footer.\n- **Automatic updates** - Conduit now updates itself. When a new version is out, you'll see it in the footer with release notes; one click installs and restarts. You can also check manually anytime.\n- **Share setups as files** - export a server set to a `.json` file (not just the clipboard) and give it a name and description, so handing a curated setup to a teammate is one file. Secrets are never included.\n- **Per-tool activity insights** - the Activity dashboard now breaks down each server by individual tool (click to expand), with filters to focus on one server or just errors.\n\n### Reliability\n- Gateway recovers from a poisoned lock instead of wedging\n- Audit log now rotates so it can't grow without bound\n- More tolerant SSE id matching for remote servers\n- Guard against overlapping health probes (curbs macOS keychain prompt storms)\n\n### Updating\nIf you're on v0.3.2 or earlier, install this version manually one last time. From v0.3.3 onward, Conduit updates itself."
-    },
-    {
-     "tag": "v0.3.2",
-     "title": "v0.3.2",
-     "at": "2026-06-20T12:59:29Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.2",
-     "body": "Conduit is a local-first gateway for your MCP servers: set up and authenticate each server once, and every AI coding tool (Claude, Cursor, VS Code, and more) shares them through one local gateway. Keys stay in your OS keychain. No Docker, no cloud.\n\nThis is a big one, the first release with macOS and Linux builds (signed/notarized Mac), plus a lot of reliability and polish work since v0.3.0.\n\n## Platforms\n- **macOS** support, both **Apple Silicon** and **Intel**, signed and notarized (no Gatekeeper warning).\n- **Linux** support: `.deb` and AppImage. _Beta._\n- The **Windows** app no longer flashes a console window while servers run.\n\n## New\n- **Share a setup.** Export your server set and import a teammate's. Secrets are never included, so a curated setup can be shared without leaking keys.\n- **Add API keys when adding a server.** The \"Add server\" form now has an environment-variables field, so key-based servers work in one step.\n- **Bulk enable / disable** every server at once.\n- **Version + \"update available\"** indicator in the sidebar.\n- **Open data folder** (config, logs, audit) for quick backup or inspection.\n- Statuses **auto-refresh** when you return to the window.\n\n## Auth & secrets\n- OAuth requests only the scopes a server advertises (fixes providers that rejected `offline_access`, e.g. Stripe).\n- Hardened the OAuth loopback callback: reads reliably across platforms, a fresh port per attempt so rapid retries can't collide, and clearer guidance when a provider's sign-in page is blank.\n- Clearer API-key entry; secret-read failures now report the real cause instead of f"
     }
    ]
   },
@@ -2317,7 +2309,7 @@
    ]
   },
   "btsouth/omalink": {
-   "stars": 11,
+   "stars": 12,
    "pushedAt": "2026-12-10T00:10:41Z",
    "latest": "v0.5.3",
    "releaseDates": [
@@ -5775,7 +5767,7 @@
   ],
   [
    "2026-12-17",
-   4
+   5
   ]
  ]
 }
