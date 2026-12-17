@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T18:18:15.428Z",
+ "generatedAt": "2026-12-17T00:18:10.864Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 251,
@@ -863,14 +863,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.0",
      "body": "Conduit is a local-first gateway for your MCP servers: set up and authenticate each server once, and every AI coding tool (Claude, Cursor, VS Code, and more) shares them through one local gateway.\n\n## New\n- **macOS support** (Apple Silicon), signed and notarized, no Gatekeeper warnings.\n- **Linux support** (.deb and AppImage). _Beta._\n- **Add API keys / env vars right when adding a server**, so key-based servers (e.g. Resend) work in one step.\n\n## Auth & secrets\n- OAuth now requests only the scopes a server advertises (fixes providers that rejected `offline_access`, e.g. Stripe).\n- Hardened the OAuth loopback callback so it's read reliably across platforms (fixes a macOS \"white screen after approval\").\n- In-app guidance when a provider's sign-in page is blank (use a Chromium browser, or paste a token).\n- Clearer API-key entry; secret-read failures now report the real cause instead of failing silently.\n\n## Fixes\n- Installed-but-unconfigured clients no longer show \"not found\"; you can't connect Conduit to a client that isn't installed.\n- The \"Import N from clients\" count now matches what actually imports.\n- Enabling a server re-probes immediately instead of sticking on \"Checking…\".\n- A server that exits on startup surfaces its real error (e.g. a missing key) instead of \"connection closed\".\n\n## Security & docs\n- Added SECURITY.md and a cargo-audit CI job; documented macOS/Linux install, signing, and troubleshooting.\n\n---\n**Install:** Windows is unsigned (SmartScreen → More info → Run anyway). macOS is signed + notarized (Apple Silicon). Linux is beta."
-    },
-    {
-     "tag": "v0.1.0",
-     "title": "Conduit v0.1.0 (beta)",
-     "at": "2026-06-19T23:39:17Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.1.0",
-     "body": "**Conduit** is a local-first gateway and manager for MCP servers across all your AI coding tools (Claude, Cursor, VS Code, Codex, and more). Set up and authenticate each server once, then point every client at one Conduit gateway.\n\n### Highlights\n- One local gateway for every MCP server, shared across all your clients\n- Lazy discovery: clients see 3 meta-tools instead of hundreds\n- Per-agent profiles and per-tool governance, plus a one-switch block for every destructive tool\n- OAuth / API-key auth stored in your OS keychain, never in client configs\n- In-app audit log with per-server latency and error rates\n- Built-in tool playground; resources + prompts proxying\n\n### Install\nWindows only for now (macOS and Linux are in progress). Download `conduit_0.1.0_x64-setup.exe` and run it.\n\n> **Note:** the installer isn't code signed yet, so Windows may show \"Windows protected your PC\". Click **More info -> Run anyway** to continue. Signing is on the way.\n\nEarly beta, expect rough edges. Issues and feedback welcome."
     }
    ]
   },
@@ -2481,7 +2473,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 808,
+   "stars": 806,
    "pushedAt": "2026-12-15T01:29:23Z",
    "latest": "v0.18.1",
    "releaseDates": [
@@ -3769,7 +3761,7 @@
   },
   "btsouth/stackreplay": {
    "stars": 3,
-   "pushedAt": "2026-12-13T16:54:06Z",
+   "pushedAt": "2026-12-16T19:58:59Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
@@ -5787,7 +5779,11 @@
   ],
   [
    "2026-12-16",
-   5
+   6
+  ],
+  [
+   "2026-12-17",
+   0
   ]
  ]
 }
