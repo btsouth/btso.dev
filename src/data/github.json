@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-18T00:18:10.709Z",
+ "generatedAt": "2026-12-18T06:18:14.125Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
-   "pushedAt": "2026-12-17T22:06:41Z",
+   "pushedAt": "2026-12-18T03:28:11Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -831,22 +831,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.5",
      "body": "The hardening release. Conduit went through a thorough multi-perspective security, reliability, and UX audit, and this ships the fixes.\n\n### Security\n- **Importing a shared setup now shows exactly what it will run** (each server's command, args, and url) and imports only on your confirmation, flagging anything that spawns a shell. A shared config can no longer slip an unseen command past you.\n- OAuth endpoints discovered from a server's metadata are rejected if they point at a private or loopback address while the server itself is public (SSRF protection). Legitimate local servers are unaffected.\n- The app window now has an explicit Content-Security-Policy.\n\n### Reliability\n- Your registry is written atomically, so a crash mid-write can't corrupt your server set.\n- A corrupt registry no longer makes your tools silently vanish: the gateway keeps serving the last good tool list and logs the problem.\n- The catalog and config backups are stored in one consistent place across install types.\n\n### Polish\n- Onboarding's final step reflects what you actually set up and explains lazy discovery; the empty state offers a \"Browse catalog\" action; the New Profile dialog explains that profiles scope servers, not credentials.\n- Clearer macOS OAuth guidance, shown before sign-in rather than only after a failure.\n\n### Updating\nv0.3.3 and later update in place (Windows, macOS, and Linux). Earlier versions: download below."
-    },
-    {
-     "tag": "v0.3.4",
-     "title": "Conduit v0.3.4",
-     "at": "2026-06-21T02:19:37Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.4",
-     "body": "A robustness pass ahead of the launch, plus the fix that makes macOS auto-update work.\n\n### Fixed\n- **macOS auto-update now works.** v0.3.3's update manifest had empty macOS entries; this release publishes proper macOS updater artifacts. macOS users on v0.3.3 can update to this version in place.\n- **Client config writes are atomic.** A crash or full disk mid-write can no longer truncate a client's MCP config (it's written to a temp file and renamed).\n- **One slow server no longer stalls the gateway.** The connect handshake fails fast (10s) instead of waiting the full read timeout, so an unresponsive server can't hold up everything else.\n- Playground policy toggles report failures instead of silently reverting.\n- The share-import file size is capped before reading.\n- \"Check for updates\" now tells \"you're up to date\" apart from \"couldn't check (offline)\".\n\n### Updating\nv0.3.3 users update in place from the app (Windows, macOS, and Linux). Earlier versions: download below. From v0.3.3 onward, Conduit updates itself."
-    },
-    {
-     "tag": "v0.3.3",
-     "title": "Conduit v0.3.3",
-     "at": "2026-06-21T00:53:05Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.3",
-     "body": "This release makes Conduit easier to get started with and able to update itself.\n\n### New\n- **First-run onboarding** - a quick guided setup detects your AI clients, helps you add your first servers (import what you've already got, pick a popular one, or browse the catalog), and connects a client. Revisit it anytime from \"Run setup again\" in the sidebar footer.\n- **Automatic updates** - Conduit now updates itself. When a new version is out, you'll see it in the footer with release notes; one click installs and restarts. You can also check manually anytime.\n- **Share setups as files** - export a server set to a `.json` file (not just the clipboard) and give it a name and description, so handing a curated setup to a teammate is one file. Secrets are never included.\n- **Per-tool activity insights** - the Activity dashboard now breaks down each server by individual tool (click to expand), with filters to focus on one server or just errors.\n\n### Reliability\n- Gateway recovers from a poisoned lock instead of wedging\n- Audit log now rotates so it can't grow without bound\n- More tolerant SSE id matching for remote servers\n- Guard against overlapping health probes (curbs macOS keychain prompt storms)\n\n### Updating\nIf you're on v0.3.2 or earlier, install this version manually one last time. From v0.3.3 onward, Conduit updates itself."
     }
    ]
   },
@@ -996,7 +980,7 @@
   },
   "btsouth/omakade": {
    "stars": 463,
-   "pushedAt": "2026-12-10T05:32:58Z",
+   "pushedAt": "2026-12-18T02:11:27Z",
    "latest": "v1.20.1",
    "releaseDates": [
     "2026-12-10T04:17:50Z",
@@ -5762,11 +5746,11 @@
   ],
   [
    "2026-12-17",
-   14
+   34
   ],
   [
    "2026-12-18",
-   0
+   1
   ]
  ]
 }
