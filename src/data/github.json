@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T12:18:27.146Z",
+ "generatedAt": "2026-12-18T18:18:22.994Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -815,22 +815,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.7",
      "body": "Five more clients, plus a detection fix.\n\n### Added\n- **Five new clients: Zed, LM Studio, Warp, Amazon Q, and Kiro.** Conduit detects each one, installs the gateway with one click, and can import its existing servers. Zed and LM Studio were verified end to end.\n  - **Zed** keeps MCP servers under `context_servers` in its `settings.json`, which is JSONC (comments and trailing commas) and holds your whole editor config. Conduit reads it leniently so a commented file isn't mistaken for corrupt, and **never replaces it with an empty document on a parse failure**, so it can't wipe your settings.\n  - **LM Studio** (`~/.lmstudio/mcp.json`), **Warp** (`~/.warp/.mcp.json`), **Amazon Q** (`~/.aws/amazonq/mcp.json`), and **Kiro** (`~/.kiro/settings/mcp.json`) use the standard `mcpServers` shape.\n\n### Fixed\n- Client detection now reflects whether an app is actually installed, not merely whether an MCP config file happens to exist. Claude Code's config lives at `~/.claude.json` (parent is your home dir, which always exists), so it used to show as installed on every machine; and Warp's `~/.warp` only appears after its first file-based MCP use. Both now check an explicit install directory.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download (system-installed packages can't self-update).\n\nNote: the gateway runs as a process your MCP client spawns, so after updating, fully restart your client (Claude, Cursor, etc.) so it picks up the new gateway."
-    },
-    {
-     "tag": "v0.3.6",
-     "title": "Conduit v0.3.6",
-     "at": "2026-06-21T17:28:23Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.6",
-     "body": "A reliability patch focused on tool discovery for setups with many MCP servers.\n\n### Fixed\n- **Tool search is far more reliable.** With many servers connected, a tool that exists could read as missing, which could lead an agent to wrongly conclude a server was \"read only.\" Search now:\n  - returns more results and reports when it truncated (and how to narrow), so a buried tool isn't mistaken for a missing one;\n  - diversifies across servers, so one server with many matching tools can't crowd out the rest;\n  - accepts a `server` filter to scope results to one server, or list all of its tools; and\n  - `conduit_status` now lists each server with its tool count.\n- **Search no longer overflows the agent's context.** Some servers ship very large tool schemas and descriptions, and search returned them all in full (a few tools could be 150KB+). It now bounds the total response size: the top result keeps its full schema, the rest come back compact, and long descriptions are truncated. Get a specific tool's full schema by searching its exact name.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download (apps installed by the system package manager can't self-update).\n\nNote: the gateway runs as a process your MCP client spawns, so after updating, fully restart your client (Claude, Cursor, etc.) so it picks up the new gateway."
-    },
-    {
-     "tag": "v0.3.5",
-     "title": "Conduit v0.3.5",
-     "at": "2026-06-21T13:45:15Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.5",
-     "body": "The hardening release. Conduit went through a thorough multi-perspective security, reliability, and UX audit, and this ships the fixes.\n\n### Security\n- **Importing a shared setup now shows exactly what it will run** (each server's command, args, and url) and imports only on your confirmation, flagging anything that spawns a shell. A shared config can no longer slip an unseen command past you.\n- OAuth endpoints discovered from a server's metadata are rejected if they point at a private or loopback address while the server itself is public (SSRF protection). Legitimate local servers are unaffected.\n- The app window now has an explicit Content-Security-Policy.\n\n### Reliability\n- Your registry is written atomically, so a crash mid-write can't corrupt your server set.\n- A corrupt registry no longer makes your tools silently vanish: the gateway keeps serving the last good tool list and logs the problem.\n- The catalog and config backups are stored in one consistent place across install types.\n\n### Polish\n- Onboarding's final step reflects what you actually set up and explains lazy discovery; the empty state offers a \"Browse catalog\" action; the New Profile dialog explains that profiles scope servers, not credentials.\n- Clearer macOS OAuth guidance, shown before sign-in rather than only after a failure.\n\n### Updating\nv0.3.3 and later update in place (Windows, macOS, and Linux). Earlier versions: download below."
     }
    ]
   },
@@ -5750,7 +5734,7 @@
   ],
   [
    "2026-12-18",
-   4
+   5
   ]
  ]
 }
