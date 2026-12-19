@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-19T00:18:17.310Z",
+ "generatedAt": "2026-12-19T06:18:14.929Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
-   "pushedAt": "2026-12-18T03:28:11Z",
+   "pushedAt": "2026-12-19T01:56:53Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -791,14 +791,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.10",
      "body": "Better tool search ranking, so the agent finds the right tool with fewer searches.\n\n### Improved\n- **Tool search ranks the right tool more often.** When a query mixed a common word with a specific one (e.g. \"list products\"), keyword matching could surface a generic \"list\" tool instead of the products one. Search now tokenizes queries and tools (splitting camelCase, light stemming), weights matches by how rare the token is, so a specific word like \"products\" outweighs a common one like \"list\", and bridges a small synonym map (mail/email, get/list, team/org). Same lazy-discovery flow, just better at landing on the tool you meant.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway."
-    },
-    {
-     "tag": "v0.3.9",
-     "title": "v0.3.9 - Jan + Goose, and required-param tools on local models",
-     "at": "2026-06-22T02:46:54Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.9",
-     "body": "Two more clients, and a fix that makes required-parameter tools work from local models.\n\n### Added\n- **Jan and Goose** (17 supported clients now). Jan uses the standard `mcpServers` JSON; **Goose** is the first YAML client, its MCP servers live under a top-level `extensions:` map in `config.yaml`. Both detect, connect with one click, and import existing servers, with the same no-wipe safeguard as Zed (Goose's `config.yaml` also holds your model settings and built-in extensions, so it's never clobbered).\n\n### Fixed\n- **Required tool parameters now work from grammar-constrained local clients.** Some local runtimes (e.g. Jan) force the model's output to match the tool schema. `conduit_call_tool`'s `arguments` declared no properties, so the model could only emit an empty `{}`, making a required param (like Vercel's `teamId`) impossible to pass, even though the model knew the value. `arguments` now accepts arbitrary properties, and the gateway also tolerates models that put params at the top level instead of nesting them. This affects every required-parameter tool, not just Vercel.\n- A stdio server entry now always writes `args` (even empty); some clients (e.g. Jan) reject an entry whose `args` key is missing. An empty `command` string is treated as no command, so a remote/url server shipped with `\"command\": \"\"` isn't mis-read as stdio.\n- The sidebar now fills the full window height instead of stopping at its content.\n- Clearer messages when the onboarding starter list can't load (offline) and when a Linux box has no system keyring.\n\n### Updating\nv0.3.3+ updates in place on Wind"
     }
    ]
   },
@@ -2409,7 +2401,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 806,
+   "stars": 807,
    "pushedAt": "2026-12-15T01:29:23Z",
    "latest": "v0.18.1",
    "releaseDates": [
@@ -3697,11 +3689,16 @@
   },
   "btsouth/stackreplay": {
    "stars": 3,
-   "pushedAt": "2026-12-17T22:20:18Z",
+   "pushedAt": "2026-12-19T01:40:28Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "merged": [
+    {
+     "n": 174,
+     "title": "Trim catalog decimal zeros in linear time",
+     "at": "2026-12-19T01:40:29Z"
+    },
     {
      "n": 173,
      "title": "chore(deps): bump semver from 7.8.5 to 7.8.6",
@@ -4161,11 +4158,6 @@
      "n": 10,
      "title": "Add catalog coverage audit and models roadmap",
      "at": "2026-09-29T04:11:07Z"
-    },
-    {
-     "n": 9,
-     "title": "Complete published plan and model decision details",
-     "at": "2026-09-29T03:15:59Z"
     }
    ]
   },
@@ -5718,11 +5710,11 @@
   ],
   [
    "2026-12-18",
-   6
+   10
   ],
   [
    "2026-12-19",
-   0
+   1
   ]
  ]
 }
