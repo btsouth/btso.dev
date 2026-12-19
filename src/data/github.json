@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T06:18:14.929Z",
+ "generatedAt": "2026-12-19T09:20:05.907Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -783,14 +783,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.11",
      "body": "Tool search now indexes cleaner signal, so lazy discovery lands on the right tool with fewer misses.\n\n### Improved\n- **Cleaner search index.** The gateway now strips boilerplate and stopwords from tool descriptions (and queries) before indexing, so `conduit_search_tools` ranks on the words that actually distinguish one tool from another. Builds on v0.3.10's IDF-weighted ranking: same lazy-discovery flow, sharper results across large server sets.\n\n### Measured\n- New **[BENCHMARK.md](https://github.com/tsouth89/conduit/blob/main/BENCHMARK.md)** puts numbers on the core win: routing your MCP servers through Conduit's lazy discovery is **~97% less tool-definition overhead per request and ~90% fewer total tokens, at the same task success rate** (3 servers / 62 tools, local model, repeated runs). Reproducible harness in [benchmark/](https://github.com/tsouth89/conduit/tree/main/benchmark).\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.10...v0.3.11"
-    },
-    {
-     "tag": "v0.3.10",
-     "title": "v0.3.10 - Smarter tool search ranking",
-     "at": "2026-06-22T09:06:43Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.10",
-     "body": "Better tool search ranking, so the agent finds the right tool with fewer searches.\n\n### Improved\n- **Tool search ranks the right tool more often.** When a query mixed a common word with a specific one (e.g. \"list products\"), keyword matching could surface a generic \"list\" tool instead of the products one. Search now tokenizes queries and tools (splitting camelCase, light stemming), weights matches by how rare the token is, so a specific word like \"products\" outweighs a common one like \"list\", and bridges a small synonym map (mail/email, get/list, team/org). Same lazy-discovery flow, just better at landing on the tool you meant.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway."
     }
    ]
   },
@@ -3221,7 +3213,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-12-17T22:53:11Z",
+   "pushedAt": "2026-12-19T08:45:23Z",
    "latest": "v1.3.11",
    "releaseDates": [
     "2026-12-09T03:57:23Z",
@@ -5714,7 +5706,7 @@
   ],
   [
    "2026-12-19",
-   1
+   2
   ]
  ]
 }
