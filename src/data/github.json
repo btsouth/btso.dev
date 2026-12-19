@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T18:18:22.994Z",
+ "generatedAt": "2026-12-19T00:18:17.310Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -799,22 +799,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.9",
      "body": "Two more clients, and a fix that makes required-parameter tools work from local models.\n\n### Added\n- **Jan and Goose** (17 supported clients now). Jan uses the standard `mcpServers` JSON; **Goose** is the first YAML client, its MCP servers live under a top-level `extensions:` map in `config.yaml`. Both detect, connect with one click, and import existing servers, with the same no-wipe safeguard as Zed (Goose's `config.yaml` also holds your model settings and built-in extensions, so it's never clobbered).\n\n### Fixed\n- **Required tool parameters now work from grammar-constrained local clients.** Some local runtimes (e.g. Jan) force the model's output to match the tool schema. `conduit_call_tool`'s `arguments` declared no properties, so the model could only emit an empty `{}`, making a required param (like Vercel's `teamId`) impossible to pass, even though the model knew the value. `arguments` now accepts arbitrary properties, and the gateway also tolerates models that put params at the top level instead of nesting them. This affects every required-parameter tool, not just Vercel.\n- A stdio server entry now always writes `args` (even empty); some clients (e.g. Jan) reject an entry whose `args` key is missing. An empty `command` string is treated as no command, so a remote/url server shipped with `\"command\": \"\"` isn't mis-read as stdio.\n- The sidebar now fills the full window height instead of stopping at its content.\n- Clearer messages when the onboarding starter list can't load (offline) and when a Linux box has no system keyring.\n\n### Updating\nv0.3.3+ updates in place on Wind"
-    },
-    {
-     "tag": "v0.3.8",
-     "title": "v0.3.8 - Faster, more decisive tool search",
-     "at": "2026-06-22T00:07:50Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.8",
-     "body": "Tool discovery is faster and more decisive, especially for local models.\n\n### Improved\n- **Smaller, more decisive search responses.** Search now leads with the single best match and tells the model to call it; the remaining results come back as a compact menu (name + a one-line description, no schema) instead of every tool's full schema. A large result set drops from tens of KB to a few KB, so a model that re-reads its context each turn (local models especially) runs noticeably faster. Full schema for any other tool still comes from a scoped or exact-name search.\n- **A loop-breaker for weaker models.** When a model re-searches and keeps landing on the same top tool, the gateway returns just that tool and tells it to call it, instead of letting it spin on repeated searches. It only triggers on a repeated top result, so a capable model, or one legitimately exploring different tools, is never affected.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download (system-installed packages can't self-update).\n\nNote: the gateway runs as a process your MCP client spawns, so after updating, fully restart your client (Claude, Cursor, LM Studio, etc.) so it picks up the new gateway."
-    },
-    {
-     "tag": "v0.3.7",
-     "title": "v0.3.7 - Zed, LM Studio, Warp, Amazon Q, Kiro",
-     "at": "2026-06-21T22:49:56Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.7",
-     "body": "Five more clients, plus a detection fix.\n\n### Added\n- **Five new clients: Zed, LM Studio, Warp, Amazon Q, and Kiro.** Conduit detects each one, installs the gateway with one click, and can import its existing servers. Zed and LM Studio were verified end to end.\n  - **Zed** keeps MCP servers under `context_servers` in its `settings.json`, which is JSONC (comments and trailing commas) and holds your whole editor config. Conduit reads it leniently so a commented file isn't mistaken for corrupt, and **never replaces it with an empty document on a parse failure**, so it can't wipe your settings.\n  - **LM Studio** (`~/.lmstudio/mcp.json`), **Warp** (`~/.warp/.mcp.json`), **Amazon Q** (`~/.aws/amazonq/mcp.json`), and **Kiro** (`~/.kiro/settings/mcp.json`) use the standard `mcpServers` shape.\n\n### Fixed\n- Client detection now reflects whether an app is actually installed, not merely whether an MCP config file happens to exist. Claude Code's config lives at `~/.claude.json` (parent is your home dir, which always exists), so it used to show as installed on every machine; and Warp's `~/.warp` only appears after its first file-based MCP use. Both now check an explicit install directory.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download (system-installed packages can't self-update).\n\nNote: the gateway runs as a process your MCP client spawns, so after updating, fully restart your client (Claude, Cursor, etc.) so it picks up the new gateway."
     }
    ]
   },
@@ -5734,7 +5718,11 @@
   ],
   [
    "2026-12-18",
-   5
+   6
+  ],
+  [
+   "2026-12-19",
+   0
   ]
  ]
 }
