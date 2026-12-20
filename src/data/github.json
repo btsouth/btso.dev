@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T20:15:32.830Z",
+ "generatedAt": "2026-12-20T00:18:13.275Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -775,14 +775,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.12",
      "body": "See what lazy discovery is saving you, right in the app.\n\n### New\n- **\"Tokens saved\" counter in Activity.** A running estimate of the tool-definition tokens lazy discovery has kept out of your agent's context, with the number of tool-list loads, your biggest catalog collapse, and since-when. Updates as your clients connect and work, no setup.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.11...v0.3.12"
-    },
-    {
-     "tag": "v0.3.11",
-     "title": "v0.3.11 - Cleaner tool search index",
-     "at": "2026-06-22T22:48:29Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.11",
-     "body": "Tool search now indexes cleaner signal, so lazy discovery lands on the right tool with fewer misses.\n\n### Improved\n- **Cleaner search index.** The gateway now strips boilerplate and stopwords from tool descriptions (and queries) before indexing, so `conduit_search_tools` ranks on the words that actually distinguish one tool from another. Builds on v0.3.10's IDF-weighted ranking: same lazy-discovery flow, sharper results across large server sets.\n\n### Measured\n- New **[BENCHMARK.md](https://github.com/tsouth89/conduit/blob/main/BENCHMARK.md)** puts numbers on the core win: routing your MCP servers through Conduit's lazy discovery is **~97% less tool-definition overhead per request and ~90% fewer total tokens, at the same task success rate** (3 servers / 62 tools, local model, repeated runs). Reproducible harness in [benchmark/](https://github.com/tsouth89/conduit/tree/main/benchmark).\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.10...v0.3.11"
     }
    ]
   },
@@ -932,7 +924,7 @@
   },
   "btsouth/omakade": {
    "stars": 464,
-   "pushedAt": "2026-12-18T02:11:27Z",
+   "pushedAt": "2026-12-20T00:12:06Z",
    "latest": "v1.20.1",
    "releaseDates": [
     "2026-12-10T04:17:50Z",
@@ -4234,34 +4226,6 @@
  },
  "days": [
   [
-   "2025-12-14",
-   0
-  ],
-  [
-   "2025-12-15",
-   0
-  ],
-  [
-   "2025-12-16",
-   0
-  ],
-  [
-   "2025-12-17",
-   0
-  ],
-  [
-   "2025-12-18",
-   0
-  ],
-  [
-   "2025-12-19",
-   0
-  ],
-  [
-   "2025-12-20",
-   0
-  ],
-  [
    "2025-12-21",
    0
   ],
@@ -5715,7 +5679,11 @@
   ],
   [
    "2026-12-19",
-   12
+   23
+  ],
+  [
+   "2026-12-20",
+   0
   ]
  ]
 }
