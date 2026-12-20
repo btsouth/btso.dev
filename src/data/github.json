@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T00:18:13.275Z",
+ "generatedAt": "2026-12-20T06:18:13.232Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -759,22 +759,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.15",
      "body": "This is the clean, all-platforms build of the tokens-saved counter. v0.3.14 was missing its Linux build and updater manifest (the Linux job was OOM-killed mid-compile), so auto-update couldn't reach it. This release builds on all four platforms with a complete `latest.json`, so auto-update works again.\n\n### In this release\n- **\"Tokens saved\" counter** in the Activity tab: a running estimate of the tool-definition tokens lazy discovery has kept out of your agent's context, with tool-list loads and your biggest catalog collapse.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.12...v0.3.15"
-    },
-    {
-     "tag": "v0.3.14",
-     "title": "v0.3.14 - Tokens saved counter (build fix)",
-     "at": "2026-06-23T03:17:58Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.14",
-     "body": "### Fixed\n- The \"tokens saved\" counter added in v0.3.12 was not actually included in the release binaries: a CI build cache compiled a stale library from before the command existed, so the in-app counter could never load. The release pipeline now builds the workspace from scratch, so the counter ships correctly. Open the **Activity** tab to see the estimated tool-definition tokens lazy discovery has kept out of your agent's context.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.12...v0.3.14"
-    },
-    {
-     "tag": "v0.3.12",
-     "title": "v0.3.12 - Tokens saved counter",
-     "at": "2026-06-23T01:25:39Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.12",
-     "body": "See what lazy discovery is saving you, right in the app.\n\n### New\n- **\"Tokens saved\" counter in Activity.** A running estimate of the tool-definition tokens lazy discovery has kept out of your agent's context, with the number of tool-list loads, your biggest catalog collapse, and since-when. Updates as your clients connect and work, no setup.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.11...v0.3.12"
     }
    ]
   },
@@ -924,7 +908,7 @@
   },
   "btsouth/omakade": {
    "stars": 464,
-   "pushedAt": "2026-12-20T00:12:06Z",
+   "pushedAt": "2026-12-20T03:26:37Z",
    "latest": "v1.20.1",
    "releaseDates": [
     "2026-12-10T04:17:50Z",
@@ -1572,7 +1556,7 @@
   },
   "btsouth/omaframe": {
    "stars": 15,
-   "pushedAt": "2026-12-10T01:49:09Z",
+   "pushedAt": "2026-12-20T05:43:33Z",
    "latest": "v0.12.1",
    "releaseDates": [
     "2026-12-10T01:50:50Z",
@@ -2385,7 +2369,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 808,
+   "stars": 812,
    "pushedAt": "2026-12-19T20:11:28Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5679,11 +5663,11 @@
   ],
   [
    "2026-12-19",
-   23
+   51
   ],
   [
    "2026-12-20",
-   0
+   3
   ]
  ]
 }
