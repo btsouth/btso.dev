@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T09:19:44.128Z",
+ "generatedAt": "2026-12-20T12:18:15.710Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -751,14 +751,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.16",
      "body": "## Live tool refresh\n\nWhen a connected MCP server changes its own tool set mid-session (announcing it via `tools/list_changed`), Conduit now picks that up and refreshes the connection in place, so new or removed tools reach your agent without a restart. Previously these announcements were dropped and you'd see a stale tool list until the next config change.\n\n## Always-on diagnostics\n\nThe gateway now keeps a small, always-on log of connection events (which servers connected, which failed and why), size-capped so it can't grow without bound. A new **Copy Diagnostics** button in the sidebar bundles your Conduit version, OS, a secrets-stripped server summary, and the recent log into one paste, so filing a useful bug report is one click. Secret values are never included.\n\n## Also\n\n- BoltAI is now a supported client, thanks to a first-time contributor (#18)."
-    },
-    {
-     "tag": "v0.3.15",
-     "title": "v0.3.15 - Tokens saved counter (full release)",
-     "at": "2026-06-23T11:38:39Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.15",
-     "body": "This is the clean, all-platforms build of the tokens-saved counter. v0.3.14 was missing its Linux build and updater manifest (the Linux job was OOM-killed mid-compile), so auto-update couldn't reach it. This release builds on all four platforms with a complete `latest.json`, so auto-update works again.\n\n### In this release\n- **\"Tokens saved\" counter** in the Activity tab: a running estimate of the tool-definition tokens lazy discovery has kept out of your agent's context, with tool-list loads and your biggest catalog collapse.\n\n### Updating\nv0.3.3+ updates in place on Windows, macOS, and Linux **AppImage**. The Linux `.deb` updates via your package manager or a fresh download. After updating, fully restart your MCP client so it picks up the new gateway.\n\n**Full changelog:** https://github.com/tsouth89/conduit/compare/v0.3.12...v0.3.15"
     }
    ]
   },
@@ -5667,7 +5659,7 @@
   ],
   [
    "2026-12-20",
-   4
+   6
   ]
  ]
 }
