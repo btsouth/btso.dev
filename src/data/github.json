@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T18:18:12.263Z",
+ "generatedAt": "2026-12-20T22:30:32.119Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -900,7 +900,7 @@
   },
   "btsouth/omakade": {
    "stars": 464,
-   "pushedAt": "2026-12-20T15:04:48Z",
+   "pushedAt": "2026-12-20T21:40:03Z",
    "latest": "v1.20.1",
    "releaseDates": [
     "2026-12-10T04:17:50Z",
@@ -1548,9 +1548,10 @@
   },
   "btsouth/omaframe": {
    "stars": 15,
-   "pushedAt": "2026-12-20T16:23:32Z",
-   "latest": "v0.12.1",
+   "pushedAt": "2026-12-20T22:27:56Z",
+   "latest": "v0.13.0",
    "releaseDates": [
+    "2026-12-20T22:27:59Z",
     "2026-12-10T01:50:50Z",
     "2026-12-02T23:19:33Z",
     "2026-10-11T16:10:58Z",
@@ -1577,6 +1578,14 @@
     "2026-09-28T12:15:00Z"
    ],
    "releases": [
+    {
+     "tag": "v0.13.0",
+     "title": "Omaframe 0.13.0",
+     "at": "2026-12-20T22:27:59Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omaframe/releases/tag/v0.13.0",
+     "body": "Framed video editing, animated zooms, live recording audio controls, a corner\nFinish Card after screenshots, and Export for AI bundles.\n\n- **Framed video, visual Frame panel and export sizing.** Open the new right-hand\n  **Frame** panel (`F` or `1` to `9`) in the video editor to preview all finishes\n  on your clip, adjust padding up to 22%, pick a canvas ratio (`Auto`, `1:1`,\n  `16:9`, `4:3`, `9:16`), cap resolution at 1080p, or target under 10 MB\n  (Discord/GitHub) or 25 MB (email/X). Webcam overlays now support Circle,\n  Squircle and Rounded masks plus horizontal mirror, and **Screenshot frame**\n  sends any paused frame straight to the screenshot editor.\n- **Zoom regions, smart zoom suggestions, Spotlight and richer marks.** Press\n  `Z` in the video editor to draw smooth animated zoom regions (`V` previews\n  them), or click **Suggest zooms** to propose zoom regions from the recorded\n  Wayland pointer path. Both screenshot and video editors gain **Spotlight**\n  (`S`) to dim everything outside a focus region, plus curved and double-headed\n  arrows.\n- **Separate audio tracks, live mute and silence cuts.** Turn on **Keep voice\n  and computer sound on separate tracks** in recording options to mix mic vs.\n  computer sound with one slider, inspect the timeline audio waveform, and\n  remove pauses in one undoable click with **Silences**. While recording, click\n  the aligned **Mic** or **Sound** meter rows under Stop (or run\n  `omaframe --toggle-recording-mic` / `--toggle-recording-sound`) to mute or\n  unmute only Omaframe's capture stream without muting your speakers, mic or\n  oth"
+    },
     {
      "tag": "v0.12.1",
      "title": "Omaframe 0.12.1",
@@ -2361,7 +2370,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 817,
+   "stars": 821,
    "pushedAt": "2026-12-19T20:11:28Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5659,7 +5668,7 @@
   ],
   [
    "2026-12-20",
-   11
+   20
   ]
  ]
 }
