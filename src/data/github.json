@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T06:18:15.578Z",
+ "generatedAt": "2026-12-22T09:21:25.686Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -735,14 +735,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.18",
      "body": "## Ask your agent what Conduit is saving you\n\n`conduit_status` now reports what lazy discovery has saved: tokens, a dollar estimate (at Claude Sonnet input rates), tool-list loads, and your biggest catalog collapse. Ask your agent \"what is Conduit saving me?\" and it can answer, the first read-only step toward managing Conduit through your agent.\n\n## Polish\n\n- The in-app savings model picker and the public calculator now group models by provider (Anthropic, OpenAI, Google) with more tiers, plus a custom-price option on the calculator.\n- Native select dropdowns now render correctly in the dark theme (no more light text on a light popup)."
-    },
-    {
-     "tag": "v0.3.17",
-     "title": "v0.3.17",
-     "at": "2026-06-25T06:53:32Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.17",
-     "body": "## Token economics in the app\n\nThe Activity tab now shows the **dollar value** of what lazy discovery is saving you, not just the token count, with a model-price selector and a one-click **Share** button to copy your savings.\n\n## Security hardening\n\nThree fixes from an internal security audit:\n- OAuth PKCE/state generation now fails loudly instead of silently producing a constant if the OS RNG is ever unavailable.\n- File writes use a unique atomic-write temp name, so two concurrent writers can't tear each other's contents.\n- A saved bearer token is refused over non-HTTPS to a public host.\n\n## Under the hood\n\nLog rotation now uses the same atomic-write path, the Rust backend is fully clippy-clean, and a regression test was added for stable tool names across a live refresh. No High or Critical findings in the audit."
     }
    ]
   },
@@ -891,7 +883,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 464,
+   "stars": 465,
    "pushedAt": "2026-12-22T04:18:50Z",
    "latest": "v2.0.0",
    "releaseDates": [
@@ -2768,7 +2760,7 @@
   },
   "btsouth/ceiling": {
    "stars": 36,
-   "pushedAt": "2026-12-17T22:20:26Z",
+   "pushedAt": "2026-12-22T07:41:09Z",
    "latest": "v1.5.55",
    "releaseDates": [
     "2026-12-09T04:09:39Z",
@@ -3380,7 +3372,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-12-17T22:06:49Z",
+   "pushedAt": "2026-12-22T07:43:43Z",
    "latest": "v0.22.0",
    "releaseDates": [
     "2026-11-29T18:23:29Z",
@@ -5677,7 +5669,7 @@
   ],
   [
    "2026-12-22",
-   2
+   3
   ]
  ]
 }
