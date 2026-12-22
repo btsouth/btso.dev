@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T09:21:25.686Z",
+ "generatedAt": "2026-12-22T12:18:13.464Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -727,14 +727,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.4.0",
      "body": "## Conduit v0.4.0: security suite, intent search, and 2 more clients\n\nConduit started as a way to cut your agent's token bill. This release makes it the security layer for your tools too, covering the whole tool-trust boundary (both tool definitions and tool results), plus search by meaning, opt-in agent control, and two more clients.\n\n### Security\n- **Tool-definition integrity (rug-pull + poisoning detection).** Conduit fingerprints every tool when you connect a server and flags it if a previously-approved tool's definition later changes, or a known server quietly adds a tool (the \"rug pull\" signature). It also scans tool descriptions and schemas for injection-like content (tool poisoning / line jumping). Both surface as security notices in Activity. Detection only, never blocks, on by default, fully local.\n- **Content defense (anti-agentjacking).** Scans untrusted tool *results* for injection and labels flagged content as \"external data, not instructions\" before the agent sees it. Information-preserving (the original text stays inside the marker), only flagged results are touched, never blocks. On by default.\n\n### Search and control\n- **Semantic tool search (optional).** Blends embedding similarity into the lexical ranker so paraphrased needs surface the right tool, not just keyword matches. Off by default; point it at any OpenAI-compatible `/v1/embeddings` endpoint, with disk caching and automatic lexical fallback, so it can only add signal, never degrade.\n- **Controllable MCP (opt-in agent control).** An *Allow agent control* switch lets an agent enable or disable serve"
-    },
-    {
-     "tag": "v0.3.18",
-     "title": "v0.3.18",
-     "at": "2026-06-25T11:26:18Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.3.18",
-     "body": "## Ask your agent what Conduit is saving you\n\n`conduit_status` now reports what lazy discovery has saved: tokens, a dollar estimate (at Claude Sonnet input rates), tool-list loads, and your biggest catalog collapse. Ask your agent \"what is Conduit saving me?\" and it can answer, the first read-only step toward managing Conduit through your agent.\n\n## Polish\n\n- The in-app savings model picker and the public calculator now group models by provider (Anthropic, OpenAI, Google) with more tiers, plus a custom-price option on the calculator.\n- Native select dropdowns now render correctly in the dark theme (no more light text on a light popup)."
     }
    ]
   },
@@ -2363,7 +2355,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 840,
+   "stars": 841,
    "pushedAt": "2026-12-22T04:11:13Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5669,7 +5661,7 @@
   ],
   [
    "2026-12-22",
-   3
+   5
   ]
  ]
 }
