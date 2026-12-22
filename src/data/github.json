@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T00:18:35.199Z",
+ "generatedAt": "2026-12-22T04:20:34.590Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -899,10 +899,11 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 465,
-   "pushedAt": "2026-12-21T14:21:26Z",
-   "latest": "v1.20.1",
+   "stars": 464,
+   "pushedAt": "2026-12-22T04:18:50Z",
+   "latest": "v2.0.0",
    "releaseDates": [
+    "2026-12-22T04:18:14Z",
     "2026-12-10T04:17:50Z",
     "2026-12-08T22:31:31Z",
     "2026-12-05T02:12:31Z",
@@ -941,6 +942,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v2.0.0",
+     "title": "Omakade 2.0.0",
+     "at": "2026-12-22T04:18:14Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v2.0.0",
+     "body": "The biggest Omakade update so far: easier setup on a fresh Omarchy install, a much bigger in-game guide, more places to find your games, and save sync between machines.\n\n### Setup and game tracking\n\n- A Gaming Setup panel for new installs shows what is ready and what is missing, with one-click installs for Steam, RetroArch, Battle.net, gaming tools and Xbox controller support.\n- The in-game guide, Now Playing, Highlights and Discord presence now work with playtime recording turned off. New installs record playtime by default, and if you turned it off it stays off.\n- Omakade recognizes running games from more launchers, including Heroic, Lutris, Faugus, Battle.net, GOG, Epic, manual games and native ports.\n\n### In-game guide\n\n- See all your achievements and read your notes for the game without leaving it.\n- Change the power profile, night light and screen brightness from the new System view.\n- Ask (off by default) answers \"What now?\" using your own Claude Code or Codex. You can ask follow-ups, take a new screenshot, look things up on the web with Claude Code, and save an answer to the game's notes. It sends a screenshot of the game window with the game's title, your unlocked achievements and playtime. It never sends your notes, and it deletes the screenshot afterwards.\n- Games known to be online no longer pause when you open the guide.\n\n### Omarchy bar\n\n- An optional Omakade icon for the Omarchy bar shows the game you are playing. Click it to open the guide, save a clip, start a recent game, or open Game Mode. Turn it on in Settings > Controls.\n\n### Epic achievements\n\n- Game"
+    },
     {
      "tag": "v1.20.1",
      "title": "Omakade 1.20.1",
@@ -2370,8 +2379,8 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 838,
-   "pushedAt": "2026-12-21T15:02:32Z",
+   "stars": 839,
+   "pushedAt": "2026-12-22T04:11:13Z",
    "latest": "v1.0.0",
    "releaseDates": [
     "2026-12-19T20:11:28Z",
@@ -5664,19 +5673,19 @@
   ],
   [
    "2026-12-19",
-   51
+   55
   ],
   [
    "2026-12-20",
-   21
+   38
   ],
   [
    "2026-12-21",
-   6
+   32
   ],
   [
    "2026-12-22",
-   0
+   1
   ]
  ]
 }
