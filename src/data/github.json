@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-23T12:18:37.146Z",
+ "generatedAt": "2026-12-23T18:18:17.357Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
-   "pushedAt": "2026-12-23T06:01:28Z",
+   "pushedAt": "2026-12-23T13:00:38Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -859,7 +859,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 475,
+   "stars": 480,
    "pushedAt": "2026-12-23T04:37:23Z",
    "latest": "v2.0.1",
    "releaseDates": [
@@ -1210,7 +1210,7 @@
    ]
   },
   "btsouth/omaroll": {
-   "stars": 87,
+   "stars": 88,
    "pushedAt": "2026-12-13T17:00:13Z",
    "latest": "v1.21.1",
    "releaseDates": [
@@ -5658,7 +5658,7 @@
   ],
   [
    "2026-12-23",
-   5
+   6
   ]
  ]
 }
