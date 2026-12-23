@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T00:18:17.547Z",
+ "generatedAt": "2026-12-23T03:50:35.773Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -875,10 +875,11 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 465,
-   "pushedAt": "2026-12-22T04:18:50Z",
-   "latest": "v2.0.0",
+   "stars": 468,
+   "pushedAt": "2026-12-23T03:49:39Z",
+   "latest": "v2.0.1",
    "releaseDates": [
+    "2026-12-23T03:48:31Z",
     "2026-12-22T04:18:14Z",
     "2026-12-10T04:17:50Z",
     "2026-12-08T22:31:31Z",
@@ -918,6 +919,14 @@
     "2026-09-01T02:14:44Z"
    ],
    "releases": [
+    {
+     "tag": "v2.0.1",
+     "title": "Omakade 2.0.1",
+     "at": "2026-12-23T03:48:31Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/omakade/releases/tag/v2.0.1",
+     "body": "A fix for the in-game guide pausing online games. If you play online or co-op games, please update.\n\n- Opening the guide no longer freezes a game that might be online. Before, it froze every game Omakade did not already know was online, which could drop you from a co-op match or a new game. Now a game pauses only when it is single-player, or runs in an emulator, and Omakade sees no connection to other players.\n- Steam, GOG and Xbox games are checked against their store, with no account needed.\n- Some single-player games that used to pause now keep running: games from Epic, Lutris, Bottles, itch.io, native ports and games you added yourself. Omakade cannot tell which of those are single-player on its own. Connect IGDB in Settings > Connections, or turn on Pause while open for the game.\n- When a game keeps running behind the guide, the guide now says \"Not paused\" next to your play time.\n- To choose for one game, open System in the guide and change Pause while open. Choices you already made are kept, but if Omakade sees that a game is connected online, it keeps running even with pausing turned on. A VPN or a voice call can look like that too.\n- Omakade cannot spot every connection. A game listed as single-player can still pause if it reaches its server only through normal web traffic, or through a multiplayer mod that uses Steam. Turn Pause while open off for those.\n- Updating Omakade now restarts its background service, so fixes like this one apply right away instead of after your next login.\n\n\n### Requirements\n\n- x86_64: glibc 2.38 or newer and qt6-base 6.12 or newer\n- aarch"
+    },
     {
      "tag": "v2.0.0",
      "title": "Omakade 2.0.0",
@@ -2355,8 +2364,8 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 843,
-   "pushedAt": "2026-12-22T04:11:13Z",
+   "stars": 844,
+   "pushedAt": "2026-12-23T01:54:12Z",
    "latest": "v1.0.0",
    "releaseDates": [
     "2026-12-19T20:11:28Z",
@@ -5661,11 +5670,11 @@
   ],
   [
    "2026-12-22",
-   7
+   19
   ],
   [
    "2026-12-23",
-   0
+   1
   ]
  ]
 }
