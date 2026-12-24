@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-24T00:18:17.873Z",
+ "generatedAt": "2026-12-24T06:18:15.928Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
-   "pushedAt": "2026-12-23T13:00:38Z",
+   "pushedAt": "2026-12-24T03:53:20Z",
    "latest": "v2.4.8",
    "releaseDates": [
     "2026-12-11T00:46:50Z",
@@ -687,22 +687,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.5.2",
      "body": "A first-run and polish release.\n\n### Added\n- **More one-click catalog servers.** MongoDB, Elasticsearch, Airtable, Exa, Tavily, Apify, Browserbase, plus the Sequential Thinking, Memory, and Time reference servers. Every package verified.\n\n### Changed\n- **A calmer Servers header.** The duplicate Browse catalog button is gone, Search and Add server stay up front, and Import / Enable-Disable all move into a `...` overflow menu so the header no longer crowds on narrow windows. Thanks @BharadwajKanneveti (#28).\n- **One Refresh button.** It now reloads servers, clients, and health in one action and reports an \"N of M servers healthy\" summary, so the separate Check health action is folded in.\n\n### Fixed\n- **Onboarding doesn't drop you mid-setup.** Browsing the catalog from the first-run wizard used to end onboarding before the Connect-a-client step; it now resumes there when you return.\n- **Onboarding flags broken servers.** The final step probes the servers you just added and warns about any that can't start (usually a missing runtime like Node or Python), instead of always declaring \"you're set up.\""
-    },
-    {
-     "tag": "v0.5.1",
-     "title": "v0.5.1",
-     "at": "2026-06-27T05:41:11Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.5.1",
-     "body": "### Fixed\n- **macOS: the keychain prompts are gone.** The `conduit-gateway` helper that your\n  AI clients launch now reads your vaulted secrets (API keys, OAuth/bearer tokens)\n  with no keychain password prompt. Newly saved secrets get this automatically;\n  existing ones are upgraded on first launch. (Done with a trusted-application ACL\n  granting both the app and the gateway access, since the modern entitlement\n  approach can't work for a standalone helper binary.) Thanks @bradhallett for\n  tracing the root cause."
-    },
-    {
-     "tag": "v0.5.0",
-     "title": "v0.5.0",
-     "at": "2026-06-27T03:16:03Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.5.0",
-     "body": "A security-hardening release. Conduit tightens the whole tool-trust boundary,\ncaps and filters what the gateway will fetch and sync, and adds accessibility and\nUI polish.\n\n### Fixed\n- **The sidebar action bar stays put.** It's pinned to the bottom of the server\n  list and always visible instead of appearing only when you scroll to the end,\n  and undetected clients collapse under a disclosure so the list stays short.\n\n### Security\n- **Hardened the anti-agentjacking scan.** Tool results are normalized before\n  scanning (lowercase, invisible/zero-width/bidi stripping, homoglyph and\n  full-width folding) and base64-decoded payloads are scanned too, so injection\n  text can't slip past with Unicode tricks or encoding. Nested `structuredContent`\n  is scanned as well.\n- **Rug-pull detection covers more of the tool definition.** Fingerprints now\n  include `outputSchema` and `annotations` (version-tagged), so a server can't\n  quietly change those behind an already-approved tool.\n- **Integrity pins fail closed.** A corrupt or tampered pin baseline now raises a\n  security event instead of silently resetting to trust-everything.\n- **Blocked RCE/SSRF from synced team config.** Team sync drops stdio/command\n  servers (remote code execution) and private-host URLs (SSRF); only public remote\n  servers sync. The gateway also stops following HTTP redirects.\n- **Capped downstream responses.** The gateway limits how much it reads from a\n  downstream MCP server (16 MiB), so a hostile or runaway server can't exhaust\n  memory.\n- **Validated catalog install specs.** Registry-supplied package IDs wit"
     }
    ]
   },
@@ -851,7 +835,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 483,
+   "stars": 484,
    "pushedAt": "2026-12-23T04:37:23Z",
    "latest": "v2.0.1",
    "releaseDates": [
@@ -2737,7 +2721,7 @@
   },
   "btsouth/ceiling": {
    "stars": 37,
-   "pushedAt": "2026-12-22T07:41:09Z",
+   "pushedAt": "2026-12-24T02:00:48Z",
    "latest": "v1.5.55",
    "releaseDates": [
     "2026-12-09T04:09:39Z",
@@ -3169,7 +3153,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 16,
-   "pushedAt": "2026-12-19T08:45:23Z",
+   "pushedAt": "2026-12-24T02:22:28Z",
    "latest": "v1.3.11",
    "releaseDates": [
     "2026-12-09T03:57:23Z",
@@ -3349,7 +3333,7 @@
   },
   "btsouth/matteshot": {
    "stars": 2,
-   "pushedAt": "2026-12-22T07:43:43Z",
+   "pushedAt": "2026-12-24T02:00:47Z",
    "latest": "v0.22.0",
    "releaseDates": [
     "2026-11-29T18:23:29Z",
@@ -3637,11 +3621,16 @@
   },
   "btsouth/stackreplay": {
    "stars": 3,
-   "pushedAt": "2026-12-19T01:40:28Z",
+   "pushedAt": "2026-12-24T03:04:35Z",
    "latest": null,
    "releaseDates": [],
    "releases": [],
    "merged": [
+    {
+     "n": 175,
+     "title": "Update parse5, es-toolkit and domutils for security alerts",
+     "at": "2026-12-24T03:04:35Z"
+    },
     {
      "n": 174,
      "title": "Trim catalog decimal zeros in linear time",
@@ -4101,11 +4090,6 @@
      "n": 11,
      "title": "Models batch A: lineup links, 18 new models and a table view",
      "at": "2026-09-29T14:32:35Z"
-    },
-    {
-     "n": 10,
-     "title": "Add catalog coverage audit and models roadmap",
-     "at": "2026-09-29T04:11:07Z"
     }
    ]
   },
@@ -5650,11 +5634,11 @@
   ],
   [
    "2026-12-23",
-   7
+   15
   ],
   [
    "2026-12-24",
-   0
+   3
   ]
  ]
 }
