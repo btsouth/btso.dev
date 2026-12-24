@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T18:18:17.357Z",
+ "generatedAt": "2026-12-24T00:18:17.873Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -703,14 +703,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.5.0",
      "body": "A security-hardening release. Conduit tightens the whole tool-trust boundary,\ncaps and filters what the gateway will fetch and sync, and adds accessibility and\nUI polish.\n\n### Fixed\n- **The sidebar action bar stays put.** It's pinned to the bottom of the server\n  list and always visible instead of appearing only when you scroll to the end,\n  and undetected clients collapse under a disclosure so the list stays short.\n\n### Security\n- **Hardened the anti-agentjacking scan.** Tool results are normalized before\n  scanning (lowercase, invisible/zero-width/bidi stripping, homoglyph and\n  full-width folding) and base64-decoded payloads are scanned too, so injection\n  text can't slip past with Unicode tricks or encoding. Nested `structuredContent`\n  is scanned as well.\n- **Rug-pull detection covers more of the tool definition.** Fingerprints now\n  include `outputSchema` and `annotations` (version-tagged), so a server can't\n  quietly change those behind an already-approved tool.\n- **Integrity pins fail closed.** A corrupt or tampered pin baseline now raises a\n  security event instead of silently resetting to trust-everything.\n- **Blocked RCE/SSRF from synced team config.** Team sync drops stdio/command\n  servers (remote code execution) and private-host URLs (SSRF); only public remote\n  servers sync. The gateway also stops following HTTP redirects.\n- **Capped downstream responses.** The gateway limits how much it reads from a\n  downstream MCP server (16 MiB), so a hostile or runaway server can't exhaust\n  memory.\n- **Validated catalog install specs.** Registry-supplied package IDs wit"
-    },
-    {
-     "tag": "v0.4.2",
-     "title": "v0.4.2",
-     "at": "2026-06-26T19:29:35Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.4.2",
-     "body": "## Conduit v0.4.2: Teams desktop (beta) + 5 community fixes\n\n### Conduit Teams, desktop side (beta)\nA new **Teams** tab connects your local Conduit to a self-hosted Conduit Teams server and syncs a shared MCP server set into your registry. Keys never leave your machine: only the server set syncs, and you authenticate each server locally. It's inert until you connect to a team. (The self-hosted Teams server is the paid layer; the local app stays free and MIT.)\n\n### Fixed (community)\n- **Custom API keys now reach HTTP servers** (#22, thanks @bradhallett). A remote/HTTP server that uses a manually vaulted secret (e.g. a `BEARER` key) gets it injected as the bearer token, not just OAuth tokens, so \"Manage secrets\" works for HTTP servers.\n- **Cleaner multi-account duplicates** (#24, thanks @BharadwajKanneveti). Duplicating a server produces collision-free names (`Server (2)`, `(3)`) with an \"add another account\" hint.\n- **Hermes config keys** (#25, thanks @bradhallett). Hermes `mcp_servers` entries are keyed by server name, so the config round-trips correctly.\n\n### Added\n- **Composio** in the curated catalog (#23, thanks @bradhallett), connect agents to 1,000+ apps via MCP.\n\n### macOS keychain (internal)\nSecret storage moved to the SecItem keychain API for new entries, which avoids the per-application ACLs behind repeated keychain prompts (#21, thanks @bradhallett). If you're on macOS and still see prompts, they're from entries created by older versions: clear Conduit's old entries in Keychain Access and re-authenticate to use the new path. A confirmed prompt-elimination claim i"
     }
    ]
   },
@@ -859,7 +851,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 480,
+   "stars": 483,
    "pushedAt": "2026-12-23T04:37:23Z",
    "latest": "v2.0.1",
    "releaseDates": [
@@ -2348,7 +2340,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 844,
+   "stars": 845,
    "pushedAt": "2026-12-23T01:54:12Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5658,7 +5650,11 @@
   ],
   [
    "2026-12-23",
-   6
+   7
+  ],
+  [
+   "2026-12-24",
+   0
   ]
  ]
 }
