@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T12:18:15.874Z",
+ "generatedAt": "2026-12-24T18:18:16.242Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -679,14 +679,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.6.0",
      "body": "Conduit v0.6.0 is a big UI release. The server list and catalog are redesigned, the global discovery and security toggles moved into a dedicated **Settings** view, and the Activity page was reworked (collapsible security panel, errors-first call log), on top of confirmations before destructive actions, semantic color tokens for consistent accents, a full accessibility pass, and a cleaner README.\n\n\n### Changed\n- **The server list is a dense, scannable list now.** The bulky three-column cards are\n  replaced by compact grouped rows: toggle, status, name, source, tool count, and\n  transport on one line, with the command and per-server actions (secrets, duplicate,\n  edit, remove) one click away in an expandable drawer. Needs-attention and disabled\n  servers get their own collapsible groups (disabled starts collapsed). Roughly 2-3x\n  denser at 20+ servers, and the row actions are real keyboard-reachable buttons now.\n- **The catalog browse view is grouped by category.** The default view organizes the\n  curated set into sections (Code & infrastructure, Databases, Search & knowledge, Web &\n  automation, Apps & productivity, Local tools) instead of a flat grid; search stays flat.\n- **Consistent accent colors.** Success, warning, info, and \"yours\" now come from four\n  semantic tokens (one shade each) instead of emerald/amber/violet/sky drifting across\n  300/400/500, so the same meaning renders identically in every view.\n- **A calmer Activity page.** The tool-security panel is collapsible and each notice can\n  be dismissed once reviewed; the raw call log is collapsed by default and fil"
-    },
-    {
-     "tag": "v0.5.2",
-     "title": "v0.5.2",
-     "at": "2026-06-27T15:46:40Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.5.2",
-     "body": "A first-run and polish release.\n\n### Added\n- **More one-click catalog servers.** MongoDB, Elasticsearch, Airtable, Exa, Tavily, Apify, Browserbase, plus the Sequential Thinking, Memory, and Time reference servers. Every package verified.\n\n### Changed\n- **A calmer Servers header.** The duplicate Browse catalog button is gone, Search and Add server stay up front, and Import / Enable-Disable all move into a `...` overflow menu so the header no longer crowds on narrow windows. Thanks @BharadwajKanneveti (#28).\n- **One Refresh button.** It now reloads servers, clients, and health in one action and reports an \"N of M servers healthy\" summary, so the separate Check health action is folded in.\n\n### Fixed\n- **Onboarding doesn't drop you mid-setup.** Browsing the catalog from the first-run wizard used to end onboarding before the Connect-a-client step; it now resumes there when you return.\n- **Onboarding flags broken servers.** The final step probes the servers you just added and warns about any that can't start (usually a missing runtime like Node or Python), instead of always declaring \"you're set up.\""
     }
    ]
   },
@@ -835,7 +827,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 484,
+   "stars": 485,
    "pushedAt": "2026-12-23T04:37:23Z",
    "latest": "v2.0.1",
    "releaseDates": [
@@ -2325,7 +2317,7 @@
   },
   "omacom/try-omarchy-windows": {
    "stars": 846,
-   "pushedAt": "2026-12-23T01:54:12Z",
+   "pushedAt": "2026-12-24T15:07:17Z",
    "latest": "v1.0.0",
    "releaseDates": [
     "2026-12-19T20:11:28Z",
@@ -5638,7 +5630,7 @@
   ],
   [
    "2026-12-24",
-   6
+   7
   ]
  ]
 }
