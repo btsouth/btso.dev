@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T18:18:16.242Z",
+ "generatedAt": "2026-12-25T00:18:15.684Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -671,14 +671,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.7.0",
      "body": "## What's Changed\n* fix(ui): show loading indicators on dialog async actions by @syf2211 in https://github.com/tsouth89/conduit/pull/43\n* fix(clients): surface config parse errors with key and line context by @syf2211 in https://github.com/tsouth89/conduit/pull/42\n* fix(ui): add Copy action to error toasts for bug reports by @syf2211 in https://github.com/tsouth89/conduit/pull/44\n* test(clients): add cross-platform config path resolution tests by @syf2211 in https://github.com/tsouth89/conduit/pull/45\n* fix(a11y): add aria-labels to status/transport pills and disabled cards by @syf2211 in https://github.com/tsouth89/conduit/pull/47\n* fix(a11y): add focus-visible rings to sidebar nav and icon buttons by @syf2211 in https://github.com/tsouth89/conduit/pull/48\n\n## New Contributors\n* @syf2211 made their first contribution in https://github.com/tsouth89/conduit/pull/43"
-    },
-    {
-     "tag": "v0.6.0",
-     "title": "v0.6.0",
-     "at": "2026-06-27T21:55:43Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.6.0",
-     "body": "Conduit v0.6.0 is a big UI release. The server list and catalog are redesigned, the global discovery and security toggles moved into a dedicated **Settings** view, and the Activity page was reworked (collapsible security panel, errors-first call log), on top of confirmations before destructive actions, semantic color tokens for consistent accents, a full accessibility pass, and a cleaner README.\n\n\n### Changed\n- **The server list is a dense, scannable list now.** The bulky three-column cards are\n  replaced by compact grouped rows: toggle, status, name, source, tool count, and\n  transport on one line, with the command and per-server actions (secrets, duplicate,\n  edit, remove) one click away in an expandable drawer. Needs-attention and disabled\n  servers get their own collapsible groups (disabled starts collapsed). Roughly 2-3x\n  denser at 20+ servers, and the row actions are real keyboard-reachable buttons now.\n- **The catalog browse view is grouped by category.** The default view organizes the\n  curated set into sections (Code & infrastructure, Databases, Search & knowledge, Web &\n  automation, Apps & productivity, Local tools) instead of a flat grid; search stays flat.\n- **Consistent accent colors.** Success, warning, info, and \"yours\" now come from four\n  semantic tokens (one shade each) instead of emerald/amber/violet/sky drifting across\n  300/400/500, so the same meaning renders identically in every view.\n- **A calmer Activity page.** The tool-security panel is collapsible and each notice can\n  be dismissed once reviewed; the raw call log is collapsed by default and fil"
     }
    ]
   },
@@ -5630,7 +5622,11 @@
   ],
   [
    "2026-12-24",
-   7
+   8
+  ],
+  [
+   "2026-12-25",
+   0
   ]
  ]
 }
