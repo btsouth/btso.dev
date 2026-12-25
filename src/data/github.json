@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T00:18:15.684Z",
+ "generatedAt": "2026-12-25T06:18:16.013Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -2308,7 +2308,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 846,
+   "stars": 847,
    "pushedAt": "2026-12-24T15:07:17Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5626,7 +5626,7 @@
   ],
   [
    "2026-12-25",
-   0
+   1
   ]
  ]
 }
