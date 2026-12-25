@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T12:18:18.991Z",
+ "generatedAt": "2026-12-25T18:18:17.145Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -663,14 +663,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.8.0",
      "body": "## Conduit v0.8.0\n\nThe headline this release is a **multi-tenant HTTP bridge**: one Conduit can now serve many HTTP/OpenAPI clients at once, each with its own token and its own set of servers. Plus the Playground gains Resources and Prompts, and a round of security hardening.\n\n### Multi-tenant HTTP bridge (per-client scoping)\nRegister HTTP clients in Settings → Integrations, each with its own bearer token and profile. One bridge process serves them all and resolves every request's token to its own scope, so two Open WebUI instances (or any two OpenAPI clients) can see entirely different tools through the same Conduit. The bridge connects the union of every registered client's profile, then filters each request, tools/list, search, call, status, and the OpenAPI spec, down to exactly what that token is allowed to see. Nothing leaks across tenants.\n\n### Also new\n- **Resources & Prompts in the Playground.** New Tools / Resources / Prompts tabs: list a server's resources and read one, or fill a prompt's arguments and render it. The full MCP surface Conduit proxies, not just tools.\n- **Per-client scope, persisted and editable.** A connected client now shows its effective scope (\"sees the 'Billing' profile, 3 servers\"), and you can re-scope it in place without disconnecting.\n- **Test connection** in the add/edit server dialog: verify a server (and its secrets) actually connects before saving, with per-transport validation and a duplicate-name warning.\n- **Activity error detail.** Failed tool calls now record and show the failure message and per-call latency; click a failed row to "
-    },
-    {
-     "tag": "v0.7.0",
-     "title": "v0.7.0",
-     "at": "2026-06-28T17:38:25Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.7.0",
-     "body": "## What's Changed\n* fix(ui): show loading indicators on dialog async actions by @syf2211 in https://github.com/tsouth89/conduit/pull/43\n* fix(clients): surface config parse errors with key and line context by @syf2211 in https://github.com/tsouth89/conduit/pull/42\n* fix(ui): add Copy action to error toasts for bug reports by @syf2211 in https://github.com/tsouth89/conduit/pull/44\n* test(clients): add cross-platform config path resolution tests by @syf2211 in https://github.com/tsouth89/conduit/pull/45\n* fix(a11y): add aria-labels to status/transport pills and disabled cards by @syf2211 in https://github.com/tsouth89/conduit/pull/47\n* fix(a11y): add focus-visible rings to sidebar nav and icon buttons by @syf2211 in https://github.com/tsouth89/conduit/pull/48\n\n## New Contributors\n* @syf2211 made their first contribution in https://github.com/tsouth89/conduit/pull/43"
     }
    ]
   },
@@ -5626,7 +5618,7 @@
   ],
   [
    "2026-12-25",
-   4
+   5
   ]
  ]
 }
