@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-26T00:18:15.382Z",
+ "generatedAt": "2026-12-26T03:55:33.239Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
-   "pushedAt": "2026-12-26T00:07:04Z",
-   "latest": "v2.4.8",
+   "pushedAt": "2026-12-26T03:55:17Z",
+   "latest": "v2.5.0",
    "releaseDates": [
+    "2026-12-26T03:55:06Z",
     "2026-12-11T00:46:50Z",
     "2026-12-08T00:22:21Z",
     "2026-12-07T03:03:29Z",
@@ -104,6 +105,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.5.0",
+     "title": "Toolport v2.5.0",
+     "at": "2026-12-26T03:55:06Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.5.0",
+     "body": "Toolport 2.5.0 connects nine more AI clients, adds a `toolport status` command,\ncan move plaintext secrets out of project MCP files, and fixes sign-in, Add\nserver and approval problems.\n\n### Added\n\n- Nine more clients:\n  - **Visual Studio** 2022 (17.14 or later) and 2026, on Windows (#1478).\n  - **GitHub Copilot for Xcode**, on macOS (#1482).\n  - **ForgeCode**, including the older `~/forge` folder and `FORGE_CONFIG`\n    (#1481).\n  - **Qoder CLI**, including `QODER_CONFIG_DIR` (#1479).\n  - **Rovo Dev CLI** and the standalone **Rovo CLI** from Atlassian, including\n    custom file paths and servers disabled in `config.yml` (#1485).\n  - **Deep Agents Code** (`dcode`), including `DEEPAGENTS_HOME` (#1480).\n  - **NullClaw**, including `NULLCLAW_HOME` (#1488).\n  - **PicoClaw**. Connect also turns on PicoClaw's MCP setting. If that would\n    start another server too, Connect stops and leaves the file alone (#1487).\n- `toolport status` shows whether the gateway is running and the state of each\n  server, without waking idle servers or asking for your keychain. Add `--json`\n  for scripts, or `--check` to exit with an error when something is wrong\n  (#1545).\n- `toolport fix --only project-secrets` replaces plaintext keys in a project's\n  `.mcp.json` and `.vscode/mcp.json` with environment variable references. It\n  shows the changes first and keeps an encrypted backup that\n  `toolport fix --restore-project` puts back. Plain `toolport fix` never edits\n  project files, and `toolport scan` points to the new option (#1547).\n\n### Changed\n\n- When a server can't connect, Toolport says why and w"
+    },
     {
      "tag": "v2.4.8",
      "title": "Toolport v2.4.8",
@@ -655,14 +664,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.9.0",
      "body": "## Conduit v0.9.0\n\nThe headline is **Stacks**. Instead of hunting through a catalog of 80 servers, pick what you work on and Conduit sets up a matching set in one click.\n\n### Stacks\nTell Conduit your focus (full-stack web, backend & data, infra & DevOps, AI & ML, product & design, founder, or research) and it adds a matching bundle of MCP servers in one click. Stacks lead the Catalog, and the first-run wizard now opens with a \"What do you work on?\" picker. Every server that needs a credential shows a direct \"get key\" link to the right token page, so setup is minutes, not an afternoon.\n\n### Also new\n- **Selective sharing.** Share a chosen subset of your servers as a stack, not your whole setup. Secrets are stripped, and the recipient previews exactly what they're adding before importing.\n- **Roo Code plugin detection.** Conduit now surfaces Roo Code's plugin-provided MCP servers (read-only), the same way it already does for Cursor. Thanks @leemeo3 (#50).\n- **New in the catalog:** Linode (Akamai) cloud, and Qdrant (a vector store for RAG).\n\n### Fixed\n- Dark-mode fix for the scoped-client scope picker in Settings (it rendered as a white dropdown).\n\n### Upgrading\nReconnect your clients after updating so they relaunch the new gateway.\n\n**Full changelog:** see [CHANGELOG.md](https://github.com/tsouth89/conduit/blob/main/CHANGELOG.md)."
-    },
-    {
-     "tag": "v0.8.0",
-     "title": "v0.8.0",
-     "at": "2026-06-29T01:47:25Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.8.0",
-     "body": "## Conduit v0.8.0\n\nThe headline this release is a **multi-tenant HTTP bridge**: one Conduit can now serve many HTTP/OpenAPI clients at once, each with its own token and its own set of servers. Plus the Playground gains Resources and Prompts, and a round of security hardening.\n\n### Multi-tenant HTTP bridge (per-client scoping)\nRegister HTTP clients in Settings → Integrations, each with its own bearer token and profile. One bridge process serves them all and resolves every request's token to its own scope, so two Open WebUI instances (or any two OpenAPI clients) can see entirely different tools through the same Conduit. The bridge connects the union of every registered client's profile, then filters each request, tools/list, search, call, status, and the OpenAPI spec, down to exactly what that token is allowed to see. Nothing leaks across tenants.\n\n### Also new\n- **Resources & Prompts in the Playground.** New Tools / Resources / Prompts tabs: list a server's resources and read one, or fill a prompt's arguments and render it. The full MCP surface Conduit proxies, not just tools.\n- **Per-client scope, persisted and editable.** A connected client now shows its effective scope (\"sees the 'Billing' profile, 3 servers\"), and you can re-scope it in place without disconnecting.\n- **Test connection** in the add/edit server dialog: verify a server (and its secrets) actually connects before saving, with per-transport validation and a duplicate-name warning.\n- **Activity error detail.** Failed tool calls now record and show the failure message and per-call latency; click a failed row to "
     }
    ]
   },
@@ -811,7 +812,7 @@
    ]
   },
   "btsouth/omakade": {
-   "stars": 485,
+   "stars": 484,
    "pushedAt": "2026-12-23T04:37:23Z",
    "latest": "v2.0.1",
    "releaseDates": [
@@ -5618,11 +5619,11 @@
   ],
   [
    "2026-12-25",
-   12
+   16
   ],
   [
    "2026-12-26",
-   0
+   1
   ]
  ]
 }
