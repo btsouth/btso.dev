@@ -1,11 +1,11 @@
-// US listings, Chart107 1.1.0 and PlateIFR 1.2.0. Check these with each release.
+// US listings, Chart107 1.2.0 and PlateIFR 1.2.0. Check these with each release.
 export const apps = {
   chart107: {
     name: 'Chart107', id: '6838799789', icon: 'icon.webp', exam: 'Part 107 Remote Pilot',
     headline: 'Read a sectional chart one symbol at a time.',
     intro: 'Find the airport, read the airspace boundary and check what the numbers mean. Try a question here or study for the FAA drone exam on iPhone and iPad.',
-    free: '130 questions, 3 chart lessons, 15 chart targets and all 4 trainers',
-    full: '634 questions, all 12 chart lessons and 60 chart targets',
+    free: '133 questions, 3 chart lessons, 15 chart targets and all 4 trainers',
+    full: '652 questions, all 12 chart lessons and 60 chart targets',
     shots: [
       ['01-sectional-charts', 'Figure 24 with tappable chart symbols'],
       ['02-sectional-excerpt', 'Practice with a dated sectional excerpt'],
