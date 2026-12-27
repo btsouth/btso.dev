@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T12:18:13.573Z",
+ "generatedAt": "2026-12-27T18:18:16.413Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -2129,7 +2129,7 @@
    ]
   },
   "btsouth/omalink": {
-   "stars": 12,
+   "stars": 13,
    "pushedAt": "2026-12-10T00:10:41Z",
    "latest": "v0.5.3",
    "releaseDates": [
@@ -5575,7 +5575,7 @@
   ],
   [
    "2026-12-27",
-   4
+   5
   ]
  ]
 }
