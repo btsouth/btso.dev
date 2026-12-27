@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T18:18:30.761Z",
+ "generatedAt": "2026-12-27T00:18:14.577Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -648,14 +648,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v0.9.2",
      "body": "### Teams\n- **Share any server type.** Admins can now push local-command (stdio) and LAN servers, not just public HTTP. They sync but arrive **off**, each member sees the exact command and opts in, so a team config can never silently run code on a member's machine. Link-local / cloud-metadata URLs are blocked outright.\n- A clear \"needs review / blocked\" notice when a team config lands.\n\n### App\n- Onboarding now names what makes Conduit different: up to 91% fewer tokens at the same task success, plus the tool-integrity watch.\n- Always-on \"Protection active\" indicator in Activity, so the rug-pull / content-defense watch is visible even when nothing's wrong.\n\n### Fixes\n- Authenticating a server now refreshes the gateway live, no manual reconnect (thanks @bradhallett, #63).\n- Self-hosted catalog test coverage (@bradhallett, #62)."
-    },
-    {
-     "tag": "v0.9.1",
-     "title": "v0.9.1",
-     "at": "2026-06-29T21:28:03Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.9.1",
-     "body": "## Conduit v0.9.1\n\n**Share a stack as a link.** Turn the servers you've set up into a clean, shareable link, no more pasting blobs of JSON.\n\nIn the Share dialog, choose the servers you want to share and hit **Create share link**. You get a `conduitmcp.app/s/...` URL that:\n- unfolds into a branded page listing the stack's servers (and which key each one needs),\n- shows a rich preview card when pasted into Slack, X, Discord, or anywhere with link previews,\n- has an **Open in Conduit** button that deep-links straight into the import review on the recipient's machine (with a copy-the-code fallback if Conduit isn't installed yet).\n\nSecrets are never included in a shared stack; the recipient adds their own keys after importing. Copy-to-clipboard and save-to-file sharing still work for offline use.\n\n### Upgrading\nReconnect your clients after updating so they relaunch the new gateway.\n\n**Full changelog:** see [CHANGELOG.md](https://github.com/tsouth89/conduit/blob/main/CHANGELOG.md)."
     }
    ]
   },
@@ -2293,7 +2285,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 847,
+   "stars": 848,
    "pushedAt": "2026-12-25T23:51:00Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -4134,34 +4126,6 @@
  },
  "days": [
   [
-   "2025-12-21",
-   0
-  ],
-  [
-   "2025-12-22",
-   0
-  ],
-  [
-   "2025-12-23",
-   0
-  ],
-  [
-   "2025-12-24",
-   0
-  ],
-  [
-   "2025-12-25",
-   0
-  ],
-  [
-   "2025-12-26",
-   0
-  ],
-  [
-   "2025-12-27",
-   0
-  ],
-  [
    "2025-12-28",
    0
   ],
@@ -5615,7 +5579,11 @@
   ],
   [
    "2026-12-26",
-   10
+   11
+  ],
+  [
+   "2026-12-27",
+   0
   ]
  ]
 }
