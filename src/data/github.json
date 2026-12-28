@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T00:18:14.379Z",
+ "generatedAt": "2026-12-28T06:18:15.154Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 252,
@@ -624,22 +624,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.0.0",
      "body": "## Toolport 1.0.0\n\n**Conduit is now Toolport.** Same local-first MCP gateway, new name and identity, and our first stable release.\n\nToolport is one local gateway for all your MCP servers, shared by every AI client (Claude, Cursor, Codex, and the rest). Set up and authenticate each server once; your keys stay in the OS keychain; and lazy discovery keeps your agent's context flat: up to ~90% fewer tokens at the same task success, graded for correct answers.\n\n### The rename\n\n- Everything you see is now **Toolport**: the app, the window, and the meta-tools (`toolport_status`, `toolport_search_tools`, `toolport_call_tool`, and the rest). The old `conduit_*` names keep working as aliases, so nothing breaks.\n- **Upgrading from Conduit is seamless.** Internal identifiers (the `conduit-gateway` binary, your data directory, keychain entries, and `CONDUIT_*` environment variables) are unchanged, so your servers and saved secrets carry over with zero reconfiguration.\n\n### Also in this release (since 0.9.4)\n\n- **Security: confidence scoring and new injection categories.** The tool-poisoning and content-defense scanner now combines signals into a weighted confidence score and adds three detection categories: role-jailbreak, system-prompt exfiltration, and chat-template delimiter injection.\n- **Audit: per-client attribution.** Every tool call in the audit log is now stamped with the client that made it.\n- **Live request/response inspection (opt-in)** in Activity, so you can see the real bytes flowing through the gateway.\n- **stdio spawn-arg supply-chain guard**, plus clearer error-vs-empt"
-    },
-    {
-     "tag": "v0.9.4",
-     "title": "v0.9.4",
-     "at": "2026-07-01T03:38:50Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.9.4",
-     "body": "## Highlights\n\n### Reliability: no more head-of-line blocking on rate limits\n\nWhen one agent hit a downstream rate limit (HTTP 429), every other agent queued on that same server used to stall for the full backoff. The gateway now releases the per-server lock during the retry wait, so a slow or rate-limited server no longer blocks the others sharing it. A server-advertised `Retry-After` is also clamped so a misbehaving downstream can't pin a call indefinitely.\n\n### Your server list is now backed up\n\nConduit keeps a `registry.json.bak` of your last-known-good server list and automatically recovers from it if the main file is ever deleted or corrupted.\n\n## What's Changed\n* [codex] Add Codex setup walkthrough by @leemeo3 in https://github.com/tsouth89/conduit/pull/68\n* fix: release per-server Mutex during backoff sleep (head-of-line blocking) by @bradhallett in https://github.com/tsouth89/conduit/pull/66\n* v0.9.4: clamp Retry-After + registry.json backup/recovery by @tsouth89 in https://github.com/tsouth89/conduit/pull/70"
-    },
-    {
-     "tag": "v0.9.3",
-     "title": "v0.9.3",
-     "at": "2026-07-01T02:39:16Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v0.9.3",
-     "body": "## Highlights\n\n### macOS: no more keychain password prompts\n\nConduit's gateway used to trigger a macOS keychain password prompt whenever it read your saved secrets, and again after every app update. That is gone in 0.9.3.\n\nYour secrets still live in the system keychain and never touch disk. The gateway is now a notarized helper that shares a secure, team-scoped keychain access group with the app, so it reads your secrets silently, including across updates. Existing secrets are migrated into the new store automatically on first launch.\n\nBoth Apple Silicon and Intel macOS builds are signed and notarized.\n\n## What's Changed\n* fix(catalog): surface url_hint in ServerDialog for self-hosted servers by @bradhallett in https://github.com/tsouth89/conduit/pull/64\n* fix(macos): zero-prompt keychain via data-protection keychain + nested signed gateway by @tsouth89 in https://github.com/tsouth89/conduit/pull/67"
     }
    ]
   },
@@ -5579,7 +5563,7 @@
   ],
   [
    "2026-12-28",
-   0
+   1
   ]
  ]
 }
