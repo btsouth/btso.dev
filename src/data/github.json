@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-29T00:18:15.362Z",
+ "generatedAt": "2026-12-29T06:18:22.310Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 253,
-   "pushedAt": "2026-12-26T04:38:19Z",
+   "pushedAt": "2026-12-29T01:04:32Z",
    "latest": "v2.5.0",
    "releaseDates": [
     "2026-12-26T03:55:06Z",
@@ -608,22 +608,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.1.0",
      "body": "Toolport can now hold risky tool calls for your approval, and it runs quietly in the background so it's always ready to.\n\n## New\n\n- **Human-in-the-loop tool approval (opt-in).** With \"Require human approval\" on (Settings), Toolport holds any destructive or untrusted-server tool call, raises a desktop notification, and waits for you to approve or deny it in the app. Fail-closed: if you don't decide in time, the call is denied. Off by default.\n- **Runs in the tray / menu bar.** Closing the window now keeps Toolport running in the background (system tray on Windows, menu bar on macOS) so it can hold calls for approval while you work. The tray tooltip shows how many are waiting; quit explicitly from the tray menu.\n- **Launch at login (opt-in).** Start Toolport hidden in the tray when you sign in (Settings > General).\n\n## Changed\n\n- **Security notices are tiered by severity, so real threats aren't buried.** Risky tool-definition drift (a destructive tool changing, a tool dropping a readOnly/destructive safety annotation, or poisoned content) stays a loud, actionable notice; benign vendor revisions move to a quiet, collapsible \"Recent tool changes\" history. Dismissals now stick across restarts, and duplicate notices from multiple clients are collapsed.\n\n## Fixed\n\n- Cleaned up leftover \"Conduit\" references (the Teams connect URL placeholder, the \"download from releases\" link, and the exported setup filename).\n\n---\n\nWindows (`.exe`), macOS (`.dmg` for Apple Silicon and Intel), and Linux (`.AppImage` / `.deb`) builds are below. Existing installs update automatically."
-    },
-    {
-     "tag": "v1.0.1",
-     "title": "v1.0.1",
-     "at": "2026-07-02T03:50:25Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.0.1",
-     "body": "## Toolport 1.0.1\n\nA small follow-up to the 1.0.0 rename release.\n\n### Fixed\n- **Windows: upgraders now show \"Toolport\" in the Start menu.** When you updated from\n  Conduit, the in-place update left the old \"Conduit\" shortcut and green icon behind\n  (the bundle identifier is intentionally unchanged so your servers and keychain secrets\n  carry over). This release removes that stale shortcut, so the Start-menu entry and icon\n  now match the app. Fresh installs were already correct.\n- **Settings: clearer \"Allow agent control\" note.** It now states that your\n  destructive-tool block always stays yours, rather than referencing a toggle by position.\n\nNothing else changed since 1.0.0. Existing users update in place via the built-in updater.\n\n**Full changelog:** https://github.com/tsouth89/toolport/compare/v1.0.0...v1.0.1"
-    },
-    {
-     "tag": "v1.0.0",
-     "title": "v1.0.0",
-     "at": "2026-07-02T03:05:31Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.0.0",
-     "body": "## Toolport 1.0.0\n\n**Conduit is now Toolport.** Same local-first MCP gateway, new name and identity, and our first stable release.\n\nToolport is one local gateway for all your MCP servers, shared by every AI client (Claude, Cursor, Codex, and the rest). Set up and authenticate each server once; your keys stay in the OS keychain; and lazy discovery keeps your agent's context flat: up to ~90% fewer tokens at the same task success, graded for correct answers.\n\n### The rename\n\n- Everything you see is now **Toolport**: the app, the window, and the meta-tools (`toolport_status`, `toolport_search_tools`, `toolport_call_tool`, and the rest). The old `conduit_*` names keep working as aliases, so nothing breaks.\n- **Upgrading from Conduit is seamless.** Internal identifiers (the `conduit-gateway` binary, your data directory, keychain entries, and `CONDUIT_*` environment variables) are unchanged, so your servers and saved secrets carry over with zero reconfiguration.\n\n### Also in this release (since 0.9.4)\n\n- **Security: confidence scoring and new injection categories.** The tool-poisoning and content-defense scanner now combines signals into a weighted confidence score and adds three detection categories: role-jailbreak, system-prompt exfiltration, and chat-template delimiter injection.\n- **Audit: per-client attribution.** Every tool call in the audit log is now stamped with the client that made it.\n- **Live request/response inspection (opt-in)** in Activity, so you can see the real bytes flowing through the gateway.\n- **stdio spawn-arg supply-chain guard**, plus clearer error-vs-empt"
     }
    ]
   },
@@ -1924,7 +1908,7 @@
    ]
   },
   "btsouth/omadrop": {
-   "stars": 7,
+   "stars": 8,
    "pushedAt": "2026-10-26T23:59:22Z",
    "latest": "v0.7.0",
    "releaseDates": [
@@ -2235,7 +2219,7 @@
   },
   "btsouth/omarchy-resurrect": {
    "stars": 7,
-   "pushedAt": "2026-10-09T01:43:56Z",
+   "pushedAt": "2026-12-29T00:49:03Z",
    "latest": "v1.2.1",
    "releaseDates": [
     "2026-10-09T01:44:03Z",
@@ -2261,7 +2245,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 848,
+   "stars": 849,
    "pushedAt": "2026-12-28T16:29:48Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -3090,7 +3074,7 @@
   },
   "btsouth/cubby-clipboard": {
    "stars": 17,
-   "pushedAt": "2026-12-26T08:45:38Z",
+   "pushedAt": "2026-12-29T00:29:49Z",
    "latest": "v1.3.11",
    "releaseDates": [
     "2026-12-09T03:57:23Z",
@@ -5563,11 +5547,11 @@
   ],
   [
    "2026-12-28",
-   6
+   13
   ],
   [
    "2026-12-29",
-   0
+   1
   ]
  ]
 }
