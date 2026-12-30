@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-29T18:18:17.345Z",
+ "generatedAt": "2026-12-30T00:18:35.849Z",
  "repos": {
   "btsouth/toolport": {
-   "stars": 253,
+   "stars": 254,
    "pushedAt": "2026-12-29T01:04:32Z",
    "latest": "v2.5.0",
    "releaseDates": [
@@ -600,14 +600,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.2.0",
      "body": "A large security-hardening pass on the gateway, plus several features requested on the r/LocalLLaMA launch thread.\n\n## Highlights\n- **Concurrent HTTP gateway.** Each request runs on its own worker, so a slow downstream server or a tool call held for human approval no longer blocks other requests, live setting toggles, or config reloads.\n- **Pi coding agent is now a supported client** — one-click detect, import, and gateway install, same flow as Cursor and the rest.\n- **Pin a tool as a lazy-discovery prerequisite.** A load-bearing tool (auth, list-before-act, or one whose description doesn't match the model's keywords) is always surfaced with its full schema, never hidden behind discovery.\n- **Tool identities (capability provenance).** A new Activity panel shows what each model-visible tool name actually maps to: its source server, the profiles that enable it, the fingerprint drift detection checks against, and when it was first seen / last changed.\n- **Discovery panel.** See exactly what lazy discovery searched and the tool-definition tokens it saved that turn versus loading the whole catalog. Because Toolport is in the request path, those figures are measured, not estimated.\n- **Teams can require human approval org-wide** — a tighten-only policy that forces gated tool calls to be held for a person across every member's gateway.\n\n## Security\n- Closed several code-execution bypasses in the stdio spawn guard (wrapper programs, Deno/Bun remote exec, unlisted interpreters, a `node` preload, and code-injecting env vars). Normal launchers like npx/node/python/docker are unaffecte"
-    },
-    {
-     "tag": "v1.1.0",
-     "title": "Toolport v1.1.0",
-     "at": "2026-07-03T00:12:54Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.1.0",
-     "body": "Toolport can now hold risky tool calls for your approval, and it runs quietly in the background so it's always ready to.\n\n## New\n\n- **Human-in-the-loop tool approval (opt-in).** With \"Require human approval\" on (Settings), Toolport holds any destructive or untrusted-server tool call, raises a desktop notification, and waits for you to approve or deny it in the app. Fail-closed: if you don't decide in time, the call is denied. Off by default.\n- **Runs in the tray / menu bar.** Closing the window now keeps Toolport running in the background (system tray on Windows, menu bar on macOS) so it can hold calls for approval while you work. The tray tooltip shows how many are waiting; quit explicitly from the tray menu.\n- **Launch at login (opt-in).** Start Toolport hidden in the tray when you sign in (Settings > General).\n\n## Changed\n\n- **Security notices are tiered by severity, so real threats aren't buried.** Risky tool-definition drift (a destructive tool changing, a tool dropping a readOnly/destructive safety annotation, or poisoned content) stays a loud, actionable notice; benign vendor revisions move to a quiet, collapsible \"Recent tool changes\" history. Dismissals now stick across restarts, and duplicate notices from multiple clients are collapsed.\n\n## Fixed\n\n- Cleaned up leftover \"Conduit\" references (the Teams connect URL placeholder, the \"download from releases\" link, and the exported setup filename).\n\n---\n\nWindows (`.exe`), macOS (`.dmg` for Apple Silicon and Intel), and Linux (`.AppImage` / `.deb`) builds are below. Existing installs update automatically."
     }
    ]
   },
@@ -5551,7 +5543,11 @@
   ],
   [
    "2026-12-29",
-   5
+   6
+  ],
+  [
+   "2026-12-30",
+   0
   ]
  ]
 }
