@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T18:18:18.940Z",
+ "generatedAt": "2026-12-31T00:18:15.263Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 254,
@@ -592,14 +592,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.3.0",
      "body": "Renames the gateway to be fully Toolport-branded, and adds visibility into how lazy discovery ranks tools. Safe for existing installs, your secrets and servers carry over untouched.\n\n## Highlights\n- **Discovery now shows why each tool ranked.** Activity → Discovery records, per result, its rank, the query terms it matched (name vs description), whether it was a pinned prerequisite, and the ranker used (lexical vs semantic). You see not just which tools a search returned, but why, and what the model was handed.\n- **The gateway binary is now `toolport-gateway`** (was `conduit-gateway`; the macOS helper is `ToolportGateway.app`). Existing setups keep working with no manual steps.\n\n## Upgrading is safe\nYour keychain-stored secrets and configured servers are untouched: the keychain service, access group, master key, bundle id, and data directory are all unchanged. On first launch, Toolport automatically re-points your connected clients (Cursor, Claude, VS Code, and the rest) from the old gateway binary to the new one, each config backed up first, so nothing needs reconfiguring. macOS also keeps a compatibility symlink so an old path resolves either way.\n\n## Changed\n- Gateway binary and macOS helper bundle renamed to Toolport, with cross-platform backward-compatible re-pointing of existing client configs.\n- Detection and path resolution accept both the new and old binary names.\n- Internal gateway log prefixes moved from `conduit:` to `toolport:`.\n\n## Downloads\n- **macOS (Apple Silicon):** `Toolport_aarch64-apple-darwin.dmg`\n- **macOS (Intel):** `Toolport_x86_64-apple-darwin.dmg`\n"
-    },
-    {
-     "tag": "v1.2.0",
-     "title": "Toolport v1.2.0",
-     "at": "2026-07-03T19:58:21Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.2.0",
-     "body": "A large security-hardening pass on the gateway, plus several features requested on the r/LocalLLaMA launch thread.\n\n## Highlights\n- **Concurrent HTTP gateway.** Each request runs on its own worker, so a slow downstream server or a tool call held for human approval no longer blocks other requests, live setting toggles, or config reloads.\n- **Pi coding agent is now a supported client** — one-click detect, import, and gateway install, same flow as Cursor and the rest.\n- **Pin a tool as a lazy-discovery prerequisite.** A load-bearing tool (auth, list-before-act, or one whose description doesn't match the model's keywords) is always surfaced with its full schema, never hidden behind discovery.\n- **Tool identities (capability provenance).** A new Activity panel shows what each model-visible tool name actually maps to: its source server, the profiles that enable it, the fingerprint drift detection checks against, and when it was first seen / last changed.\n- **Discovery panel.** See exactly what lazy discovery searched and the tool-definition tokens it saved that turn versus loading the whole catalog. Because Toolport is in the request path, those figures are measured, not estimated.\n- **Teams can require human approval org-wide** — a tighten-only policy that forces gated tool calls to be held for a person across every member's gateway.\n\n## Security\n- Closed several code-execution bypasses in the stdio spawn guard (wrapper programs, Deno/Bun remote exec, unlisted interpreters, a `node` preload, and code-injecting env vars). Normal launchers like npx/node/python/docker are unaffecte"
     }
    ]
   },
@@ -5547,7 +5539,11 @@
   ],
   [
    "2026-12-30",
-   5
+   6
+  ],
+  [
+   "2026-12-31",
+   0
   ]
  ]
 }
