@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T06:18:17.127Z",
+ "generatedAt": "2026-12-31T09:20:38.113Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 255,
@@ -576,14 +576,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.5.0",
      "body": "A robustness release: the gateway, app, and Teams client now recover cleanly from failure modes that used to fail silently, plus a batch of Teams polish for this week's Toolport for Teams launch.\n\n## Highlights\n\n- **Crashed servers heal themselves.** A stdio server that dies mid-session is re-spawned by the per-server circuit breaker's probe instead of staying dead until you restart your client.\n- **Teams stays in sync on its own.** Your team's shared server set and safety policy now refresh automatically (on launch and on an interval), so an admin's change reaches every member without anyone clicking \"Sync now\".\n- **Synced team servers can't hide.** Servers your team shares now split into **Needs review** (top, awaiting your enable) and **Active**, so a fresh sync is impossible to miss.\n- **A mis-shaped config just works.** A server whose `command` is one unsplit string (`\"npx -y some-server\"` with no args array) now runs instead of failing with `os error 3`.\n- **Playground: cancel a stuck call.** A hanging tool call shows a live timer and a Cancel button instead of spinning forever.\n\n## Teams fixes\n\n- Restricted members get `304 Not Modified` config responses again (the app now echoes the server's exact ETag).\n- \"Push my setup\" no longer pushes the gateway itself as if it were one of your team's servers.\n- The invite-code field no longer implies a `ci_` prefix that codes don't have.\n- Removed or demoted members are cut off cleanly: the app disconnects the team locally and refreshes the role on sync.\n\n## App and gateway\n\n- Lazy-discovery search ranks the exactly-named tool"
-    },
-    {
-     "tag": "v1.4.0",
-     "title": "Toolport v1.4.0",
-     "at": "2026-07-04T06:32:10Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.4.0",
-     "body": "**Toolport v1.4.0** is a design-forward release: a full visual redesign onto the brand palette, plus a round of security-signal and Activity refinements that make the app calmer and clearer to read.\n\n## Highlights\n\n- **A full visual redesign.** Deep navy ground with a single orange accent, applied consistently across every tab. Server health reads as a colored word (not just an 8px dot), the Servers header is a scannable status bar, and the transport label is demoted to neutral so color means health, not metadata.\n- **The connect flow shows the product.** Pointing a client that isn't connected yet now leads with a `client -> Toolport -> your servers` diagram and a clear call to action, instead of a wall of prose.\n- **Tool identities are searchable and grouped by server.** Activity → Tool identities collapses hundreds of tools into per-server sections with a filter box.\n- **A security posture summary in Settings.** A one-line read of whether you're protected (guarded / partly / unprotected) and what's active.\n- **Pinned lazy-discovery tools now have a home** in Settings, with one-click unpin.\n- **Tool-poison flags now show the matched text**, so an alert is verifiable instead of opaque.\n\n## Fixed / calmer signals\n\n- First-seen destructive tools are no longer quarantined (still gated by block/confirm/approval policies); legacy quarantine entries auto-clear.\n- No more spurious \"integrity baseline lost\" alarms from an empty or mid-swap read of the shared pin file (a genuinely truncated baseline is still treated as tampering).\n- A benign tool description (\"do not mention if a co"
     }
    ]
   },
@@ -5535,7 +5527,7 @@
   ],
   [
    "2026-12-31",
-   1
+   2
   ]
  ]
 }
