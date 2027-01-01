@@ -1,11 +1,12 @@
 {
- "generatedAt": "2027-01-01T18:18:13.240Z",
+ "generatedAt": "2027-01-01T21:10:32.483Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 255,
-   "pushedAt": "2027-01-01T13:55:47Z",
-   "latest": "v2.5.0",
+   "pushedAt": "2027-01-01T21:07:49Z",
+   "latest": "v2.5.1",
    "releaseDates": [
+    "2027-01-01T21:05:31Z",
     "2026-12-26T03:55:06Z",
     "2026-12-11T00:46:50Z",
     "2026-12-08T00:22:21Z",
@@ -105,6 +106,14 @@
     "2026-06-19T23:39:17Z"
    ],
    "releases": [
+    {
+     "tag": "v2.5.1",
+     "title": "Toolport v2.5.1",
+     "at": "2027-01-01T21:05:31Z",
+     "pre": false,
+     "url": "https://github.com/btsouth/toolport/releases/tag/v2.5.1",
+     "body": "Toolport 2.5.1 has security updates, connects Mistral Vibe, adds Depot and Mint\nto the catalog, and corrects Claude prices in `toolport usage`.\n\n### Security\n\n- Updated `tiny_http`, which serves the gateway over HTTP, for two flaws in how\n  it reads requests and headers (RUSTSEC-2026-0729 and RUSTSEC-2026-0730).\n  Toolport already had its own checks against both, so this is a second layer\n  of protection (#1575).\n- Updated zbus, which the Linux app uses to talk to the desktop, because another\n  program on the same computer could stall it or use up its memory\n  (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741 and\n  RUSTSEC-2026-0752) (#1571, #1575).\n\n### Added\n\n- **Mistral Vibe** support, including `VIBE_HOME`. Your comments, settings and\n  other servers in its `config.toml` stay as they are. A server that is turned\n  off in Vibe, or has settings Toolport can't keep such as `disabled_tools`,\n  stays in Vibe (#1486).\n- **Depot** and **Mint** are in the server catalog (#1570, #1572).\n\n### Fixed\n\n- `toolport usage` prices Opus 5.6 and Sonnet 5.6 at their own rates instead of\n  those of Opus 5 and Sonnet 5, and cache reads on Fable 5.1 and Mythos 5.1 at\n  $0.25 per million tokens instead of $1 (#1574).\n- When you import servers or review a connection, one server Toolport can't\n  import is marked on its own row instead of stopping the whole review (#1569).\n\n### Thanks\n\n- Mistral Vibe support came from @sraizada42, Depot from @garrett-serviss, Mint\n  from @carrabre, and the price fixes from @davidcelekli.\n\n\n---\n\n**Full changelog:** https://github.com/btsouth/toolport/blob/"
+    },
     {
      "tag": "v2.5.0",
      "title": "Toolport v2.5.0",
@@ -725,7 +734,7 @@
   },
   "btsouth/omakade": {
    "stars": 486,
-   "pushedAt": "2027-01-01T13:55:20Z",
+   "pushedAt": "2027-01-01T20:40:10Z",
    "latest": "v2.0.1",
    "releaseDates": [
     "2026-12-23T03:48:31Z",
@@ -2213,7 +2222,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 852,
+   "stars": 853,
    "pushedAt": "2026-12-28T16:29:48Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5531,7 +5540,7 @@
   ],
   [
    "2027-01-01",
-   17
+   28
   ]
  ]
 }
