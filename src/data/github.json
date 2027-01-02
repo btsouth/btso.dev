@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T00:18:09.070Z",
+ "generatedAt": "2027-01-02T06:18:10.510Z",
  "repos": {
   "btsouth/toolport": {
    "stars": 255,
@@ -577,14 +577,6 @@
      "pre": false,
      "url": "https://github.com/btsouth/toolport/releases/tag/v1.5.1",
      "body": "## Toolport v1.5.1\n\nA focused safety and gateway-control patch release. The headline fix is the human-in-the-loop approval path: approval failures are now diagnosable, audited, and resilient to stale broker descriptors instead of collapsing into a vague timeout.\n\nInstallers are attached for Windows, macOS Intel, macOS Apple Silicon, and Linux. Existing desktop installs can update through the in-app updater once this release is published.\n\n### Added\n\n- **Grouped discovery mode.** `CONDUIT_DISCOVERY=grouped` now advertises the lazy meta-tools plus one `help_<server>` browse tool per connected server, giving weaker/local models an enumerable middle ground between the tiny lazy surface and the full catalog.\n- **Per-registry discovery mode.** Discovery mode can now be stored in the registry (`lazy`, `grouped`, or `full`) instead of only being controlled by a process env var.\n- **MCP request cancellation forwarding.** The gateway now proxies cancellation signals down to the active downstream request path, so canceled client work can stop instead of continuing pointlessly in the background.\n- **HIL decision audit records.** Approval decisions now record the gate reason, decision kind, held duration, and a canonical `argsHash` without storing raw arguments.\n\n### Changed\n\n- **HIL approval failures are legible.** A dead or stale approval broker is reported as `unreachable`, distinct from a human timeout, and the gateway re-reads the broker descriptor once to self-heal the common app-restart/rebound-port race.\n- **Lazy search recall improved.** Added dispute/chargeback and token/token"
-    },
-    {
-     "tag": "v1.5.0",
-     "title": "Toolport v1.5.0",
-     "at": "2026-07-06T01:57:13Z",
-     "pre": false,
-     "url": "https://github.com/btsouth/toolport/releases/tag/v1.5.0",
-     "body": "A robustness release: the gateway, app, and Teams client now recover cleanly from failure modes that used to fail silently, plus a batch of Teams polish for this week's Toolport for Teams launch.\n\n## Highlights\n\n- **Crashed servers heal themselves.** A stdio server that dies mid-session is re-spawned by the per-server circuit breaker's probe instead of staying dead until you restart your client.\n- **Teams stays in sync on its own.** Your team's shared server set and safety policy now refresh automatically (on launch and on an interval), so an admin's change reaches every member without anyone clicking \"Sync now\".\n- **Synced team servers can't hide.** Servers your team shares now split into **Needs review** (top, awaiting your enable) and **Active**, so a fresh sync is impossible to miss.\n- **A mis-shaped config just works.** A server whose `command` is one unsplit string (`\"npx -y some-server\"` with no args array) now runs instead of failing with `os error 3`.\n- **Playground: cancel a stuck call.** A hanging tool call shows a live timer and a Cancel button instead of spinning forever.\n\n## Teams fixes\n\n- Restricted members get `304 Not Modified` config responses again (the app now echoes the server's exact ETag).\n- \"Push my setup\" no longer pushes the gateway itself as if it were one of your team's servers.\n- The invite-code field no longer implies a `ci_` prefix that codes don't have.\n- Removed or demoted members are cut off cleanly: the app disconnects the team locally and refreshes the role on sync.\n\n## App and gateway\n\n- Lazy-discovery search ranks the exactly-named tool"
     }
    ]
   },
@@ -2222,7 +2214,7 @@
    ]
   },
   "omacom/try-omarchy-windows": {
-   "stars": 853,
+   "stars": 854,
    "pushedAt": "2026-12-28T16:29:48Z",
    "latest": "v1.0.0",
    "releaseDates": [
@@ -5544,7 +5536,7 @@
   ],
   [
    "2027-01-02",
-   0
+   1
   ]
  ]
 }
